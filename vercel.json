@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/(https?:.*)", "destination": "https://moonmistclothing.com/", "statusCode": 302 }
+  ]
+}
