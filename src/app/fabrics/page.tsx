@@ -10,7 +10,7 @@ import { fabrics } from "@/data/guides";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
-  "Fabrics & GSM Guide",
+  "Knit Fabrics & GSM Guide",
   "Knit fabrics for garment manufacturing — single jersey, interlock, rib, pique, French terry, fleece and dri-fit — with typical GSM ranges and uses.",
   "/fabrics",
 );

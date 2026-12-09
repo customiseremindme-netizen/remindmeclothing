@@ -42,6 +42,9 @@
   --night: var(--brand-primary);
   --night-2: #0a3a86;
   --error: #b3261e;
+  --success: #137a3f;
+  /* Chart marks (admin dashboard) — validated against the card surface in each theme */
+  --chart: #0757d6;
   /* The logo file is white; on light backgrounds it is rendered dark */
   --logo-filter: brightness(0);
   --photo-filter: none;
@@ -64,6 +67,8 @@
   --night: #04224f;
   --night-2: #062d66;
   --error: #f2a49d;
+  --success: #7ed6a0;
+  --chart: #5b95ff;
   --logo-filter: none;
   /* Calms bright photos slightly so they sit well on dark backgrounds */
   --photo-filter: brightness(0.9) contrast(1.04);
@@ -84,6 +89,8 @@
   --btn-bg-hover: #ffd83d;
   --line: rgb(255 255 255 / 0.14);
   --error: #f2a49d;
+  --success: #9be3b6;
+  --chart: #5b95ff;
   --logo-filter: none;
   color: var(--fg);
 }
@@ -99,6 +106,8 @@
   --color-line: var(--line);
   --color-night: var(--night);
   --color-error: var(--error);
+  --color-success: var(--success);
+  --color-chart: var(--chart);
   --color-brand-primary: var(--brand-primary);
   --color-brand-secondary: var(--brand-secondary);
   --color-brand-accent: var(--brand-accent);
@@ -283,6 +292,11 @@ html.theme-anim *::after {
   .btn-outline:hover {
     border-color: var(--fg);
     background: color-mix(in srgb, var(--fg) 6%, transparent);
+  }
+  .btn-sm {
+    min-height: 40px;
+    padding: 0.55rem 1.1rem;
+    font-size: 13px;
   }
 
   .link-underline {

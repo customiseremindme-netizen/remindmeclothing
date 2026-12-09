@@ -6,6 +6,8 @@ import { careers } from "@/data/careers";
 import { site, whatsappHref } from "@/config/site";
 import { pageMeta } from "@/lib/meta";
 import JsonLd from "@/components/JsonLd";
+import ApplyForm from "@/components/sections/ApplyForm";
+import { isStorageConfigured } from "@/lib/supabase";
 
 export const metadata = pageMeta(
   "Careers — Overseas Sales Associate",
@@ -35,6 +37,9 @@ export default function CareersPage() {
   const roles = careers.roles.filter((r) => r.open);
   const wa = whatsappHref();
   const waExternal = wa.startsWith("http");
+  /* Online applications need the database (see README → Admin dashboard). */
+  const online = isStorageConfigured();
+  const apply = online ? careers.apply : { ...careers.apply, ...careers.apply.offline };
 
   return (
     <SiteShell>
@@ -88,7 +93,7 @@ export default function CareersPage() {
                     </ul>
                     <p className="mt-6 text-base leading-relaxed sm:text-[17px]">{role.summary}</p>
                   </div>
-                  <a href={mailto(`Application – ${role.title}`)} className="btn btn-primary shrink-0 self-start">
+                  <a href={online ? "#apply" : mailto(`Application – ${role.title}`)} className="btn btn-primary shrink-0 self-start">
                     Apply now
                     <ArrowRight size={16} aria-hidden="true" />
                   </a>
@@ -104,19 +109,22 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section data-nav-theme="dark" aria-labelledby="apply-title" className="scheme-dark grain relative bg-canvas py-20 text-fg sm:py-28">
+      <section
+        id="apply"
+        data-nav-theme="dark"
+        aria-labelledby="apply-title"
+        className="scheme-dark grain relative scroll-mt-20 bg-canvas py-20 text-fg sm:py-28"
+      >
         <div className="container-x relative grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="apply-title" data-reveal="lines" className="heading-lg">
-              {careers.apply.heading}
+              {apply.heading}
             </h2>
             <p data-reveal="fade" className="mt-6 max-w-md text-base leading-relaxed text-fg-muted">
-              {careers.apply.note}
+              {apply.note}
             </p>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <ol data-reveal="stagger" className="space-y-5">
-              {careers.apply.steps.map((s, i) => (
+            <ol data-reveal="stagger" className="mt-10 space-y-5">
+              {apply.steps.map((s, i) => (
                 <li key={s} className="flex gap-4 text-[17px] leading-relaxed">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent" aria-hidden="true">
                     {i + 1}
@@ -125,8 +133,12 @@ export default function CareersPage() {
                 </li>
               ))}
             </ol>
-            <div data-reveal="fade" className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={mailto("Careers – General application")} className="btn btn-primary">
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7">
+            {online && <ApplyForm />}
+            {online && <p className="mt-10 text-sm text-fg-muted">{careers.apply.altPrompt}</p>}
+            <div data-reveal="fade" className={`${online ? "mt-4" : ""} flex flex-col gap-3 sm:flex-row`}>
+              <a href={mailto("Careers – General application")} className={`btn ${online ? "btn-outline" : "btn-primary"}`}>
                 <Mail size={16} aria-hidden="true" />
                 {site.contact.email}
               </a>
@@ -156,7 +168,7 @@ export default function CareersPage() {
             jobLocationType: "TELECOMMUTE",
             applicantLocationRequirements: role.countries.map((c) => ({ "@type": "Country", name: c })),
             hiringOrganization: { "@type": "Organization", name: site.legalName, sameAs: site.url, logo: `${site.url}/brand/remindme-icon-512.png` },
-            directApply: false,
+            directApply: online,
           }}
         />
       ))}

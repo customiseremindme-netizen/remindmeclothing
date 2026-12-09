@@ -1,0 +1,63 @@
+import { site, isPlaceholder } from "@/config/site";
+import { faq, fabrics, garments, guidePages, moq, printing } from "@/data/guides";
+import { careers } from "@/data/careers";
+
+/**
+ * /llms.txt — a plain-language summary of the business for AI assistants
+ * (ChatGPT, Claude, Perplexity …). Built from the same data as the pages,
+ * with absolute links, so it never drifts from the site.
+ */
+export const dynamic = "force-static";
+
+export function GET() {
+  const u = (path: string) => `${site.url}${path}`;
+  const { phone, email, hours } = site.contact;
+  const roles = careers.roles.filter((r) => r.open);
+
+  const text = [
+    `# ${site.legalName}`,
+    "",
+    `> ${site.name} (${site.legalName}) is a knitted garment manufacturer in ${site.location.city}, ${site.location.region}, India. It makes custom and private-label knitwear in bulk for clothing brands, streetwear labels, baby and kidswear labels, schools, sports teams, corporates and hospitality businesses, from first sample to bulk production, quality inspection, packing and dispatch, for buyers in India and overseas.`,
+    "",
+    `- Website: ${site.url}`,
+    `- Location: ${site.location.city}, ${site.location.region}, India`,
+    ...(isPlaceholder(email) ? [] : [`- Email: ${email}`]),
+    ...(isPlaceholder(phone) ? [] : [`- Phone / WhatsApp: ${phone}`]),
+    ...(site.social.instagram ? [`- Instagram: ${site.social.instagram}`] : []),
+    `- Hours: ${hours} (India Standard Time)`,
+    "",
+    "## Garments we manufacture",
+    ...garments.items.map((g) => `- ${g.name}: ${g.note} Fabrics: ${g.fabrics.join(", ")}. Typical weight ${g.gsm} GSM.`),
+    "",
+    "## Fabrics (typical weight)",
+    ...fabrics.items.map((f) => `- ${f.name}: ${f.gsm[0]}–${f.gsm[1]} GSM`),
+    "",
+    "## Printing & embellishment",
+    `${printing.methods.map((m) => m.name).join(", ")}.`,
+    "",
+    "## Minimum order quantities (indicative)",
+    ...moq.table.rows.map(([garment, perStyle, perColour, sizes]) => `- ${garment}: ${perStyle} per style, ${perColour} per colour, sizes: ${sizes}`),
+    moq.disclaimer,
+    "",
+    "## From enquiry to dispatch",
+    ...moq.timeline.steps.map((s) => `- ${s.title} (${s.time}): ${s.detail}`),
+    "",
+    "## Frequently asked questions",
+    ...faq.items.flatMap((f) => [`### ${f.q}`, f.a, ""]),
+    "## Branding & design",
+    `Logos, labels, tags, packaging, print-ready artwork and tech packs through our design studio, ${site.designPartner.name} (${site.designPartner.url}).`,
+    "",
+    ...(roles.length
+      ? ["## Careers", ...roles.map((r) => `- ${r.title}: ${r.location}. Apply online: ${u("/careers")}`), ""]
+      : []),
+    "## Pages",
+    `- [Home](${u("/")}): overview of ${site.legalName}`,
+    ...guidePages.map((g) => `- [${g.label}](${u(g.href)}): ${g.blurb}`),
+    `- [Production & quality](${u("/process")}): how bulk production and inspection work`,
+    `- [Careers](${u("/careers")}): open roles and online applications`,
+    `- [Contact](${u("/contact")}): enquiry form, phone, WhatsApp and email`,
+    "",
+  ].join("\n");
+
+  return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

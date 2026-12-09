@@ -125,7 +125,7 @@ export const preloader = { subtitle: "GARMENT MANUFACTURING · TIRUPPUR" };
 /* ---------- Hero ---------- */
 
 export const hero = {
-  overline: "GARMENT MANUFACTURING · TIRUPPUR",
+  overline: "KNITTED GARMENT MANUFACTURER · TIRUPPUR",
   headingLines: ["Made With Precision.", "Built For Brands."],
   copy: "A Tiruppur manufacturer of knitted garments — babywear to oversized streetwear tees and corporate uniforms — taken from first sample to bulk production, inspection and dispatch.",
   primaryCta: { label: "See How We Work", href: "#process" },

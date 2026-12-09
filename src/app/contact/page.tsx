@@ -5,7 +5,7 @@ import Contact from "@/components/sections/Contact";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
-  "Contact & Enquiry",
+  "Contact Us — Garment Manufacturing Enquiry",
   "Start a garment manufacturing project with Remind Me in Tiruppur. Send your requirement, quantity and timeline, or reach us on WhatsApp or email.",
   "/contact",
 );

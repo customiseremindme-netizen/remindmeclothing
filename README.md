@@ -48,39 +48,41 @@ The form validates every field in the browser and again on the server (`src/app/
 
 **Demo mode (default).** With no database connected, the form works and validates, but the success message says plainly that nothing was stored and asks the visitor to contact you directly.
 
-**Saving enquiries with Supabase (optional):**
+**Saving enquiries:** connect the free Supabase database described in [Admin dashboard](#admin-dashboard) below. Enquiries (and any reference files) are then stored privately and appear in the dashboard.
 
-1. Create a free project at [supabase.com](https://supabase.com).
-2. In **SQL Editor**, run:
+## Admin dashboard
 
-   ```sql
-   create table public.enquiries (
-     id uuid primary key default gen_random_uuid(),
-     created_at timestamptz not null default now(),
-     full_name text not null,
-     company text,
-     phone text not null,
-     email text,
-     garment_type text not null,
-     quantity text not null,
-     message text not null,
-     reference_file_name text,
-     reference_path text
-   );
-   -- Keep enquiries private: no public access at all.
-   alter table public.enquiries enable row level security;
-   ```
+A private, password-protected dashboard at **`/admin`** for everything that arrives through the website.
 
-3. Optional, for reference uploads: in **Storage**, create a **private** bucket named `enquiry-references`.
-4. In **Project Settings → API**, copy the Project URL and the `service_role` key.
-5. Add them as environment variables (locally in `.env.local`, and in Vercel, see below):
+- **Overview** — enquiries this month (vs last month), awaiting reply, in progress and orders won; enquiries per week for the last 12 weeks; breakdowns by garment type and order size; the latest enquiries.
+- **Enquiries** — search; filter by stage (New → Contacted → Quoted → Sampling → Order won / Lost); open one to call, WhatsApp or email the customer, open their reference file, set the stage and keep internal notes; download as CSV (opens in Excel or Google Sheets).
+- **Applications** — CVs and details from the Careers page, with stages (New → Shortlisted → Interview → Hired / Not selected), notes and CSV download.
 
-   ```
-   SUPABASE_URL=https://xxxx.supabase.co
-   SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-   ```
+It works on phones too.
 
-The service-role key is only used on the server and is never sent to the browser. Read enquiries in Supabase under **Table Editor → enquiries**.
+### Set it up (about 10 minutes)
+
+1. **Database (free):** create a project at [supabase.com](https://supabase.com). Open **SQL Editor**, paste the whole of [`docs/supabase-setup.sql`](docs/supabase-setup.sql) and click **Run**. It creates the tables and two private file buckets, and is safe to run again later.
+2. In Supabase **Project Settings → API**, copy the **Project URL** and the **`service_role`** key.
+3. In **Vercel → your project → Settings → Environment Variables**, add:
+
+   | Name | Value |
+   | --- | --- |
+   | `SUPABASE_URL` | the Project URL |
+   | `SUPABASE_SERVICE_ROLE_KEY` | the `service_role` key |
+   | `ADMIN_PASSWORD` | the password you will log in with — at least 12 characters |
+   | `ADMIN_SESSION_SECRET` | a long random string of at least 32 characters (use a password generator); never share it |
+
+4. **Redeploy** (Vercel → Deployments → ⋯ → Redeploy), then open `https://your-domain/admin`.
+
+Good to know:
+
+- Once the database is connected, the Careers page shows the online application form; before that it offers email and WhatsApp.
+- Sessions last 12 hours. Changing `ADMIN_PASSWORD` (and redeploying) logs every device out.
+- Five wrong passwords lock that device out of the login for 15 minutes.
+- The dashboard is never indexed by search engines (robots.txt, a `noindex` header and meta tag).
+- The `service_role` key is only used on the server and never reaches the browser. The tables have row-level security on with no public access, so the public `anon` key can read nothing.
+- Local development: put the same four variables in `.env.local`.
 
 ---
 
@@ -107,6 +109,8 @@ src/
     page.tsx             page order — sections are listed here
     globals.css          design tokens (colours, type), shared styles
     api/enquiry/route.ts enquiry endpoint
+    api/apply/route.ts   job application endpoint
+    admin/               admin dashboard (login, overview, enquiries, applications)
     sitemap.ts, robots.ts, icon.svg
   components/
     navigation/          fixed header + full-screen mobile menu
@@ -116,11 +120,13 @@ src/
     StructuredData.tsx   Organization / LocalBusiness / WebSite schema
   config/site.ts         ← business details
   data/content.ts        ← all website copy and image choices
-  lib/                   gsap, lenis, validation, enquiry storage
+  lib/                   gsap, lenis, validation, Supabase client, enquiry + application storage
+  lib/admin/             dashboard sessions, data access, stages, CSV
+  proxy.ts               route guard for /admin
 public/images/           supplied photography (do not rename)
 public/brand/            Remind Me logo (SVG traced from the master artwork) and icon
 public/flats/            garment technical flats (SVG line art, coloured by the theme)
-docs/                    briefs and asset notes
+docs/                    briefs, asset notes, database setup (supabase-setup.sql), drawing prompts
 ```
 
 ### Dark mode

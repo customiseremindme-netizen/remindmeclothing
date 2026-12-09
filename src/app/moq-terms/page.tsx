@@ -8,7 +8,7 @@ import { moq } from "@/data/guides";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
-  "MOQ, Order Process & Terms",
+  "MOQ, Lead Times & Order Terms",
   "Minimum order quantities, sampling and production timelines, payment terms and order conditions for garment manufacturing with Remind Me, Tiruppur.",
   "/moq-terms",
 );

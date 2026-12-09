@@ -6,6 +6,7 @@ import Overline from "@/components/ui/Overline";
 import { enquiry } from "@/data/content";
 import { site, isPlaceholder, phoneHref, emailHref, whatsappHref } from "@/config/site";
 import { ACCEPT_ATTR, readFields, validateEnquiry, type FieldErrors } from "@/lib/validation";
+import { ErrorText, Field, fieldAria } from "@/components/ui/FormField";
 
 type Status = "idle" | "sending" | "stored" | "demo" | "error";
 
@@ -134,20 +135,20 @@ export default function EnquiryForm() {
               </div>
 
               <Field id="fullName" label="Full Name" required error={errors.fullName}>
-                <input id="fullName" name="fullName" type="text" autoComplete="name" className="field" {...aria("fullName", errors)} />
+                <input id="fullName" name="fullName" type="text" autoComplete="name" className="field" {...fieldAria("fullName", errors)} />
               </Field>
               <Field id="company" label="Company / Organisation">
                 <input id="company" name="company" type="text" autoComplete="organization" className="field" />
               </Field>
               <Field id="phone" label="Phone Number" required error={errors.phone}>
-                <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" className="field" {...aria("phone", errors)} />
+                <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" className="field" {...fieldAria("phone", errors)} />
               </Field>
               <Field id="email" label="Email" error={errors.email}>
-                <input id="email" name="email" type="email" autoComplete="email" className="field" {...aria("email", errors)} />
+                <input id="email" name="email" type="email" autoComplete="email" className="field" {...fieldAria("email", errors)} />
               </Field>
               <Field id="garmentType" label="Garment Type" required error={errors.garmentType}>
                 <div className="relative">
-                  <select id="garmentType" name="garmentType" defaultValue="" className="field" {...aria("garmentType", errors)}>
+                  <select id="garmentType" name="garmentType" defaultValue="" className="field" {...fieldAria("garmentType", errors)}>
                     <option value="" disabled>
                       Select a garment type
                     </option>
@@ -160,7 +161,7 @@ export default function EnquiryForm() {
               </Field>
               <Field id="quantity" label="Estimated Quantity" required error={errors.quantity}>
                 <div className="relative">
-                  <select id="quantity" name="quantity" defaultValue="" className="field" {...aria("quantity", errors)}>
+                  <select id="quantity" name="quantity" defaultValue="" className="field" {...fieldAria("quantity", errors)}>
                     <option value="" disabled>
                       Select a quantity
                     </option>
@@ -178,7 +179,7 @@ export default function EnquiryForm() {
                   rows={5}
                   placeholder="Garment, fabric, branding, sizes, timeline…"
                   className="field placeholder:text-fg-muted/70"
-                  {...aria("message", errors)}
+                  {...fieldAria("message", errors)}
                 />
               </Field>
 
@@ -261,53 +262,6 @@ export default function EnquiryForm() {
 }
 
 /* ---------- small helpers ---------- */
-
-function aria(name: keyof FieldErrors, errors: FieldErrors) {
-  return {
-    "aria-invalid": errors[name] ? (true as const) : undefined,
-    "aria-describedby": errors[name] ? `${name}-error` : undefined,
-  };
-}
-
-function Field({
-  id,
-  label,
-  required,
-  error,
-  wide,
-  children,
-}: {
-  id: string;
-  label: string;
-  required?: boolean;
-  error?: string;
-  wide?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={wide ? "sm:col-span-2" : undefined}>
-      <label htmlFor={id} className="field-label">
-        {label}
-        {required && (
-          <>
-            <span aria-hidden="true"> *</span>
-            <span className="sr-only"> (required)</span>
-          </>
-        )}
-      </label>
-      {children}
-      <ErrorText id={`${id}-error`} error={error} />
-    </div>
-  );
-}
-
-function ErrorText({ id, error }: { id: string; error?: string }) {
-  return (
-    <p id={id} className={`mt-2 text-sm text-error ${error ? "" : "sr-only"}`}>
-      {error}
-    </p>
-  );
-}
 
 function ContactRow({ label, value, href, external }: { label: string; value: string; href: string; external?: boolean }) {
   const isExternal = external && href.startsWith("http");

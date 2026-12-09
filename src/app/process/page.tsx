@@ -7,7 +7,7 @@ import BigCta from "@/components/sections/BigCta";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
-  "Production & Quality",
+  "Garment Production & Quality Control",
   "How Remind Me takes knitted garments from sampling and approval to bulk production, quality inspection, packing and dispatch in Tiruppur.",
   "/process",
 );

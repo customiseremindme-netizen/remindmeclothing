@@ -10,7 +10,7 @@ import { printing } from "@/data/guides";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
-  "Printing & Embellishment Options",
+  "Garment Printing & Embroidery Options",
   "Screen printing, DTF, DTG, sublimation, embroidery, puff print, heat transfer and water-based printing for custom garments — compared side by side.",
   "/printing",
 );

@@ -44,7 +44,7 @@ export default function StructuredData() {
         logo: `${site.url}${logos.icon.src}`,
         image: `${site.url}${site.seo.ogImage}`,
         address,
-        areaServed: "IN",
+        areaServed: ["India", "Worldwide"],
         knowsAbout: [
           "Knitted garment manufacturing",
           "Private label clothing",

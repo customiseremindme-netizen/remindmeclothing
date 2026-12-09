@@ -24,10 +24,8 @@ export const metadata: Metadata = {
   description: site.seo.description,
   keywords: [...site.seo.keywords],
   applicationName: site.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: "/",
     siteName: site.name,
     title: site.seo.title,
     description: site.seo.description,

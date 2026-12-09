@@ -9,7 +9,7 @@ import { garments } from "@/data/guides";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
-  "Garment Types We Manufacture",
+  "Knitted Garment Types We Manufacture",
   "Knitted garments made in Tiruppur: T-shirts, oversized streetwear tees, polos, hoodies, sweatshirts, babywear, kidswear, joggers, sports jerseys and tanks.",
   "/garments",
 );

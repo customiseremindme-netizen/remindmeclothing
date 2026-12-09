@@ -99,15 +99,19 @@ export default function Hero() {
 
         <div className="container-x relative flex h-full flex-col justify-end pb-24 pt-28 text-snow sm:pb-28 lg:pb-32">
           <div className="max-w-5xl">
-            <p data-hero-fade className="eyebrow mb-6 text-snow/80">
-              {hero.overline}
-            </p>
-            <h1 id="hero-title" data-hero-title className="heading-xl">
-              {hero.headingLines.map((line, i) => (
-                <span key={line} className="block">
-                  {i === 1 ? <span className="serif-accent text-[1.06em]">{line}</span> : line}
-                </span>
-              ))}
+            {/* The eyebrow is part of the h1, so the main heading says what the business is */}
+            <h1 id="hero-title">
+              <span data-hero-fade className="eyebrow mb-6 block text-snow/80">
+                {hero.overline}
+              </span>{" "}
+              <span data-hero-title className="heading-xl block">
+                {hero.headingLines.map((line, i) => (
+                  <span key={line} className="block">
+                    {i > 0 && " "}
+                    {i === 1 ? <span className="serif-accent text-[1.06em]">{line}</span> : line}
+                  </span>
+                ))}
+              </span>
             </h1>
             <div data-hero-copy className="mt-8 max-w-xl">
               <p data-hero-fade className="text-base leading-relaxed text-snow/85 sm:text-lg">

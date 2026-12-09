@@ -53,12 +53,40 @@ export const careers = {
     },
   ],
   apply: {
-    heading: "How to apply",
+    heading: "Apply Online",
     steps: [
-      "Email your CV and a short note about your market and buyer network.",
-      "Use the subject line with the role name so we can find it quickly.",
+      "Fill in the form with your CV and a short note about your market and buyer network.",
+      "We review every application and reply within a week.",
       "Shortlisted candidates are invited to a video call.",
     ],
-    note: "Don't see your role? Send a general application — we're always glad to hear from people who know the garment trade.",
+    note: "Don't see your role? Choose “General application” — we're always glad to hear from people who know the garment trade.",
+    /** Shown above the email / WhatsApp buttons under the form. */
+    altPrompt: "Prefer email or WhatsApp? Send your CV directly:",
+    /** Used instead while online applications are switched off (no database connected). */
+    offline: {
+      heading: "How to Apply",
+      steps: [
+        "Email your CV and a short note about your market and buyer network.",
+        "Use the subject line with the role name so we can find it quickly.",
+        "Shortlisted candidates are invited to a video call.",
+      ],
+      note: "Don't see your role? Send a general application — we're always glad to hear from people who know the garment trade.",
+    },
+  },
+  /** The online application form */
+  form: {
+    generalRole: "General application",
+    experience: ["Less than 2 years", "2–5 years", "5–10 years", "More than 10 years"],
+    messagePlaceholder: "Your market, the buyers or brands you know, and the products you have sold…",
+    consent: "I agree that Remind Me may store my application and contact me about this and future roles.",
+    submitLabel: "Send Application",
+    success: {
+      heading: "Application received — thank you.",
+      copy: "We review every application and reply within a week. Shortlisted candidates are invited to a video call.",
+    },
+    demoSuccess: {
+      heading: "Thanks — your details look good.",
+      copy: "Online applications aren't switched on yet, so this one wasn't saved. Please email your CV using the button below so it reaches us.",
+    },
   },
 };

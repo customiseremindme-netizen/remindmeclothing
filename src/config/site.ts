@@ -40,10 +40,15 @@ export const site = {
   },
 
   /**
-   * Live website address. Set NEXT_PUBLIC_SITE_URL in Vercel, or change
-   * the fallback here once the domain is known.
+   * Live website address, used for canonical links, the sitemap and search
+   * data. Set NEXT_PUBLIC_SITE_URL in Vercel (e.g. https://www.yourdomain.com).
+   * Without it, Vercel's production domain for the project is used.
    */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://moonmistclothing.vercel.app",
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+    "http://localhost:3000"
+  ).replace(/\/$/, ""),
 
   contact: {
     /** Phone as shown on the site, e.g. "+91 98765 43210". */
@@ -75,9 +80,9 @@ export const site = {
   },
 
   seo: {
-    title: "Knitted Garment Manufacturer in Tiruppur | Custom & Private Label Apparel | Remind Me",
+    title: "Knitted Garment Manufacturer in Tiruppur, India | Remind Me",
     description:
-      "Remind Me is a knitted garment manufacturer in Tiruppur making babywear, kidswear, oversized and streetwear T-shirts, corporate uniforms, sportswear and private-label apparel in bulk.",
+      "Knitted garment manufacturer in Tiruppur, India: T-shirts, oversized streetwear, babywear, kidswear, uniforms and private-label apparel, made in bulk.",
     keywords: [
       "knitted garment manufacturer Tiruppur",
       "garment manufacturer in Tiruppur",
