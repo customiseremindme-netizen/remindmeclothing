@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 
-const PAGES = ["", "/garments", "/fabrics", "/printing", "/moq-terms", "/process", "/contact"];
+const PAGES = ["", "/garments", "/fabrics", "/printing", "/moq-terms", "/process", "/careers", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((path) => ({

@@ -366,6 +366,7 @@ export const footer = {
         { label: "Capabilities", href: "/#capabilities" },
         { label: "Process", href: "/process" },
         { label: "Quality", href: "/process#quality" },
+        { label: "Careers", href: "/careers" },
         { label: "Contact", href: "/contact" },
       ],
     },
