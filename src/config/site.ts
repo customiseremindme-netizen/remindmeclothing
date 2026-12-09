@@ -84,7 +84,7 @@ export const site = {
       "private label clothing manufacturer",
       "bulk garment manufacturing",
     ],
-    ogImage: "/images/01-hero-garment-factory.webp",
+    ogImage: "/images/rm-01-hero-factory-floor.webp",
   },
 } as const;
 
