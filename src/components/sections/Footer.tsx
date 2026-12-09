@@ -10,6 +10,7 @@ export default function Footer() {
     ...socialLinks().map((link) => ({ ...link, external: true })),
     { label: "WhatsApp", href: wa, external: wa.startsWith("http") },
     { label: "Email", href: emailHref(), external: false },
+    { label: `Design studio: ${site.designPartner.name}`, href: site.designPartner.url, external: true },
   ];
 
   return (

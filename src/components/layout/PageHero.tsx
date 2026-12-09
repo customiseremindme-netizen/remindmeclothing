@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import { site } from "@/config/site";
 
-type Props = { overline: string; heading: string; intro: string; crumb: string; children?: React.ReactNode };
+type Props = { overline: string; heading: string; intro: string; crumb: string; path: string; children?: React.ReactNode };
 
 /** Navy page header for guide pages, with an oversized outline word drifting on scroll. */
-export default function PageHero({ overline, heading, intro, crumb, children }: Props) {
+export default function PageHero({ overline, heading, intro, crumb, path, children }: Props) {
   return (
     <section
       id="top"
@@ -41,6 +43,16 @@ export default function PageHero({ overline, heading, intro, crumb, children }: 
         </p>
         {children}
       </div>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+            { "@type": "ListItem", position: 2, name: crumb, item: `${site.url}${path}` },
+          ],
+        }}
+      />
     </section>
   );
 }

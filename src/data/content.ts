@@ -383,3 +383,20 @@ export const footer = {
   connectTitle: "Connect",
   copyright: "© 2026 Remind Me Clothing. All Rights Reserved.",
 };
+
+/* ---------- Branding & design support (links to our design studio) ---------- */
+
+export const branding = {
+  overline: "BRANDING & DESIGN",
+  heading: "Need a Brand, Not Just Garments?",
+  copy: "Starting a clothing label or refreshing your uniforms? Our design studio, Designing Portal, helps you build the brand that goes on the garment — so design and production stay under one roof.",
+  services: [
+    "Logo & brand identity",
+    "Neck labels, swing tags & woven labels",
+    "Packaging & box design",
+    "Print-ready artwork & placements",
+    "Tech packs & garment specs",
+    "Catalogues & lookbooks",
+  ],
+  cta: "Visit Designing Portal",
+};

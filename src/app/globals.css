@@ -21,19 +21,23 @@
   --brand-light: #f5f5f5; /* light neutral */
   --brand-dark: #07070f; /* dark neutral */
 
-  /* Light mode */
-  --canvas: var(--brand-light);
-  --canvas-2: #e9ecf2;
-  --card: #ffffff;
+  /* Light mode — "Mist": soft cool grey instead of bright white.
+     Other options (swap the three values below):
+       Sand  (warm):    --canvas: #efeae1; --canvas-2: #e5ded2; --card: #f7f4ee;
+       Stone (neutral): --canvas: #e9e8e4; --canvas-2: #dedcd6; --card: #f3f2ef;
+       Bright white:    --canvas: #f5f5f5; --canvas-2: #e9ecf2; --card: #ffffff;   */
+  --canvas: #e8ebf0;
+  --canvas-2: #dde2e9;
+  --card: #f3f5f8;
   --fg: var(--brand-dark);
-  --fg-muted: #5b6070;
-  /* Yellow is too faint on light backgrounds, so light areas accent in blue */
-  --accent: var(--brand-secondary);
+  --fg-muted: #525868;
+  /* Yellow is too faint on light backgrounds, so light areas accent in a deeper brand blue */
+  --accent: #0757d6;
   --on-accent: #ffffff;
   --btn-bg: var(--brand-primary);
   --btn-fg: #ffffff;
   --btn-bg-hover: var(--brand-secondary);
-  --line: rgb(7 7 15 / 0.12);
+  --line: rgb(7 7 15 / 0.13);
   /* Always-dark sections are brand navy */
   --night: var(--brand-primary);
   --night-2: #0a3a86;

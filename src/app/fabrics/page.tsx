@@ -18,7 +18,7 @@ export const metadata = pageMeta(
 export default function FabricsPage() {
   return (
     <SiteShell>
-      <PageHero overline={fabrics.overline} heading={fabrics.heading} intro={fabrics.intro} crumb="Fabrics" />
+      <PageHero overline={fabrics.overline} heading={fabrics.heading} intro={fabrics.intro} crumb="Fabrics" path="/fabrics" />
       <Materials />
 
       <section data-nav-theme="light" aria-labelledby="gsm-title" className="bg-canvas py-20 text-fg sm:py-28">

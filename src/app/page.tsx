@@ -5,6 +5,7 @@ import About from "@/components/sections/About";
 import Capabilities from "@/components/sections/Capabilities";
 import Products from "@/components/sections/Products";
 import GuidesTeaser from "@/components/sections/GuidesTeaser";
+import BrandingSupport from "@/components/sections/BrandingSupport";
 import WhyUs from "@/components/sections/WhyUs";
 import BigCta from "@/components/sections/BigCta";
 import StructuredData from "@/components/StructuredData";
@@ -19,6 +20,7 @@ export default function HomePage() {
       <Capabilities />
       <Products />
       <GuidesTeaser />
+      <BrandingSupport />
       <WhyUs />
       <BigCta />
       <StructuredData />

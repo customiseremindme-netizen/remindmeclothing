@@ -5,6 +5,7 @@ import Overline from "@/components/ui/Overline";
 import { careers } from "@/data/careers";
 import { site, whatsappHref } from "@/config/site";
 import { pageMeta } from "@/lib/meta";
+import JsonLd from "@/components/JsonLd";
 
 export const metadata = pageMeta(
   "Careers — Overseas Sales Associate",
@@ -37,7 +38,7 @@ export default function CareersPage() {
 
   return (
     <SiteShell>
-      <PageHero overline={careers.overline} heading={careers.heading} intro={careers.intro} crumb="Careers" />
+      <PageHero overline={careers.overline} heading={careers.heading} intro={careers.intro} crumb="Careers" path="/careers" />
 
       <section data-nav-theme="light" aria-label="Why join us" className="bg-canvas py-20 text-fg sm:py-24">
         <ul data-reveal="stagger" className="container-x grid gap-5 sm:grid-cols-3">
@@ -142,6 +143,23 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
+      {roles.map((role) => (
+        <JsonLd
+          key={role.slug}
+          data={{
+            "@context": "https://schema.org",
+            "@type": "JobPosting",
+            title: role.title,
+            description: `<p>${role.summary}</p><p><strong>Responsibilities:</strong></p><ul>${role.responsibilities.map((r) => `<li>${r}</li>`).join("")}</ul><p><strong>Requirements:</strong></p><ul>${role.requirements.map((r) => `<li>${r}</li>`).join("")}</ul>`,
+            datePosted: role.datePosted,
+            employmentType: ["FULL_TIME", "PART_TIME", "CONTRACTOR"],
+            jobLocationType: "TELECOMMUTE",
+            applicantLocationRequirements: role.countries.map((c) => ({ "@type": "Country", name: c })),
+            hiringOrganization: { "@type": "Organization", name: site.legalName, sameAs: site.url, logo: `${site.url}/brand/remindme-icon-512.png` },
+            directApply: false,
+          }}
+        />
+      ))}
     </SiteShell>
   );
 }

@@ -6,17 +6,18 @@ type Part = { id: string; label: string; detail: string };
 
 /* Where each numbered marker sits on the drawing (200 × 200 space). */
 const POINTS: Record<string, [number, number]> = {
-  collar: [116, 39],
-  tape: [84, 37],
-  label: [100, 49],
-  shoulder: [140, 36],
-  sleeve: [170, 80],
-  print: [100, 98],
-  side: [148, 128],
-  hem: [100, 176],
+  collar: [117, 33],
+  tape: [84, 26],
+  label: [100, 31],
+  shoulder: [137, 28],
+  sleeve: [168, 74],
+  print: [100, 99],
+  side: [144, 132],
+  hem: [100, 178],
 };
 
-const BODY = "M70 30 L50 38 L20 62 L34 88 L52 78 L52 180 L148 180 L148 78 L166 88 L180 62 L150 38 L130 30 Q100 52 70 30 Z";
+const BODY =
+  "M74 24 L52 32 L22 62 L38 80 L56 68 L57 182 Q100 186 143 182 L144 68 L162 80 L178 62 L148 32 L126 24 C120 47 80 47 74 24 Z";
 
 /** Annotated T-shirt: numbered markers on the drawing match the list beside it. */
 export default function TeeAnatomy({ parts }: { parts: Part[] }) {
@@ -38,13 +39,12 @@ export default function TeeAnatomy({ parts }: { parts: Part[] }) {
         >
           <path data-fill d={BODY} fill="currentColor" fillOpacity={0.05} stroke="none" />
           <path data-stroke d={BODY} strokeWidth={1.2} />
-          <path data-stroke d="M76 33 Q100 47 124 33" strokeWidth={0.9} />
-          <path data-stroke d="M80 34 Q100 44 120 34" strokeWidth={0.6} strokeDasharray="1.5 1.5" />
-          <path data-stroke d="M30 81 L47 72 M153 72 L170 81" strokeWidth={0.9} />
-          <path data-stroke d="M52 172 L148 172" strokeWidth={0.9} />
-          <path data-stroke d="M52 78 L52 46 M148 78 L148 46" strokeWidth={0.9} />
-          <rect data-fill x="95" y="46" width="10" height="6" rx="1" strokeWidth={0.7} />
-          <rect data-fill x="72" y="72" width="56" height="54" rx="2" strokeWidth={0.7} strokeDasharray="3 2" className="text-accent" stroke="currentColor" />
+          <path data-stroke d="M74 24 Q100 29 126 24" strokeWidth={0.9} />
+          <path data-stroke d="M79 25.5 C84 41 116 41 121 25.5" strokeWidth={0.9} />
+          <path data-stroke d="M52 32 Q51 52 56 68 M148 32 Q149 52 144 68" strokeWidth={0.9} />
+          <path data-fill d="M25.7 58.7 L41.7 76.7 M174.3 58.7 L158.3 76.7 M57 176 Q100 180 143 176" strokeWidth={0.6} strokeDasharray="2 1.8" />
+          <rect data-fill x="95" y="28" width="10" height="6" rx="1" strokeWidth={0.7} />
+          <rect data-fill x="72" y="68" width="56" height="58" rx="2" strokeWidth={0.7} strokeDasharray="3 2" className="text-accent" stroke="currentColor" />
           {parts.map((part, i) => {
             const [x, y] = POINTS[part.id] ?? [100, 100];
             const on = active === part.id;

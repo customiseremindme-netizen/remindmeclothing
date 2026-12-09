@@ -3,6 +3,7 @@ import PageHero from "@/components/layout/PageHero";
 import { MoqHighlights, MoqTable, OrderTimeline, TermsList } from "@/components/guides/MoqBlocks";
 import GuideNext from "@/components/guides/GuideCta";
 import BigCta from "@/components/sections/BigCta";
+import Faq from "@/components/guides/Faq";
 import { moq } from "@/data/guides";
 import { pageMeta } from "@/lib/meta";
 
@@ -15,7 +16,7 @@ export const metadata = pageMeta(
 export default function MoqPage() {
   return (
     <SiteShell>
-      <PageHero overline={moq.overline} heading={moq.heading} intro={moq.intro} crumb="MOQ & Terms" />
+      <PageHero overline={moq.overline} heading={moq.heading} intro={moq.intro} crumb="MOQ & Terms" path="/moq-terms" />
 
       <section data-nav-theme="light" aria-labelledby="moq-title" className="bg-canvas py-20 text-fg sm:py-28">
         <div className="container-x">
@@ -42,6 +43,7 @@ export default function MoqPage() {
         </div>
       </section>
 
+      <Faq />
       <GuideNext current="/moq-terms" />
       <BigCta />
     </SiteShell>

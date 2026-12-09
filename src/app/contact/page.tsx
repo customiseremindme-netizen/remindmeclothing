@@ -17,7 +17,7 @@ export default function ContactPage() {
         overline="CONTACT"
         heading="Let's Talk About Your Order."
         intro="Share your garment, quantity and timeline. We usually reply within one working day."
-        crumb="Contact"
+        crumb="Contact" path="/contact"
       />
       <EnquiryForm />
       <Contact />

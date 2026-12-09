@@ -21,6 +21,10 @@ export const careers = {
     {
       open: true,
       slug: "overseas-sales-associate",
+      /** Date the role was published (YYYY-MM-DD) — shown to job search engines. */
+      datePosted: "2026-12-09",
+      /** Countries the role is open to (ISO names) — used by job search engines. */
+      countries: ["United Kingdom", "Germany", "France", "Netherlands", "United Arab Emirates", "Saudi Arabia", "United States", "Canada", "Australia"],
       title: "Overseas Sales Associate",
       type: "Full-time or part-time · Commission-based options",
       location: "Remote — UK, Europe, Middle East, USA, Australia and other markets",

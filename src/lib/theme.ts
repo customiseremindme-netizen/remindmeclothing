@@ -14,7 +14,7 @@ function apply(theme: Theme, animate: boolean) {
     window.setTimeout(() => html.classList.remove("theme-anim"), 650);
   }
   html.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#07070F" : "#F5F5F5");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#07070F" : "#E8EBF0");
 }
 
 /** Called by the toggle: switches theme and remembers the choice. */

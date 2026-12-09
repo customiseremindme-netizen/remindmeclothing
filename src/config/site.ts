@@ -49,7 +49,7 @@ export const site = {
     /** Phone as shown on the site, e.g. "+91 98765 43210". */
     phone: "+91 96009 08127",
     /** WhatsApp number in international format, digits only, e.g. "919876543210". */
-    whatsapp: "[ADD WHATSAPP]",
+    whatsapp: "919600908127",
     /** Default message pre-filled when someone opens WhatsApp. */
     whatsappMessage: "Hello Remind Me, I have a garment manufacturing requirement.",
     email: "info@remindmeclothing.com",
@@ -59,6 +59,12 @@ export const site = {
      * Replace with the exact factory pin link when available.
      */
     directionsUrl: "https://www.google.com/maps/search/?api=1&query=Tiruppur%2C%20Tamil%20Nadu%2C%20India",
+  },
+
+  /** Our branding & design studio, linked from the Branding section and footer. */
+  designPartner: {
+    name: "Designing Portal",
+    url: "https://designingportal.com",
   },
 
   social: {

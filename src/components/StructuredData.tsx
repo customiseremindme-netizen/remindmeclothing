@@ -1,5 +1,6 @@
 import { site, isPlaceholder, socialLinks } from "@/config/site";
 import { logos, products } from "@/data/content";
+import { garments } from "@/data/guides";
 
 /**
  * Organization / LocalBusiness / WebSite schema using only supplied facts.
@@ -44,7 +45,34 @@ export default function StructuredData() {
         image: `${site.url}${site.seo.ogImage}`,
         address,
         areaServed: "IN",
-        knowsAbout: products.items.map((p) => p.title),
+        knowsAbout: [
+          "Knitted garment manufacturing",
+          "Private label clothing",
+          "Screen printing, DTF, sublimation and embroidery",
+          ...products.items.map((p) => p.title),
+        ],
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "sales",
+            ...(isPlaceholder(phone) ? {} : { telephone: phone }),
+            ...(isPlaceholder(email) ? {} : { email }),
+            areaServed: "Worldwide",
+            availableLanguage: ["English"],
+          },
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Knitted garment manufacturing",
+          itemListElement: garments.items.map((g) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: `${g.name} manufacturing`,
+              description: `${g.note} Fabrics: ${g.fabrics.join(", ")}. Typical weight ${g.gsm} GSM.`,
+            },
+          })),
+        },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],

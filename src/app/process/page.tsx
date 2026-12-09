@@ -20,7 +20,7 @@ export default function ProcessPage() {
         overline="PROCESS & QUALITY"
         heading="From Sample to Dispatch, Step by Step."
         intro="A structured workflow with checks at every stage, so the last garment of your order matches the approved sample."
-        crumb="Process"
+        crumb="Process" path="/process"
       />
       <Process />
       <BulkProduction />

@@ -5,6 +5,7 @@ import PrintMatrix from "@/components/guides/PrintMatrix";
 import DecisionFlow from "@/components/guides/DecisionFlow";
 import GuideNext from "@/components/guides/GuideCta";
 import BigCta from "@/components/sections/BigCta";
+import BrandingSupport from "@/components/sections/BrandingSupport";
 import { printing } from "@/data/guides";
 import { pageMeta } from "@/lib/meta";
 
@@ -17,7 +18,7 @@ export const metadata = pageMeta(
 export default function PrintingPage() {
   return (
     <SiteShell>
-      <PageHero overline={printing.overline} heading={printing.heading} intro={printing.intro} crumb="Printing" />
+      <PageHero overline={printing.overline} heading={printing.heading} intro={printing.intro} crumb="Printing" path="/printing" />
 
       <section data-nav-theme="light" aria-label="Print methods" className="bg-canvas py-20 text-fg sm:py-28">
         <div className="container-x">
@@ -42,6 +43,7 @@ export default function PrintingPage() {
         </div>
       </section>
 
+      <BrandingSupport />
       <GuideNext current="/printing" />
       <BigCta />
     </SiteShell>

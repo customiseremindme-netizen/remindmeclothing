@@ -399,3 +399,44 @@ export const moq = {
     ],
   },
 };
+
+/* ---------- FAQ (shown on /moq-terms and read by search engines & AI assistants) ---------- */
+
+export const faq = {
+  overline: "QUICK ANSWERS",
+  heading: "Frequently Asked Questions.",
+  items: [
+    {
+      q: "Where is Remind Me located?",
+      a: "Remind Me Clothing is a knitted garment manufacturer in Tiruppur, Tamil Nadu, India — the country's largest knitwear cluster.",
+    },
+    {
+      q: "What garments do you manufacture?",
+      a: "All types of knitted garments: regular and oversized T-shirts, polos, hoodies, sweatshirts, joggers, sports jerseys, tank tops, babywear and kidswear, corporate and school uniforms, and private-label apparel.",
+    },
+    {
+      q: "What is your minimum order quantity (MOQ)?",
+      a: "Most styles start from 300 pieces per style and 100 pieces per colour; sublimated sports jerseys start from 100 pieces. The final MOQ is confirmed in your quotation.",
+    },
+    {
+      q: "How long does production take?",
+      a: "Sampling usually takes 7–10 days. Bulk production typically takes 30–45 days after sample approval and advance payment, depending on quantity, fabric and decoration.",
+    },
+    {
+      q: "Which printing and embellishment methods do you offer?",
+      a: "Screen printing, DTF, DTG, sublimation, embroidery, puff and high-density print, heat transfer and vinyl, and water-based or discharge printing.",
+    },
+    {
+      q: "Can you make garments under my own brand label?",
+      a: "Yes. We manufacture private-label garments with your woven or printed neck labels, swing tags and custom packaging.",
+    },
+    {
+      q: "Do you help with branding and design?",
+      a: "Yes. Our design studio, Designing Portal, helps with logos, labels, tags, packaging, print-ready artwork and tech packs.",
+    },
+    {
+      q: "What are the payment terms?",
+      a: "Typically 50% advance to confirm the order and the balance before dispatch. Prices are exclusive of GST and freight unless stated.",
+    },
+  ],
+};
