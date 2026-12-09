@@ -36,9 +36,17 @@ export function startLenis() {
 export const getLenis = () => instance;
 
 /** Scroll helper that works with or without Lenis running. */
-export function scrollToTarget(target: string | HTMLElement | number) {
+export function scrollToTarget(target: string | HTMLElement | number, immediate = false) {
   if (instance) {
-    instance.scrollTo(target, { duration: 1.4 });
+    instance.scrollTo(target, immediate ? { immediate: true, force: true } : { duration: 1.4 });
+    return;
+  }
+  if (immediate) {
+    const top =
+      typeof target === "number"
+        ? target
+        : ((typeof target === "string" ? document.querySelector(target) : target)?.getBoundingClientRect().top ?? 0) + window.scrollY;
+    window.scrollTo(0, top);
     return;
   }
   if (typeof target === "number") {

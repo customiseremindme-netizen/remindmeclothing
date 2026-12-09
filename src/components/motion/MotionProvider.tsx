@@ -206,6 +206,17 @@ export default function MotionProvider() {
 
     // Re-measure once fonts and images settle.
     ScrollTrigger.sort();
+
+    // Arriving with a #section in the URL (e.g. "/#process" from another page):
+    // pinned sections change the page height, so jump again once everything is measured.
+    if (location.hash.length > 1) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      window.setTimeout(() => {
+        ScrollTrigger.refresh();
+        const target = document.getElementById(id);
+        if (target) scrollToTarget(target, true);
+      }, 150);
+    }
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);

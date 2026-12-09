@@ -110,11 +110,8 @@ export const logos = {
 
 export const navItems = [
   { label: "About", href: "/#about" },
-  { label: "Products", href: "/#products" },
-  { label: "Process", href: "/process" },
-  { label: "Garments", href: "/garments" },
-  { label: "Fabrics", href: "/fabrics" },
-  { label: "Printing", href: "/printing" },
+  { label: "Products", href: "/garments" },
+  { label: "Process", href: "/#process" },
   { label: "MOQ & Terms", href: "/moq-terms" },
   { label: "Contact", href: "/contact" },
 ];
@@ -131,7 +128,7 @@ export const hero = {
   overline: "GARMENT MANUFACTURING · TIRUPPUR",
   headingLines: ["Made With Precision.", "Built For Brands."],
   copy: "A Tiruppur manufacturer of knitted garments — babywear to oversized streetwear tees and corporate uniforms — taken from first sample to bulk production, inspection and dispatch.",
-  primaryCta: { label: "Explore Capabilities", href: "#capabilities" },
+  primaryCta: { label: "See How We Work", href: "#process" },
   secondaryCta: { label: "Start a Project", href: "/contact" },
   microcopy: "Tiruppur · Tamil Nadu · India",
   scrollCue: "SCROLL TO DISCOVER",
@@ -162,7 +159,7 @@ export const about = {
     "Our work is built on careful sampling, clear specifications and disciplined production, so what you approve is what you receive.",
   ],
   points: ["Sampling to dispatch under one roof", "Clear specifications before production", "Inspection at every stage"],
-  cta: { label: "How we work", href: "/process" },
+  cta: { label: "How we work", href: "#process" },
   image: images.craftsmanship,
   caption: "Stitching on the production floor, Tiruppur",
 };
@@ -363,9 +360,8 @@ export const footer = {
       title: "Company",
       links: [
         { label: "About", href: "/#about" },
-        { label: "Capabilities", href: "/#capabilities" },
-        { label: "Process", href: "/process" },
-        { label: "Quality", href: "/process#quality" },
+        { label: "Process", href: "/#process" },
+        { label: "Production & Quality", href: "/process" },
         { label: "Careers", href: "/careers" },
         { label: "Contact", href: "/contact" },
       ],

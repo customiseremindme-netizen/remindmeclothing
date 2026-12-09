@@ -2,7 +2,7 @@ import SiteShell from "@/components/layout/SiteShell";
 import Hero from "@/components/sections/Hero";
 import Marquee from "@/components/sections/Marquee";
 import About from "@/components/sections/About";
-import Capabilities from "@/components/sections/Capabilities";
+import Process from "@/components/sections/Process";
 import Products from "@/components/sections/Products";
 import GuidesTeaser from "@/components/sections/GuidesTeaser";
 import BrandingSupport from "@/components/sections/BrandingSupport";
@@ -17,7 +17,7 @@ export default function HomePage() {
       <Hero />
       <Marquee />
       <About />
-      <Capabilities />
+      <Process />
       <Products />
       <GuidesTeaser />
       <BrandingSupport />

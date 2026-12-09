@@ -142,7 +142,7 @@ export default function Navigation() {
             <Logo className="h-9 w-auto transition-[filter] duration-500 lg:h-10" />
           </Link>
 
-          <ul className="hidden items-center gap-0.5 xl:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => (
               <li key={item.href}>
                 <Link
@@ -182,7 +182,7 @@ export default function Navigation() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative z-10 -mr-2 grid h-12 w-12 place-items-center xl:hidden"
+              className="relative z-10 -mr-2 grid h-12 w-12 place-items-center lg:hidden"
             >
               {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
             </button>
@@ -190,7 +190,7 @@ export default function Navigation() {
         </nav>
       </header>
 
-      {/* Full-screen menu (phones, tablets and small laptops) */}
+      {/* Full-screen menu (phones and tablets) */}
       <div
         id="mobile-menu"
         ref={menuRef}
@@ -198,7 +198,7 @@ export default function Navigation() {
         aria-modal="true"
         aria-label="Menu"
         inert={!open}
-        className={`scheme-dark fixed inset-0 z-40 flex flex-col overflow-y-auto bg-canvas text-fg transition-[clip-path] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] xl:hidden ${
+        className={`scheme-dark fixed inset-0 z-40 flex flex-col overflow-y-auto bg-canvas text-fg transition-[clip-path] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] lg:hidden ${
           open ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]"
         }`}
       >
