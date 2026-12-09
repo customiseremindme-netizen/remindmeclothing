@@ -8,7 +8,7 @@ export default function Contact() {
   const wa = whatsappHref();
   const rows = [
     { icon: Phone, label: "Phone", value: site.contact.phone, href: phoneHref() },
-    { icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp, href: wa, external: !wa.startsWith("#") },
+    { icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp, href: wa, external: wa.startsWith("http") },
     { icon: Mail, label: "Email", value: site.contact.email, href: emailHref() },
     ...(site.social.instagram
       ? [{ icon: AtSign, label: "Instagram", value: "@" + handleFrom(site.social.instagram), href: site.social.instagram, external: true }]

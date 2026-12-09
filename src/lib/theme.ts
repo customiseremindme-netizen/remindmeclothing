@@ -27,20 +27,6 @@ export function setTheme(theme: Theme) {
   }
 }
 
-/** Follow system changes until the visitor picks a theme themselves. */
-export function followSystemTheme() {
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  const onChange = (e: MediaQueryListEvent) => {
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem(THEME_STORAGE_KEY);
-    } catch {}
-    if (!saved) apply(e.matches ? "dark" : "light", true);
-  };
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-}
-
 function subscribe(callback: () => void) {
   const observer = new MutationObserver(callback);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

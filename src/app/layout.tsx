@@ -51,7 +51,7 @@ export const viewport: Viewport = {
 };
 
 /* Runs before paint: enables reveal start-states only when motion is allowed. */
-const motionScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')}catch(e){}`;
+const motionScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')}catch(e){}try{if(sessionStorage.getItem('rm-preloaded'))document.documentElement.dataset.skipPreloader='1'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

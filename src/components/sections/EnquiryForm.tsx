@@ -67,7 +67,7 @@ export default function EnquiryForm() {
 
   const done = status === "stored" || status === "demo";
   const wa = whatsappHref();
-  const waExternal = !wa.startsWith("#");
+  const waExternal = wa.startsWith("http");
   const message = status === "stored" ? enquiry.success : enquiry.demoSuccess;
 
   return (
@@ -310,7 +310,7 @@ function ErrorText({ id, error }: { id: string; error?: string }) {
 }
 
 function ContactRow({ label, value, href, external }: { label: string; value: string; href: string; external?: boolean }) {
-  const isExternal = external && !href.startsWith("#");
+  const isExternal = external && href.startsWith("http");
   return (
     <div className="flex items-baseline justify-between gap-6">
       <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-fg-muted">{label}</dt>

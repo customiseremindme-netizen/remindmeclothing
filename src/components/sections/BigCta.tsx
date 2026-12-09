@@ -5,7 +5,7 @@ import { whatsappHref } from "@/config/site";
 
 export default function BigCta() {
   const wa = whatsappHref();
-  const external = !wa.startsWith("#");
+  const external = wa.startsWith("http");
 
   return (
     <section

@@ -47,7 +47,7 @@ export const site = {
 
   contact: {
     /** Phone as shown on the site, e.g. "+91 98765 43210". */
-    phone: "[ADD PHONE]",
+    phone: "+91 96009 08127",
     /** WhatsApp number in international format, digits only, e.g. "919876543210". */
     whatsapp: "[ADD WHATSAPP]",
     /** Default message pre-filled when someone opens WhatsApp. */
@@ -96,18 +96,18 @@ export const isPlaceholder = (value: string) => !value || /^\[ADD /.test(value);
 /** WhatsApp chat link, or the enquiry section while the number is not set. */
 export function whatsappHref() {
   const { whatsapp, whatsappMessage } = site.contact;
-  if (isPlaceholder(whatsapp)) return "#enquiry";
+  if (isPlaceholder(whatsapp)) return "/contact";
   return `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappMessage)}`;
 }
 
 export function phoneHref() {
   const { phone } = site.contact;
-  return isPlaceholder(phone) ? "#enquiry" : `tel:${phone.replace(/[^\d+]/g, "")}`;
+  return isPlaceholder(phone) ? "/contact" : `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
 
 export function emailHref() {
   const { email } = site.contact;
-  return isPlaceholder(email) ? "#enquiry" : `mailto:${email}`;
+  return isPlaceholder(email) ? "/contact" : `mailto:${email}`;
 }
 
 /** Full address line for display, falling back to the city. */

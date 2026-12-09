@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { footer } from "@/data/content";
 import { site, whatsappHref, emailHref, socialLinks } from "@/config/site";
 import BackToTop from "@/components/ui/BackToTop";
@@ -7,7 +8,7 @@ export default function Footer() {
   const wa = whatsappHref();
   const connect = [
     ...socialLinks().map((link) => ({ ...link, external: true })),
-    { label: "WhatsApp", href: wa, external: !wa.startsWith("#") },
+    { label: "WhatsApp", href: wa, external: wa.startsWith("http") },
     { label: "Email", href: emailHref(), external: false },
   ];
 
@@ -30,9 +31,15 @@ export default function Footer() {
                 <ul className="mt-5 space-y-1">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <a href={link.href} className="link-underline inline-block py-1.5 text-[15px]">
-                        {link.label}
-                      </a>
+                      {link.href.startsWith("/#") ? (
+                        <a href={link.href} className="link-underline inline-block py-1.5 text-[15px]">
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link href={link.href} className="link-underline inline-block py-1.5 text-[15px]">
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

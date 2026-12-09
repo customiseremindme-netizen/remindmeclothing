@@ -27,6 +27,12 @@ export default function Preloader() {
   useGSAP(
     () => {
       const el = root.current!;
+      // Only once per visit: returning to the home page skips the loader.
+      if (document.documentElement.dataset.skipPreloader) {
+        el.style.display = "none";
+        markLoaded();
+        return;
+      }
       const bar = el.querySelector("[data-bar]");
       const text = el.querySelectorAll("[data-text]");
       const html = document.documentElement;
@@ -36,6 +42,12 @@ export default function Preloader() {
 
       const finish = () => {
         html.style.overflow = "";
+        html.dataset.skipPreloader = "1";
+        try {
+          sessionStorage.setItem("rm-preloaded", "1");
+        } catch {
+          /* storage unavailable — the loader simply shows again next time */
+        }
         delete html.dataset.loading;
         getLenis()?.start();
         el.style.display = "none";

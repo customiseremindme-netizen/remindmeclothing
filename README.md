@@ -15,6 +15,7 @@ Built with Next.js (App Router), TypeScript, Tailwind CSS, GSAP + ScrollTrigger,
 | Images | `public/images/` (replace a file with a new one **using the same file name**) |
 | Logos | `public/brand/` (the white logo is shown dark automatically on light backgrounds); favicon in `src/app/favicon.ico`, `icon.png`, `apple-icon.png` |
 | Colours (light + dark mode) | `src/app/globals.css`, top of the file |
+| Garment types, fabrics & GSM, printing options, MOQ table, order timeline, terms | `src/data/guides.ts` (MOQ, lead times and terms are indicative — confirm before launch) |
 
 Placeholders such as `[ADD PHONE]`, `[ADD WHATSAPP]` and `[ADD EMAIL]` appear on the site until you fill them in `src/config/site.ts`.
 While a value is still a placeholder, its buttons scroll to the enquiry form instead of opening a broken link.
@@ -96,6 +97,8 @@ The service-role key is only used on the server and is never sent to the browser
 
 ## Project structure
 
+Pages: `/` (overview), `/garments`, `/fabrics`, `/printing`, `/moq-terms`, `/process`, `/contact`.
+
 ```text
 src/
   app/
@@ -120,8 +123,8 @@ docs/                    briefs and asset notes
 
 ### Dark mode
 
-- The sun/moon button in the navigation switches themes. The choice is saved in the browser (`localStorage`, key `remindme-theme`).
-- First-time visitors get their device's light/dark setting.
+- The sun/moon button in the navigation switches themes. The choice is saved in the browser (`localStorage`, key `remindme-theme-v2`).
+- The site always opens in the normal (light) theme; dark mode applies only once a visitor turns it on.
 - A tiny script in `layout.tsx` applies the theme before the page paints, so there is no flash.
 - Colours are CSS variables in `globals.css`: `:root` holds light mode, `[data-theme="dark"]` holds dark mode, and `.scheme-dark` marks sections that stay dark in both modes.
 

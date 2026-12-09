@@ -26,9 +26,13 @@ export default function MotionProvider() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]');
       if (!link) return;
-      const href = link.getAttribute("href")!;
+      let href = link.getAttribute("href")!;
+      if (href.startsWith("/#")) {
+        if (location.pathname !== "/") return; // another page: let the browser/Next.js navigate
+        href = href.slice(1);
+      }
       const target = href === "#top" || href === "#" ? 0 : document.querySelector<HTMLElement>(href);
       if (target === null) return;
       e.preventDefault();
@@ -88,6 +92,96 @@ export default function MotionProvider() {
         );
         if (img)
           tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: "power3.out", clearProps: "transform" }, 0);
+      });
+    });
+
+    // Diagrams, charts and counters
+    mm.add(MQ.motion, () => {
+      // SVG line drawings sketch themselves in
+      gsap.utils.toArray<HTMLElement>('[data-reveal="draw"]').forEach((el) => {
+        const strokes = el.querySelectorAll<SVGGeometryElement>("[data-stroke]");
+        const fills = el.querySelectorAll<SVGElement>("[data-fill]");
+        strokes.forEach((path) => {
+          const len = Math.ceil(path.getTotalLength?.() ?? 0) || 1;
+          gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+        });
+        if (fills.length) gsap.set(fills, { autoAlpha: 0 });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%", once: true } });
+        if (strokes.length) tl.to(strokes, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", stagger: 0.06 });
+        if (fills.length) tl.to(fills, { autoAlpha: 1, duration: 0.6, stagger: 0.05 }, strokes.length ? "-=0.7" : 0);
+      });
+
+      // Chart bars grow from their start
+      gsap.utils.toArray<HTMLElement>('[data-reveal="bars"]').forEach((el) => {
+        const bars = el.querySelectorAll("[data-bar]");
+        if (!bars.length) return;
+        gsap.fromTo(
+          bars,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 1.2,
+            ease: "power3.out",
+            stagger: 0.07,
+            scrollTrigger: { trigger: el, start: "top 80%", once: true },
+          },
+        );
+      });
+
+      // Rating dots fill in one after another
+      gsap.utils.toArray<HTMLElement>('[data-reveal="dots"]').forEach((el) => {
+        const dots = el.querySelectorAll("[data-dot-on]");
+        if (!dots.length) return;
+        gsap.from(dots, {
+          scale: 0,
+          duration: 0.5,
+          ease: "back.out(2)",
+          stagger: 0.015,
+          scrollTrigger: { trigger: el, start: "top 85%", once: true },
+        });
+      });
+
+      // Numbers count up
+      gsap.utils.toArray<HTMLElement>("[data-counter]").forEach((el) => {
+        const target = Number(el.dataset.counter) || 0;
+        const state = { n: 0 };
+        el.textContent = "0";
+        gsap.to(state, {
+          n: target,
+          duration: 1.6,
+          ease: "power2.out",
+          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          onUpdate: () => {
+            el.textContent = Math.round(state.n).toLocaleString("en-IN");
+          },
+        });
+      });
+
+      // Oversized outline words drift sideways with scroll
+      gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
+        const amount = Number(el.dataset.drift) || -15;
+        gsap.fromTo(
+          el,
+          { xPercent: 0 },
+          {
+            xPercent: amount,
+            ease: "none",
+            scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: 0.8 },
+          },
+        );
+      });
+
+      // Vertical progress lines fill as their list scrolls past
+      gsap.utils.toArray<HTMLElement>("[data-progress-line]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: { trigger: el.parentElement ?? el, start: "top 60%", end: "bottom 60%", scrub: true },
+          },
+        );
       });
     });
 

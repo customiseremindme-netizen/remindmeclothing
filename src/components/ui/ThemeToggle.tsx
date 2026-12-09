@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
 import { Moon, Sun } from "lucide-react";
-import { followSystemTheme, setTheme, useTheme } from "@/lib/theme";
+import { setTheme, useTheme } from "@/lib/theme";
 
 /** Sun / moon switch in the navigation bar. */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
   const theme = useTheme();
   const dark = theme === "dark";
 
-  useEffect(() => followSystemTheme(), []);
 
   return (
     <button

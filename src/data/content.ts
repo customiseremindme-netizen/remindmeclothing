@@ -109,15 +109,17 @@ export const logos = {
 /* ---------- Navigation ---------- */
 
 export const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "Products", href: "#products" },
-  { label: "Process", href: "#process" },
-  { label: "Quality", href: "#quality" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Products", href: "/#products" },
+  { label: "Process", href: "/process" },
+  { label: "Garments", href: "/garments" },
+  { label: "Fabrics", href: "/fabrics" },
+  { label: "Printing", href: "/printing" },
+  { label: "MOQ & Terms", href: "/moq-terms" },
+  { label: "Contact", href: "/contact" },
 ];
 
-export const navCta = { label: "Start a Project", href: "#enquiry" };
+export const navCta = { label: "Start a Project", href: "/contact" };
 
 /* ---------- Preloader ---------- */
 
@@ -130,7 +132,7 @@ export const hero = {
   headingLines: ["Made With Precision.", "Built For Brands."],
   copy: "A Tiruppur manufacturer of knitted garments — babywear to oversized streetwear tees and corporate uniforms — taken from first sample to bulk production, inspection and dispatch.",
   primaryCta: { label: "Explore Capabilities", href: "#capabilities" },
-  secondaryCta: { label: "Start a Project", href: "#enquiry" },
+  secondaryCta: { label: "Start a Project", href: "/contact" },
   microcopy: "Tiruppur · Tamil Nadu · India",
   scrollCue: "SCROLL TO DISCOVER",
   image: images.hero,
@@ -160,7 +162,7 @@ export const about = {
     "Our work is built on careful sampling, clear specifications and disciplined production, so what you approve is what you receive.",
   ],
   points: ["Sampling to dispatch under one roof", "Clear specifications before production", "Inspection at every stage"],
-  cta: { label: "How we work", href: "#process" },
+  cta: { label: "How we work", href: "/process" },
   image: images.craftsmanship,
   caption: "Stitching on the production floor, Tiruppur",
 };
@@ -231,7 +233,7 @@ export const products = {
     { title: "Custom Orders", copy: "Tell us your garment, fabric, branding and quantity, and we'll work out the right way to make it.", image: images.textiles },
   ],
   ctaHeading: "Have something specific in mind?",
-  cta: { label: "Discuss a Requirement", href: "#enquiry" },
+  cta: { label: "Discuss a Requirement", href: "/contact" },
 };
 
 /* ---------- Manufacturing process ---------- */
@@ -311,7 +313,7 @@ export const bigCta = {
   overline: "Have an apparel requirement?",
   statement: "Let's Manufacture It the Right Way.",
   copy: "Tell us the garment, expected quantity and timeline. We'll come back with the next steps.",
-  primary: { label: "Start an Enquiry", href: "#enquiry" },
+  primary: { label: "Start an Enquiry", href: "/contact" },
   secondary: { label: "WhatsApp Us" },
   image: images.dispatch,
 };
@@ -360,19 +362,20 @@ export const footer = {
     {
       title: "Company",
       links: [
-        { label: "About", href: "#about" },
-        { label: "Capabilities", href: "#capabilities" },
-        { label: "Process", href: "#process" },
-        { label: "Quality", href: "#quality" },
+        { label: "About", href: "/#about" },
+        { label: "Capabilities", href: "/#capabilities" },
+        { label: "Process", href: "/process" },
+        { label: "Quality", href: "/process#quality" },
+        { label: "Contact", href: "/contact" },
       ],
     },
     {
-      title: "Products",
+      title: "Guides",
       links: [
-        { label: "Oversized Tees", href: "#products" },
-        { label: "Babywear & Kidswear", href: "#products" },
-        { label: "Uniforms", href: "#products" },
-        { label: "Private Label", href: "#products" },
+        { label: "Garment Types", href: "/garments" },
+        { label: "Fabrics & GSM", href: "/fabrics" },
+        { label: "Printing Options", href: "/printing" },
+        { label: "MOQ & Terms", href: "/moq-terms" },
       ],
     },
   ],

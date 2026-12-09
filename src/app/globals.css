@@ -408,6 +408,9 @@ html.motion-ok [data-reveal="stagger"] > * {
 html.motion-ok [data-reveal="clip"] {
   clip-path: inset(100% 0 0 0);
 }
+html[data-skip-preloader] [data-preloader] {
+  display: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
