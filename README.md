@@ -84,8 +84,8 @@ The service-role key is only used on the server and is never sent to the browser
 
 ## Push to GitHub and deploy on Vercel
 
-1. **GitHub.** This repository is already connected (`customiseremindme-netizen/moonmistclothing`). Merge the working branch into `main` on GitHub (open a pull request, then click *Merge*).
-2. **Vercel.** Sign in at [vercel.com](https://vercel.com) with GitHub → **Add New… → Project** → import `moonmistclothing`. Vercel detects Next.js automatically, so keep the default settings.
+1. **GitHub.** This repository is already connected (`customiseremindme-netizen/remindmeclothing`). Merge the working branch into `main` on GitHub (open a pull request, then click *Merge*).
+2. **Vercel.** Sign in at [vercel.com](https://vercel.com) with GitHub → **Add New… → Project** → import `remindmeclothing`. Vercel detects Next.js automatically, so keep the default settings.
 3. **Environment variables** (Project → Settings → Environment Variables):
    - `NEXT_PUBLIC_SITE_URL`: your live address, e.g. `https://remindmeclothing.com` (used for canonical links, sitemap and social previews)
    - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: only if you set up Supabase
