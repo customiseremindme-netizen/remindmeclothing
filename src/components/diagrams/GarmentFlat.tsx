@@ -19,50 +19,72 @@ type Shape = {
   scale?: number;
 };
 
+/*
+ * Proportions (200 × 200 grid): high-point shoulder y=30, neck width 36,
+ * shoulder slope 6, sleeves at ~35°, armhole depth ~38, chest x 51–149.
+ */
 const TEE_BODY =
-  "M74 24 L52 32 L22 62 L38 80 L56 68 L57 182 Q100 186 143 182 L144 68 L162 80 L178 62 L148 32 L126 24 C120 47 80 47 74 24 Z";
+  "M82 30 L54 36 L19.6 60 L39 88 L51 74 Q51.5 124 52 172 Q100 175 148 172 Q148.5 124 149 74 L161 88 L180.4 60 L146 36 L118 30 C117 39 109 42 100 42 C91 42 83 39 82 30 Z";
 const TEE_SEAMS = [
-  "M74 24 Q100 29 126 24", // back neck
-  "M79 25.5 C84 41 116 41 121 25.5", // rib collar edge
-  "M52 32 Q51 52 56 68", // set-in armhole
-  "M148 32 Q149 52 144 68",
+  "M82 30 Q100 34.5 118 30", // back neck
+  "M78 31 C79 43 89 47.5 100 47.5 C111 47.5 121 43 122 31", // rib collar seam
+  "M54 36 Q57.5 57 51 74", // set-in armholes
+  "M146 36 Q142.5 57 149 74",
 ];
-const TEE_STITCHES = ["M25.7 58.7 L41.7 76.7", "M174.3 58.7 L158.3 76.7", "M57 176 Q100 180 143 176", "M82 30 C87 44 113 44 118 30"];
+const TEE_STITCHES = [
+  "M23.7 57.2 L43.1 85.2", // sleeve hems
+  "M176.3 57.2 L156.9 85.2",
+  "M52 166 Q100 169 148 166", // bottom hem
+  "M79.5 34.5 C81 45 90 50.5 100 50.5 C110 50.5 119 45 120.5 34.5", // collar cover-stitch
+];
 
 const SHAPES: Record<GarmentShape, Shape> = {
   tee: { body: TEE_BODY, seams: TEE_SEAMS, stitches: TEE_STITCHES },
 
   kidsTee: { body: TEE_BODY, seams: TEE_SEAMS, stitches: TEE_STITCHES, scale: 0.8 },
 
+  /* Dropped shoulder, boxy body, wider rib, short wide sleeves */
   oversized: {
-    body: "M72 22 L40 30 L12 74 L34 90 L48 80 L48 186 L152 186 L152 80 L166 90 L188 74 L160 30 L128 22 C122 44 78 44 72 22 Z",
+    body: "M80 30 L44 40 L14 56 L33 91 L44 96 L44 180 L156 180 L156 96 L167 91 L186 56 L156 40 L120 30 C119 40 110 43 100 43 C90 43 81 40 80 30 Z",
     seams: [
-      "M72 22 Q100 27 128 22",
-      "M78 23.5 C84 46 116 46 122 23.5",
-      "M83 25 C88 40 112 40 117 25", // wide rib
-      "M36 36 Q40 60 48 80", // dropped shoulder
-      "M164 36 Q160 60 152 80",
+      "M80 30 Q100 35 120 30",
+      "M75 31.4 C76 46 88 50.5 100 50.5 C112 50.5 124 46 125 31.4", // wide rib seam
+      "M44 40 Q46.5 68 44 96", // dropped shoulder seam
+      "M156 40 Q153.5 68 156 96",
     ],
-    stitches: ["M15 70 L37 86", "M185 70 L163 86", "M48 179 L152 179"],
+    stitches: ["M18.4 53.6 L37.3 88.8", "M181.6 53.6 L162.7 88.8", "M44 173 L156 173", "M77 35 C79 48 89 53.5 100 53.5 C111 53.5 121 48 123 35"],
   },
 
+  /* Flat-knit collar with points, 2-button placket, rib sleeve bands */
   polo: {
-    body: "M76 24 L52 32 L22 62 L38 80 L56 68 L57 182 Q100 186 143 182 L144 68 L162 80 L178 62 L148 32 L124 24 Q100 30 76 24 Z",
+    body: "M82 30 L54 36 L19.6 60 L39 88 L51 74 Q51.5 124 52 172 Q100 175 148 172 Q148.5 124 149 74 L161 88 L180.4 60 L146 36 L118 30 Q100 33 82 30 Z",
     seams: [
-      "M78 20 Q100 15 122 20", // collar stand
-      "M78 20 L71 31 L88 52 L100 40", // collar wings
-      "M122 20 L129 31 L112 52 L100 40",
-      "M94 40 L94 88 L106 88 L106 40", // placket
-      "M52 32 Q51 52 56 68",
-      "M148 32 Q149 52 144 68",
-      "M26.4 58 L42.4 76", // rib sleeve bands
-      "M173.6 58 L157.6 76",
+      "M82 30 Q100 25 118 30", // collar stand (back)
+      "M82 30 L76 43 Q79 47 92 53 L100 43", // left collar wing
+      "M118 30 L124 43 Q121 47 108 53 L100 43", // right collar wing
+      "M95 44 L95 86 L105 86 L105 44", // placket
+      "M54 36 Q57.5 57 51 74",
+      "M146 36 Q142.5 57 149 74",
+      "M24.5 56.6 L43.9 84.6", // rib sleeve bands
+      "M175.5 56.6 L156.1 84.6",
     ],
-    stitches: ["M57 176 Q100 180 143 176", "M97 44 L97 84"],
+    stitches: ["M52 166 Q100 169 148 166", "M97.5 54 L97.5 84"],
     dots: [
-      [100, 58, 2.6],
-      [100, 74, 2.6],
+      [100, 60, 2.4],
+      [100, 74, 2.4],
     ],
+  },
+
+  /* Raglan sleeves running from the neck, V-neck rib */
+  jersey: {
+    body: "M84 30 L20 64 L35 92 L51 76 Q51.5 124 52 172 Q100 175 148 172 Q148.5 124 149 76 L165 92 L180 64 L116 30 L100 52 Z",
+    seams: [
+      "M84 30 Q100 33 116 30", // back neck
+      "M80 33 L100 60.5 L120 33", // V-neck rib seam
+      "M80 33 Q66 55 51 76", // raglan seams
+      "M120 33 Q134 55 149 76",
+    ],
+    stitches: ["M24.4 61.6 L39.4 89.9", "M175.6 61.6 L160.6 89.9", "M52 166 Q100 169 148 166"],
   },
 
   hoodie: {
@@ -137,18 +159,6 @@ const SHAPES: Record<GarmentShape, Shape> = {
       [96, 26, 2],
       [104, 26, 2],
     ],
-  },
-
-  jersey: {
-    body: "M78 24 L60 30 L26 64 L42 82 L58 70 L58 182 Q100 186 142 182 L142 70 L158 82 L174 64 L140 30 L122 24 L100 50 Z",
-    seams: [
-      "M84 26 L100 44 L116 26", // V-neck rib
-      "M80 26 L58 70", // raglan seams
-      "M120 26 L142 70",
-      "M68 92 L68 182", // side panels
-      "M132 92 L132 182",
-    ],
-    stitches: ["M29.7 60.6 L45.7 78.6", "M170.3 60.6 L154.3 78.6", "M58 176 Q100 180 142 176"],
   },
 
   tank: {
