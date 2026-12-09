@@ -113,7 +113,7 @@ export default function Process() {
                 <li key={stage.title} data-step={i} className="relative pb-16 pl-14 last:pb-0 sm:pb-20 lg:pb-28">
                   <span
                     className={`absolute left-0 top-0 grid h-[31px] w-[31px] place-items-center rounded-full border text-[11px] font-semibold transition-colors duration-500 ${
-                      on ? "border-accent bg-accent text-coal" : "border-line bg-canvas-2 text-fg-muted"
+                      on ? "border-accent bg-accent text-on-accent" : "border-line bg-canvas-2 text-fg-muted"
                     }`}
                     aria-hidden="true"
                   >

@@ -14,51 +14,72 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
+  /* ---- Brand palette ---- */
+  --brand-primary: #052c6d; /* navy */
+  --brand-secondary: #0966ff; /* blue */
+  --brand-accent: #ffcb05; /* yellow */
+  --brand-light: #f5f5f5; /* light neutral */
+  --brand-dark: #07070f; /* dark neutral */
+
   /* Light mode */
-  --canvas: #f5f3ee;
-  --canvas-2: #ece7de;
-  --card: #fbfaf7;
-  --fg: #181818;
-  /* Brand muted is #6F6A63; a touch deeper so body text passes WCAG AA on both light backgrounds */
-  --fg-muted: #6a655e;
-  --accent: #a88a5b;
-  --line: rgb(24 24 24 / 0.12);
-  --night: #111111;
-  --night-2: #1a1a1b;
-  --error: #a4443a;
-  /* The supplied wordmark is white; on light backgrounds it is rendered dark */
+  --canvas: var(--brand-light);
+  --canvas-2: #e9ecf2;
+  --card: #ffffff;
+  --fg: var(--brand-dark);
+  --fg-muted: #5b6070;
+  /* Yellow is too faint on light backgrounds, so light areas accent in blue */
+  --accent: var(--brand-secondary);
+  --on-accent: #ffffff;
+  --btn-bg: var(--brand-primary);
+  --btn-fg: #ffffff;
+  --btn-bg-hover: var(--brand-secondary);
+  --line: rgb(7 7 15 / 0.12);
+  /* Always-dark sections are brand navy */
+  --night: var(--brand-primary);
+  --night-2: #0a3a86;
+  --error: #b3261e;
+  /* The logo file is white; on light backgrounds it is rendered dark */
   --logo-filter: brightness(0);
   --photo-filter: none;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --canvas: #0f0f10;
-  --canvas-2: #171719;
-  --card: #1b1c1f;
-  --fg: #f4f0e8;
-  --fg-muted: #b6b1a7;
-  --accent: #b89967;
+  --canvas: var(--brand-dark);
+  --canvas-2: #0e1018;
+  --card: #141722;
+  --fg: var(--brand-light);
+  --fg-muted: #a9aebb;
+  --accent: var(--brand-accent);
+  --on-accent: var(--brand-dark);
+  --btn-bg: var(--brand-accent);
+  --btn-fg: var(--brand-dark);
+  --btn-bg-hover: #ffd83d;
   --line: rgb(255 255 255 / 0.1);
-  --night: #141416;
-  --night-2: #1b1c1f;
-  --error: #e08a7f;
+  /* A deeper navy so brand sections stay distinct from the near-black page */
+  --night: #04224f;
+  --night-2: #062d66;
+  --error: #f2a49d;
   --logo-filter: none;
   /* Calms bright photos slightly so they sit well on dark backgrounds */
   --photo-filter: brightness(0.9) contrast(1.04);
   color-scheme: dark;
 }
 
-/* Sections that are always dark */
+/* Sections that are always dark (navy): yellow accents, yellow buttons */
 .scheme-dark {
   --canvas: var(--night);
   --canvas-2: var(--night-2);
-  --card: #1b1c1f;
-  --fg: #f4f0e8;
-  --fg-muted: #b6b1a7;
-  --accent: #b89967;
-  --line: rgb(255 255 255 / 0.12);
-  --error: #e08a7f;
+  --card: var(--night-2);
+  --fg: var(--brand-light);
+  --fg-muted: #b4c0d6;
+  --accent: var(--brand-accent);
+  --on-accent: var(--brand-dark);
+  --btn-bg: var(--brand-accent);
+  --btn-fg: var(--brand-dark);
+  --btn-bg-hover: #ffd83d;
+  --line: rgb(255 255 255 / 0.14);
+  --error: #f2a49d;
   --logo-filter: none;
   color: var(--fg);
 }
@@ -70,12 +91,16 @@
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-line: var(--line);
   --color-night: var(--night);
   --color-error: var(--error);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
   /* Fixed colours for text that always sits on photography */
-  --color-snow: #f4f0e8;
-  --color-coal: #111111;
+  --color-snow: #f5f5f5;
+  --color-coal: #07070f;
 }
 
 @theme {
@@ -120,7 +145,7 @@
 
   ::selection {
     background: var(--accent);
-    color: #111111;
+    color: var(--on-accent);
   }
 
   :focus-visible {
@@ -241,11 +266,11 @@ html.theme-anim *::after {
     transform: translateX(3px);
   }
   .btn-primary {
-    background: var(--fg);
-    color: var(--canvas);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
   }
   .btn-primary:hover {
-    background: color-mix(in srgb, var(--fg) 86%, var(--canvas));
+    background: var(--btn-bg-hover);
   }
   .btn-outline {
     border: 1px solid color-mix(in srgb, var(--fg) 30%, transparent);
