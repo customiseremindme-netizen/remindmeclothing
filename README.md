@@ -16,6 +16,7 @@ Built with Next.js (App Router), TypeScript, Tailwind CSS, GSAP + ScrollTrigger,
 | Logos | `public/brand/` (the white logo is shown dark automatically on light backgrounds); favicon in `src/app/favicon.ico`, `icon.png`, `apple-icon.png` |
 | Colours (light + dark mode) | `src/app/globals.css`, top of the file |
 | Garment types, fabrics & GSM, printing options, MOQ table, order timeline, terms | `src/data/guides.ts` (MOQ, lead times and terms are indicative — confirm before launch) |
+| Garment drawings (technical flats) | `public/flats/` — one SVG per garment; replace with black line art using the same file name and a 1000 × 1000 artboard. The prompts and steps are in `docs/garment-flats.md` |
 
 Placeholders such as `[ADD PHONE]`, `[ADD WHATSAPP]` and `[ADD EMAIL]` appear on the site until you fill them in `src/config/site.ts`.
 While a value is still a placeholder, its buttons scroll to the enquiry form instead of opening a broken link.
@@ -118,6 +119,7 @@ src/
   lib/                   gsap, lenis, validation, enquiry storage
 public/images/           supplied photography (do not rename)
 public/brand/            Remind Me logo (SVG traced from the master artwork) and icon
+public/flats/            garment technical flats (SVG line art, coloured by the theme)
 docs/                    briefs and asset notes
 ```
 
@@ -130,7 +132,8 @@ docs/                    briefs and asset notes
 
 ### Motion notes
 
-- Sections opt into animation with `data-reveal="lines" | "fade" | "stagger" | "clip"` and `data-parallax="8"`. This is handled once in `components/motion/MotionProvider.tsx`.
+- Sections opt into animation with `data-reveal="lines" | "fade" | "stagger" | "clip" | "draw"` and `data-parallax="8"`. This is handled once in `components/motion/MotionProvider.tsx`.
+- Inside `data-reveal="draw"`, garment flats (`data-sketch`) wipe in from top to bottom, SVG lines marked `data-stroke` draw along their length, and `data-fill` details fade in after.
 - Heavy effects (hero framing, pinned horizontal products, parallax) run on desktop only. Phones get light, cheap motion.
 - Visitors with *reduce motion* switched on get a static site with every element visible.
 - The hero image layer is isolated in `sections/Hero.tsx`, so a future 3D (React Three Fiber) scene could replace it without touching the rest of the site.

@@ -44,12 +44,17 @@ export default function BrandingSupport() {
           <div className="relative grid aspect-square place-items-center rounded-sm border border-line bg-card p-10">
             <div data-reveal="draw" className="relative h-full w-full text-fg">
               <GarmentFlat shape="oversized" title="oversized T-shirt with brand placements" className="h-full w-full" />
-              <svg viewBox="0 0 200 200" className="pointer-events-none absolute inset-0 h-full w-full text-accent" fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true">
-                <rect data-stroke x="70" y="62" width="60" height="44" rx="2" strokeWidth={1.2} />
-                <path data-stroke d="M80 84 H120 M86 92 H114" strokeWidth={1.2} />
-                <rect data-stroke x="94" y="27" width="12" height="7" rx="1" strokeWidth={1.2} />
-                <path data-stroke d="M150 140 L176 128 L184 146 L158 158 Z" strokeWidth={1.2} />
-                <path data-stroke d="M150 140 Q140 150 152 160" strokeWidth={1} />
+              {/* Brand placements, in the same 1000 × 1000 space as /flats/oversized.svg */}
+              <svg viewBox="0 0 1000 1000" className="pointer-events-none absolute inset-0 h-full w-full text-accent" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {/* Neck label */}
+                <rect data-stroke x="464" y="196" width="72" height="46" rx="8" strokeWidth={7} />
+                {/* Chest print */}
+                <rect data-stroke x="378" y="338" width="244" height="192" rx="10" strokeWidth={7} />
+                <path data-stroke d="M420 418 H580 M446 456 H554" strokeWidth={7} />
+                {/* Swing tag on the side seam */}
+                <path data-stroke d="M772 636 Q786 690 834 698" strokeWidth={5} />
+                <path data-stroke d="M812 676 L918 632 L950 710 L844 754 Z" strokeWidth={7} />
+                <circle data-stroke cx="842" cy="700" r="10" strokeWidth={5} />
               </svg>
             </div>
             <span className="absolute bottom-4 left-4 right-4 flex justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-fg-muted">

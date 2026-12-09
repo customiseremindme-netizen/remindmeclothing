@@ -97,8 +97,10 @@ export default function MotionProvider() {
 
     // Diagrams, charts and counters
     mm.add(MQ.motion, () => {
-      // SVG line drawings sketch themselves in
+      // Line drawings sketch themselves in: garment flats wipe in top to
+      // bottom, SVG strokes draw along their length, details fade in after
       gsap.utils.toArray<HTMLElement>('[data-reveal="draw"]').forEach((el) => {
+        const sketches = el.querySelectorAll<HTMLElement>("[data-sketch]");
         const strokes = el.querySelectorAll<SVGGeometryElement>("[data-stroke]");
         const fills = el.querySelectorAll<SVGElement>("[data-fill]");
         strokes.forEach((path) => {
@@ -107,8 +109,16 @@ export default function MotionProvider() {
         });
         if (fills.length) gsap.set(fills, { autoAlpha: 0 });
         const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%", once: true } });
-        if (strokes.length) tl.to(strokes, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", stagger: 0.06 });
-        if (fills.length) tl.to(fills, { autoAlpha: 1, duration: 0.6, stagger: 0.05 }, strokes.length ? "-=0.7" : 0);
+        if (sketches.length)
+          tl.fromTo(
+            sketches,
+            { clipPath: "inset(0% 0% 100% 0%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "power2.inOut", stagger: 0.08 },
+            0,
+          );
+        if (strokes.length) tl.to(strokes, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", stagger: 0.06 }, 0);
+        if (fills.length)
+          tl.to(fills, { autoAlpha: 1, duration: 0.6, stagger: 0.05 }, strokes.length || sketches.length ? "-=0.6" : 0);
       });
 
       // Chart bars grow from their start

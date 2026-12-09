@@ -10,13 +10,11 @@ export default function GarmentGrid() {
             <GarmentFlat
               shape={g.shape}
               title={g.name}
-              className="h-[78%] w-auto text-fg transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              className="h-[86%] w-auto text-fg transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
             />
-            <span className="absolute left-3 top-3 rounded-full bg-card px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
-              {g.category}
-            </span>
           </div>
-          <h3 className="mt-6 text-xl font-medium tracking-tight">{g.name}</h3>
+          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{g.category}</p>
+          <h3 className="mt-2 text-xl font-medium tracking-tight">{g.name}</h3>
           <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{g.note}</p>
           <dl className="mt-5 space-y-3 border-t border-line pt-5 text-sm">
             <div className="flex gap-3">

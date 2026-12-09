@@ -399,6 +399,27 @@ html.theme-anim *::after {
   }
 }
 
+/* Garment technical flats (GarmentFlat.tsx): the SVG masks the text colour */
+@layer components {
+  .garment-flat {
+    display: block;
+    aspect-ratio: 1;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+  @media (forced-colors: active) {
+    .garment-flat {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}
+
 /* ============================================================
    Motion helpers
    Elements marked for reveal start hidden only once JS has
@@ -411,6 +432,9 @@ html.motion-ok [data-reveal="stagger"] > * {
 }
 html.motion-ok [data-reveal="clip"] {
   clip-path: inset(100% 0 0 0);
+}
+html.motion-ok [data-reveal="draw"] [data-sketch] {
+  clip-path: inset(0 0 100% 0);
 }
 html[data-skip-preloader] [data-preloader] {
   display: none;

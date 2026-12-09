@@ -1,23 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import GarmentFlat from "@/components/diagrams/GarmentFlat";
 
 type Part = { id: string; label: string; detail: string };
 
-/* Where each numbered marker sits on the drawing (200 × 200 space). */
+/* Where each numbered marker sits on /flats/tee.svg (1000 × 1000 space). */
 const POINTS: Record<string, [number, number]> = {
-  collar: [120, 41],
-  tape: [88, 31],
-  label: [100, 36],
-  shoulder: [136, 33],
-  sleeve: [166, 75],
-  print: [100, 97],
-  side: [149, 128],
-  hem: [100, 170],
+  collar: [612, 130],
+  tape: [424, 94],
+  label: [500, 38],
+  shoulder: [706, 121],
+  sleeve: [876, 416],
+  print: [500, 410],
+  side: [784, 690],
+  hem: [500, 921],
 };
 
-const BODY =
-  "M82 30 L54 36 L19.6 60 L39 88 L51 74 Q51.5 124 52 172 Q100 175 148 172 Q148.5 124 149 74 L161 88 L180.4 60 L146 36 L118 30 C117 39 109 42 100 42 C91 42 83 39 82 30 Z";
+/* Markers that sit beside their part get a short leader line to it. */
+const LEADERS: Record<string, [number, number, number, number]> = {
+  label: [500, 64, 500, 104],
+};
 
 /** Annotated T-shirt: numbered markers on the drawing match the list beside it. */
 export default function TeeAnatomy({ parts }: { parts: Part[] }) {
@@ -26,52 +29,71 @@ export default function TeeAnatomy({ parts }: { parts: Part[] }) {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-6">
-        <svg
-          viewBox="0 0 200 200"
-          role="img"
-          aria-label="Diagram of a T-shirt with its main construction parts numbered"
-          className="mx-auto w-full max-w-[520px] text-fg"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          data-reveal="draw"
-        >
-          <path data-fill d={BODY} fill="currentColor" fillOpacity={0.05} stroke="none" />
-          <path data-stroke d={BODY} strokeWidth={1.2} />
-          <path data-stroke d="M82 30 Q100 34.5 118 30" strokeWidth={0.9} />
-          <path data-stroke d="M78 31 C79 43 89 47.5 100 47.5 C111 47.5 121 43 122 31" strokeWidth={0.9} />
-          <path data-stroke d="M54 36 Q57.5 57 51 74 M146 36 Q142.5 57 149 74" strokeWidth={0.9} />
-          <path data-fill d="M23.7 57.2 L43.1 85.2 M176.3 57.2 L156.9 85.2 M52 166 Q100 169 148 166" strokeWidth={0.6} strokeDasharray="2 1.8" />
-          <rect data-fill x="95" y="33.5" width="10" height="5" rx="1" strokeWidth={0.7} />
-          <rect data-fill x="70" y="66" width="60" height="62" rx="2" strokeWidth={0.7} strokeDasharray="3 2" className="text-accent" stroke="currentColor" />
-          {parts.map((part, i) => {
-            const [x, y] = POINTS[part.id] ?? [100, 100];
-            const on = active === part.id;
-            return (
-              <g
-                key={part.id}
-                data-fill
-                className="cursor-pointer"
-                onMouseEnter={() => setActive(part.id)}
-                onMouseLeave={() => setActive(null)}
-              >
-                <circle cx={x} cy={y} r={on ? 7 : 5.5} className="fill-accent transition-all duration-300" stroke="none" />
-                <text
-                  x={x}
-                  y={y + 2.3}
-                  textAnchor="middle"
-                  fontSize="6.5"
-                  fontWeight="700"
-                  className="fill-on-accent"
-                  stroke="none"
+        <div data-reveal="draw" className="relative mx-auto aspect-square w-full max-w-[520px] text-fg">
+          <GarmentFlat
+            shape="tee"
+            title="T-shirt with its main construction parts numbered"
+            className="absolute inset-0 h-full w-full"
+          />
+          <svg
+            viewBox="0 0 1000 1000"
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+          >
+            {/* Print area */}
+            <rect
+              data-fill
+              x="360"
+              y="262"
+              width="280"
+              height="296"
+              rx="12"
+              strokeWidth={4}
+              strokeDasharray="16 11"
+              className="text-accent"
+            />
+            {parts.map((part) => {
+              const leader = LEADERS[part.id];
+              if (!leader) return null;
+              const [x1, y1, x2, y2] = leader;
+              return (
+                <g key={`${part.id}-leader`} data-fill className="text-accent">
+                  <path d={`M${x1} ${y1} L${x2} ${y2}`} strokeWidth={4} />
+                  <circle cx={x2} cy={y2} r={6} fill="currentColor" stroke="none" />
+                </g>
+              );
+            })}
+            {parts.map((part, i) => {
+              const [x, y] = POINTS[part.id] ?? [500, 500];
+              const on = active === part.id;
+              return (
+                <g
+                  key={part.id}
+                  data-fill
+                  className="cursor-pointer"
+                  onMouseEnter={() => setActive(part.id)}
+                  onMouseLeave={() => setActive(null)}
                 >
-                  {i + 1}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+                  <circle cx={x} cy={y} r={on ? 31 : 25} className="fill-accent transition-all duration-300" stroke="none" />
+                  <text
+                    x={x}
+                    y={y + 10}
+                    textAnchor="middle"
+                    fontSize="29"
+                    fontWeight="700"
+                    className="fill-on-accent"
+                    stroke="none"
+                  >
+                    {i + 1}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
       </div>
 
       <ol data-reveal="stagger" className="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:col-span-6">
