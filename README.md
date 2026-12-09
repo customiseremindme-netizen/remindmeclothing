@@ -1,6 +1,6 @@
-# Moon Mist — Garment Manufacturing Website
+# Remind Me — Knitted Garment Manufacturing Website
 
-The website for **Moon Mist**, a garment manufacturer in Tiruppur, Tamil Nadu. *Experience the Difference.*
+The website for **Remind Me** (Remind Me Clothing), a knitted garment manufacturer in Tiruppur, Tamil Nadu: babywear to oversized streetwear tees and corporate uniforms. *Experience the Difference.*
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS, GSAP + ScrollTrigger, Lenis smooth scrolling and Lucide icons.
 
@@ -10,10 +10,10 @@ Built with Next.js (App Router), TypeScript, Tailwind CSS, GSAP + ScrollTrigger,
 
 | What you want to change | File |
 | --- | --- |
-| Phone, WhatsApp, email, business hours, Instagram, directions link, website address, SEO title/description | `src/config/site.ts` |
+| Phone, WhatsApp, email, founder, street address, business hours, Instagram, LinkedIn, directions link, website address, SEO title/description | `src/config/site.ts` |
 | Any heading, paragraph, list, product category, process step, form dropdown options, image choices | `src/data/content.ts` |
 | Images | `public/images/` (replace a file with a new one **using the same file name**) |
-| Logos | `public/brand/` (supplied files; the white wordmark is shown dark automatically on light backgrounds) |
+| Logos | `public/brand/` (the white logo is shown dark automatically on light backgrounds); favicon in `src/app/favicon.ico`, `icon.png`, `apple-icon.png` |
 | Colours (light + dark mode) | `src/app/globals.css`, top of the file |
 
 Placeholders such as `[ADD PHONE]`, `[ADD WHATSAPP]` and `[ADD EMAIL]` appear on the site until you fill them in `src/config/site.ts`.
@@ -87,7 +87,7 @@ The service-role key is only used on the server and is never sent to the browser
 1. **GitHub.** This repository is already connected (`customiseremindme-netizen/moonmistclothing`). Merge the working branch into `main` on GitHub (open a pull request, then click *Merge*).
 2. **Vercel.** Sign in at [vercel.com](https://vercel.com) with GitHub → **Add New… → Project** → import `moonmistclothing`. Vercel detects Next.js automatically, so keep the default settings.
 3. **Environment variables** (Project → Settings → Environment Variables):
-   - `NEXT_PUBLIC_SITE_URL`: your live address, e.g. `https://www.moonmist.in` (used for canonical links, sitemap and social previews)
+   - `NEXT_PUBLIC_SITE_URL`: your live address, e.g. `https://remindmeclothing.com` (used for canonical links, sitemap and social previews)
    - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: only if you set up Supabase
 4. Click **Deploy**. Every later push to `main` redeploys automatically.
 5. **Custom domain.** Project → Settings → Domains → add your domain and follow the DNS instructions.
@@ -114,13 +114,13 @@ src/
   data/content.ts        ← all website copy and image choices
   lib/                   gsap, lenis, validation, enquiry storage
 public/images/           supplied photography (do not rename)
-public/brand/            supplied Moon Mist logos (do not redraw)
+public/brand/            Remind Me logo (SVG traced from the master artwork) and icon
 docs/                    briefs and asset notes
 ```
 
 ### Dark mode
 
-- The sun/moon button in the navigation switches themes. The choice is saved in the browser (`localStorage`, key `moonmist-theme`).
+- The sun/moon button in the navigation switches themes. The choice is saved in the browser (`localStorage`, key `remindme-theme`).
 - First-time visitors get their device's light/dark setting.
 - A tiny script in `layout.tsx` applies the theme before the page paints, so there is no flash.
 - Colours are CSS variables in `globals.css`: `:root` holds light mode, `[data-theme="dark"]` holds dark mode, and `.scheme-dark` marks sections that stay dark in both modes.
@@ -137,3 +137,13 @@ docs/                    briefs and asset notes
 ## Content honesty
 
 Before launch, check that every photo accurately represents the real factory, staff and products, and replace any that don't with approved photography (same file name). Don't add capacity numbers, certifications, client names or export claims unless they are real.
+
+## Security
+
+- Security headers (HSTS, no framing, no MIME sniffing, strict referrer, locked-down browser permissions, a restrictive Content-Security-Policy) are set in `next.config.ts`.
+- The enquiry endpoint accepts posts only from this site, limits each visitor to 5 enquiries per 10 minutes, caps uploads at 4 MB and checks that uploaded files really are JPG, PNG, WEBP or PDF.
+- Run `npm audit` before each release; update with `npm update` and rebuild.
+
+## Redirects
+
+`vercel.json` sends misprinted QR paths (anything starting `/https:` or `/http:`) to the homepage with a temporary (302) redirect.

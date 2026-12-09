@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: site.seo.title,
     description: site.seo.description,
     locale: "en_IN",
-    images: [{ url: site.seo.ogImage, width: 1672, height: 941, alt: "Moon Mist garment manufacturing floor in Tiruppur" }],
+    images: [{ url: site.seo.ogImage, width: 1672, height: 941, alt: "Remind Me knitted garment production floor in Tiruppur" }],
   },
   twitter: {
     card: "summary_large_image",

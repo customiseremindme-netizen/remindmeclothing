@@ -116,7 +116,7 @@ export default function Navigation() {
       >
         <nav aria-label="Main" className="container-x flex h-16 items-center justify-between gap-6 lg:h-[76px]">
           <a href="#top" onClick={go("#top")} className="relative z-10 block py-2" aria-label={`${site.name} — home`}>
-            <Logo className="h-[18px] w-auto transition-[filter] duration-500 sm:h-5" />
+            <Logo className="h-9 w-auto transition-[filter] duration-500 lg:h-10" />
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">

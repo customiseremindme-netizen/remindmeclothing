@@ -1,5 +1,5 @@
 /** Shared by the server layout and the client theme helpers. */
-export const THEME_STORAGE_KEY = "moonmist-theme";
+export const THEME_STORAGE_KEY = "remindme-theme";
 
 /**
  * Inline <head> script: applies the saved theme (or the system preference

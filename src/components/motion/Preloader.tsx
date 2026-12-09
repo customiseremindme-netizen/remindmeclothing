@@ -76,7 +76,7 @@ export default function Preloader() {
     >
       <div className="overflow-hidden">
         <div data-text>
-          <Logo className="h-7 w-auto sm:h-9" sizes="320px" />
+          <Logo className="h-20 w-auto sm:h-28" />
         </div>
       </div>
       <div className="mt-4 overflow-hidden">

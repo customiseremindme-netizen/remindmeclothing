@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Moon Mist theme
+   Remind Me theme
    Colours are CSS variables so the whole site can switch between
    light and dark. Components use the semantic names below
    (bg-canvas, text-fg, text-fg-muted, border-line, text-accent…).

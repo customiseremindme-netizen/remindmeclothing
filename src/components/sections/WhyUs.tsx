@@ -1,7 +1,7 @@
 import Overline from "@/components/ui/Overline";
 import { why } from "@/data/content";
 
-export default function WhyMoonMist() {
+export default function WhyUs() {
   return (
     <section
       id="why"

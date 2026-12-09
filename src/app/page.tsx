@@ -10,7 +10,7 @@ import Products from "@/components/sections/Products";
 import Process from "@/components/sections/Process";
 import BulkProduction from "@/components/sections/BulkProduction";
 import Quality from "@/components/sections/Quality";
-import WhyMoonMist from "@/components/sections/WhyMoonMist";
+import WhyUs from "@/components/sections/WhyUs";
 import Gallery from "@/components/sections/Gallery";
 import BigCta from "@/components/sections/BigCta";
 import EnquiryForm from "@/components/sections/EnquiryForm";
@@ -40,7 +40,7 @@ export default function HomePage() {
         <Process />
         <BulkProduction />
         <Quality />
-        <WhyMoonMist />
+        <WhyUs />
         <Gallery />
         <BigCta />
         <EnquiryForm />

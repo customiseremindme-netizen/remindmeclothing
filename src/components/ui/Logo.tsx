@@ -6,11 +6,10 @@ type Props = {
   className?: string;
   /** "auto" follows the surrounding theme; "light" forces the white logo (e.g. over photos). */
   tone?: "auto" | "light" | "dark";
-  sizes?: string;
 };
 
-/** The supplied horizontal wordmark — never redrawn, only recoloured for contrast. */
-export default function Logo({ className = "h-5 w-auto", tone = "auto", sizes = "200px" }: Props) {
+/** The brand logo (vector, traced from the master artwork) — never redrawn, only recoloured for contrast. */
+export default function Logo({ className = "h-9 w-auto", tone = "auto" }: Props) {
   const { src, width, height } = logos.wordmark;
   const toneClass = tone === "auto" ? "logo-adaptive" : tone === "dark" ? "brightness-0" : "";
   return (
@@ -19,7 +18,7 @@ export default function Logo({ className = "h-5 w-auto", tone = "auto", sizes = 
       width={width}
       height={height}
       alt={site.name}
-      sizes={sizes}
+      unoptimized // SVG is served as-is: crisp at any size and never sent through the image optimizer
       loading="eager"
       className={`${toneClass} ${className}`}
     />

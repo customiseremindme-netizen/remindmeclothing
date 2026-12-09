@@ -1,12 +1,12 @@
 import { footer } from "@/data/content";
-import { site, instagramHref, whatsappHref, emailHref } from "@/config/site";
+import { site, whatsappHref, emailHref, socialLinks } from "@/config/site";
 import BackToTop from "@/components/ui/BackToTop";
 import Logo from "@/components/ui/Logo";
 
 export default function Footer() {
   const wa = whatsappHref();
   const connect = [
-    { label: "Instagram", href: instagramHref(), external: !!site.social.instagram },
+    ...socialLinks().map((link) => ({ ...link, external: true })),
     { label: "WhatsApp", href: wa, external: !wa.startsWith("#") },
     { label: "Email", href: emailHref(), external: false },
   ];
@@ -16,10 +16,10 @@ export default function Footer() {
       <div className="container-x relative z-10 pb-10 pt-24 sm:pt-32">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Logo className="h-6 w-auto sm:h-7" sizes="260px" />
+            <Logo className="h-14 w-auto sm:h-16" />
             <p className="mt-3 font-serif text-2xl italic text-fg-muted">{site.tagline}</p>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-fg-muted">
-              {site.descriptor} · {site.location.city}, {site.location.region}, {site.location.country}
+              {site.legalName} · {site.descriptor} · {site.location.city}, {site.location.region}, {site.location.country}
             </p>
           </div>
 
@@ -65,8 +65,8 @@ export default function Footer() {
       </div>
 
       {/* Large faded wordmark (the supplied logo file) */}
-      <div aria-hidden="true" className="pointer-events-none container-x -mb-[1.5vw] select-none opacity-[0.06]">
-        <Logo className="h-auto w-full" sizes="100vw" />
+      <div aria-hidden="true" className="pointer-events-none container-x -mb-[2vw] select-none opacity-[0.06]">
+        <Logo className="mx-auto h-auto w-[min(100%,1100px)]" />
       </div>
     </footer>
   );

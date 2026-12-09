@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  MOON MIST — WEBSITE CONTENT
+ *  REMIND ME — WEBSITE CONTENT
  *  All headings, paragraphs, lists and image choices live here.
  *  Change text in quotes and the website updates — no other
  *  code edits needed. Keep the image file names as they are.
@@ -23,7 +23,7 @@ export const images = {
     src: "/images/01-hero-garment-factory.webp",
     width: 1672,
     height: 941,
-    alt: "Sewing operator stitching a black garment on the Moon Mist production floor",
+    alt: "Sewing operator stitching a black knitted garment on the production floor",
     position: "40% 45%",
   },
   craftsmanship: {
@@ -72,7 +72,7 @@ export const images = {
     src: "/images/08-minimalist-studio-display.webp",
     width: 1448,
     height: 1086,
-    alt: "Moon Mist T-shirts in ivory, sand, navy, black and grey on a display rail",
+    alt: "Crew-neck T-shirts in ivory, sand, navy, black and grey on a display rail",
     position: "50% 45%",
   },
   privateLabel: {
@@ -91,12 +91,12 @@ export const images = {
   },
 } satisfies Record<string, SiteImage>;
 
-/** Supplied brand logos — used as files, never redrawn. */
+/** Brand logo files — traced from the supplied master artwork, never redrawn. */
 export const logos = {
-  /** White wordmark on transparent background (auto-darkened on light backgrounds). */
-  wordmark: { src: "/brand/moonmist-logo-wordmark-horizontal.png", width: 2048, height: 252 },
-  icon: { src: "/brand/moonmist-logo-icon.png", width: 134, height: 134 },
-  square: { src: "/brand/moonmist-logo-square.png", width: 512, height: 512 },
+  /** White logo on transparent background (auto-darkened on light backgrounds). */
+  wordmark: { src: "/brand/remindme-logo.svg", width: 2445, height: 841 },
+  /** Square icon (the logo's own "R"), used for favicon and search data. */
+  icon: { src: "/brand/remindme-icon-512.png", width: 512, height: 512 },
 };
 
 /* ---------- Navigation ---------- */
@@ -121,7 +121,7 @@ export const preloader = { subtitle: "GARMENT MANUFACTURING · TIRUPPUR" };
 export const hero = {
   overline: "GARMENT MANUFACTURING · TIRUPPUR",
   headingLines: ["Made With Precision.", "Built For Brands."],
-  copy: "A Tiruppur garment manufacturer producing custom and private-label apparel — from first sample to bulk production, inspection and dispatch.",
+  copy: "A Tiruppur manufacturer of knitted garments — babywear to oversized streetwear tees and corporate uniforms — taken from first sample to bulk production, inspection and dispatch.",
   primaryCta: { label: "Explore Capabilities", href: "#capabilities" },
   secondaryCta: { label: "Start a Project", href: "#enquiry" },
   microcopy: "Tiruppur · Tamil Nadu · India",
@@ -132,15 +132,15 @@ export const hero = {
 /* ---------- Marquee ---------- */
 
 export const marqueeItems = [
-  "CUSTOM APPAREL",
-  "BULK PRODUCTION",
-  "PRIVATE LABEL",
+  "KNITTED GARMENTS",
+  "BABYWEAR",
+  "KIDSWEAR",
+  "OVERSIZED TEES",
+  "STREETWEAR",
   "CORPORATE UNIFORMS",
-  "SCHOOL UNIFORMS",
   "SPORTSWEAR",
-  "T-SHIRTS",
-  "JERSEYS",
-  "CUT & SEW",
+  "PRIVATE LABEL",
+  "BULK PRODUCTION",
 ];
 
 /* ---------- About ---------- */
@@ -149,7 +149,7 @@ export const about = {
   overline: "WHO WE ARE",
   heading: "Precise Work, Repeated Consistently.",
   paragraphs: [
-    "Moon Mist is a garment manufacturer in Tiruppur. We turn apparel requirements into finished garments for brands, businesses and institutions — with the same care on every piece.",
+    "Remind Me is a knitted garment manufacturer in Tiruppur. We make every kind of knitted garment — from soft babywear and kidswear to oversized streetwear tees, polos and corporate uniforms — for brands, businesses and institutions, with the same care on every piece.",
     "Our work is built on careful sampling, clear specifications and disciplined production, so what you approve is what you receive.",
   ],
   points: ["Sampling to dispatch under one roof", "Clear specifications before production", "Inspection at every stage"],
@@ -175,7 +175,7 @@ export const capabilities = {
     },
     {
       title: "Custom Manufacturing",
-      copy: "Cut-and-sew production for T-shirts, jerseys, uniforms, corporate apparel and branded garments.",
+      copy: "Cut-and-sew knitwear: babywear, kidswear, regular and oversized T-shirts, polos, jerseys and uniforms.",
     },
     {
       title: "Bulk Production",
@@ -212,14 +212,16 @@ export const materials = {
 export const products = {
   overline: "WHAT WE MANUFACTURE",
   heading: "Garments Made for Different Requirements.",
-  intro: "Production for businesses, institutions, teams and apparel brands.",
+  intro: "Every kind of knitted garment, from the first baby piece to oversized streetwear — for brands, businesses, institutions and teams.",
   items: [
-    { title: "Custom T-Shirts", copy: "T-shirts for brands, events, organisations and promotions, in your choice of fabric, fit and colour.", image: images.tshirtDisplay },
-    { title: "Sports Jerseys", copy: "Team and activewear garments with custom colours, graphics and branding.", image: images.designStudio },
-    { title: "School Uniforms", copy: "Comfortable, durable uniforms for schools and educational institutions.", image: images.bulkProduction },
-    { title: "Corporate Uniforms", copy: "Polos, shirts and staff wear for companies, hospitality and retail teams.", image: images.qualityInspection },
+    { title: "Oversized & Streetwear Tees", copy: "Drop-shoulder, boxy and oversized fits in heavier GSMs, made for streetwear labels.", image: images.tshirtDisplay },
+    { title: "Custom T-Shirts & Polos", copy: "Regular-fit tees and polos for brands, events and promotions, in your choice of fabric, fit and colour.", image: images.bulkProduction },
+    { title: "Babywear & Kidswear", copy: "Soft, comfortable knitted pieces for babies and children, finished with care.", image: images.packing },
+    { title: "Sports & Activewear", copy: "Jerseys, team kits and activewear with custom colours, graphics and branding.", image: images.designStudio },
+    { title: "Corporate Uniforms", copy: "Polos, T-shirts and staff wear for companies, hospitality and retail teams.", image: images.qualityInspection },
+    { title: "School Uniforms", copy: "Comfortable, durable knitted uniforms for schools and educational institutions.", image: images.craftsmanship },
     { title: "Private Label Apparel", copy: "Garments made to your designs and finished under your own label, tags and packaging.", image: images.privateLabel },
-    { title: "Custom Orders", copy: "Tell us your garment, branding and quantity, and we'll work out the right way to make it.", image: images.packing },
+    { title: "Custom Orders", copy: "Tell us your garment, fabric, branding and quantity, and we'll work out the right way to make it.", image: images.textiles },
   ],
   ctaHeading: "Have something specific in mind?",
   cta: { label: "Discuss a Requirement", href: "#enquiry" },
@@ -265,10 +267,10 @@ export const quality = {
   ],
 };
 
-/* ---------- Why Moon Mist ---------- */
+/* ---------- Why Remind Me ---------- */
 
 export const why = {
-  overline: "WHY MOON MIST",
+  overline: "WHY REMIND ME",
   heading: "A Manufacturing Partner, Not Just a Supplier.",
   principles: [
     { title: "Flexible Production", copy: "We work across garment categories and order types." },
@@ -277,13 +279,13 @@ export const why = {
     { title: "Reliable Process", copy: "Sampling, approval, production, inspection, packing and dispatch follow a set workflow." },
   ],
   audiencesTitle: "We manufacture for",
-  audiences: ["Clothing brands", "Schools", "Sports teams", "Corporates", "Hospitality", "Events & organisations"],
+  audiences: ["Clothing & streetwear brands", "Baby & kidswear labels", "Schools", "Sports teams", "Corporates", "Hospitality", "Events & organisations"],
 };
 
 /* ---------- Gallery ---------- */
 
 export const gallery = {
-  overline: "INSIDE MOON MIST",
+  overline: "INSIDE REMIND ME",
   heading: "From the Floor to the Finished Box.",
   items: [
     images.craftsmanship,
@@ -316,12 +318,14 @@ export const enquiry = {
   whatsappPrompt: "Prefer to chat?",
   whatsappLabel: "Message us on WhatsApp",
   garmentTypes: [
-    "T-Shirts",
-    "Sports Jerseys",
+    "Oversized / Streetwear Tees",
+    "T-Shirts & Polos",
+    "Babywear & Kidswear",
+    "Sports & Activewear",
     "School Uniforms",
     "Corporate Uniforms",
-    "Private Label Apparel",
     "Hospitality Uniforms",
+    "Private Label Apparel",
     "Custom Requirement",
   ],
   quantities: ["Below 100", "100–500", "500–1,000", "1,000–5,000", "5,000+"],
@@ -358,13 +362,13 @@ export const footer = {
     {
       title: "Products",
       links: [
-        { label: "T-Shirts", href: "#products" },
-        { label: "Jerseys", href: "#products" },
+        { label: "Oversized Tees", href: "#products" },
+        { label: "Babywear & Kidswear", href: "#products" },
         { label: "Uniforms", href: "#products" },
         { label: "Private Label", href: "#products" },
       ],
     },
   ],
   connectTitle: "Connect",
-  copyright: "© 2026 Moon Mist. All Rights Reserved.",
+  copyright: "© 2026 Remind Me Clothing. All Rights Reserved.",
 };

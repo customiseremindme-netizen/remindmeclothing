@@ -1,8 +1,8 @@
-import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, AtSign, Clock, Link2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Overline from "@/components/ui/Overline";
 import Logo from "@/components/ui/Logo";
 import { contact } from "@/data/content";
-import { site, phoneHref, emailHref, whatsappHref } from "@/config/site";
+import { site, phoneHref, emailHref, whatsappHref, addressLine } from "@/config/site";
 
 export default function Contact() {
   const wa = whatsappHref();
@@ -10,6 +10,12 @@ export default function Contact() {
     { icon: Phone, label: "Phone", value: site.contact.phone, href: phoneHref() },
     { icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp, href: wa, external: !wa.startsWith("#") },
     { icon: Mail, label: "Email", value: site.contact.email, href: emailHref() },
+    ...(site.social.instagram
+      ? [{ icon: AtSign, label: "Instagram", value: "@" + handleFrom(site.social.instagram), href: site.social.instagram, external: true }]
+      : []),
+    ...(site.social.linkedin
+      ? [{ icon: Link2, label: "LinkedIn", value: site.legalName, href: site.social.linkedin, external: true }]
+      : []),
   ];
 
   return (
@@ -24,14 +30,14 @@ export default function Contact() {
 
         <div data-reveal="stagger" className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
           <address className="not-italic">
-            <Logo className="h-7 w-auto" sizes="240px" />
+            <Logo className="h-14 w-auto" />
             <p className="mt-3 text-base text-fg-muted">
               <span className="sr-only">{site.name} — </span>
-              {site.descriptor}
+              {site.legalName} · {site.descriptor}
             </p>
             <p className="mt-6 flex items-start gap-3 text-base">
               <MapPin size={18} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
-              {site.location.city}, {site.location.region}, {site.location.country}
+              {addressLine()}
             </p>
             <p className="mt-3 flex items-start gap-3 text-base">
               <Clock size={18} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
@@ -75,4 +81,9 @@ export default function Contact() {
       </div>
     </section>
   );
+}
+
+/** "https://www.instagram.com/remindmeclothing/" → "remindmeclothing" */
+function handleFrom(url: string) {
+  return url.replace(/\/+$/, "").split("/").pop() ?? url;
 }

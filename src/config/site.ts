@@ -1,22 +1,42 @@
 /**
  * ============================================================
- *  MOON MIST — BUSINESS DETAILS
+ *  REMIND ME — BUSINESS DETAILS
  *  Edit this file to change phone, email, WhatsApp, social links,
- *  business hours and the website address. Nothing else needs
- *  to be touched for these updates.
+ *  founder, address, business hours and the website address.
+ *  Nothing else needs to be touched for these updates.
  * ============================================================
  */
 
 export const site = {
-  name: "Moon Mist",
-  wordmark: "MOON MIST",
+  name: "Remind Me",
+  legalName: "Remind Me Clothing",
+  wordmark: "REMIND ME",
   tagline: "Experience the Difference",
-  descriptor: "Garment Manufacturing",
+  descriptor: "Knitted Garment Manufacturing",
   location: {
     city: "Tiruppur",
     region: "Tamil Nadu",
     country: "India",
     countryCode: "IN",
+    /**
+     * Street address, e.g. "12 Example Road, Tiruppur 641601".
+     * Leave "" to show only the city. Shown on the site and in search data.
+     */
+    street: "",
+    postalCode: "",
+  },
+
+  /**
+   * Founder shown in the About section and in search data.
+   * Leave name "" to hide the founder block.
+   */
+  founder: {
+    name: "",
+    role: "Founder",
+    /** One or two sentences, in the founder's own words if possible. */
+    note: "",
+    /** Optional personal LinkedIn profile URL. */
+    linkedin: "",
   },
 
   /**
@@ -31,8 +51,8 @@ export const site = {
     /** WhatsApp number in international format, digits only, e.g. "919876543210". */
     whatsapp: "[ADD WHATSAPP]",
     /** Default message pre-filled when someone opens WhatsApp. */
-    whatsappMessage: "Hello Moon Mist, I have an apparel manufacturing requirement.",
-    email: "[ADD EMAIL]",
+    whatsappMessage: "Hello Remind Me, I have a garment manufacturing requirement.",
+    email: "info@remindmeclothing.com",
     hours: "Monday – Saturday · 9:00 AM – 7:00 PM",
     /**
      * Google Maps link for the "Get Directions" button.
@@ -42,23 +62,27 @@ export const site = {
   },
 
   social: {
-    /** Full Instagram profile URL, e.g. "https://instagram.com/moonmist". Leave "" to hide. */
-    instagram: "",
+    /** Full profile URLs. Leave "" to hide a link. */
+    instagram: "https://www.instagram.com/remindmeclothing/",
+    /** Company page, e.g. "https://www.linkedin.com/company/remindmeclothing/". */
+    linkedin: "",
   },
 
   seo: {
-    title: "Garment Manufacturer in Tiruppur | Custom Apparel Manufacturing | Moon Mist",
+    title: "Knitted Garment Manufacturer in Tiruppur | Custom & Private Label Apparel | Remind Me",
     description:
-      "Moon Mist is a garment manufacturing company in Tiruppur offering custom T-shirts, jerseys, uniforms, private-label apparel and bulk garment production.",
+      "Remind Me is a knitted garment manufacturer in Tiruppur making babywear, kidswear, oversized and streetwear T-shirts, corporate uniforms, sportswear and private-label apparel in bulk.",
     keywords: [
+      "knitted garment manufacturer Tiruppur",
       "garment manufacturer in Tiruppur",
       "T-shirt manufacturer Tiruppur",
-      "custom garment manufacturer",
-      "uniform manufacturer Tiruppur",
-      "sports jersey manufacturer",
+      "oversized T-shirt manufacturer",
+      "streetwear manufacturer India",
+      "babywear manufacturer Tiruppur",
+      "kidswear manufacturer",
+      "corporate uniform manufacturer Tiruppur",
       "private label clothing manufacturer",
       "bulk garment manufacturing",
-      "apparel manufacturer Tamil Nadu",
     ],
     ogImage: "/images/01-hero-garment-factory.webp",
   },
@@ -86,6 +110,17 @@ export function emailHref() {
   return isPlaceholder(email) ? "#enquiry" : `mailto:${email}`;
 }
 
-export function instagramHref() {
-  return site.social.instagram || "#contact";
+/** Full address line for display, falling back to the city. */
+export function addressLine() {
+  const { street, city, region, postalCode, country } = site.location;
+  const cityLine = [city, postalCode].filter(Boolean).join(" ");
+  return [street, cityLine, region, country].filter(Boolean).join(", ");
+}
+
+/** Social links that have been filled in, in display order. */
+export function socialLinks() {
+  return [
+    { label: "Instagram", href: site.social.instagram },
+    { label: "LinkedIn", href: site.social.linkedin },
+  ].filter((link) => link.href);
 }

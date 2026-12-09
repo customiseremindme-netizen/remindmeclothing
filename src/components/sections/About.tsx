@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Overline from "@/components/ui/Overline";
 import MediaFrame from "@/components/ui/MediaFrame";
 import { about } from "@/data/content";
+import { site } from "@/config/site";
 
 export default function About() {
   return (
@@ -28,6 +29,24 @@ export default function About() {
               </li>
             ))}
           </ul>
+          {/* Founder — appears once a name is set in src/config/site.ts */}
+          {site.founder.name && (
+            <figure data-reveal="fade" className="mt-10 max-w-lg border-l-2 border-accent pl-6">
+              {site.founder.note && (
+                <blockquote className="font-serif text-xl italic leading-snug">“{site.founder.note}”</blockquote>
+              )}
+              <figcaption className="mt-4 text-sm">
+                {site.founder.linkedin ? (
+                  <a href={site.founder.linkedin} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold">
+                    {site.founder.name}
+                  </a>
+                ) : (
+                  <span className="font-semibold">{site.founder.name}</span>
+                )}
+                <span className="text-fg-muted"> · {site.founder.role}, {site.legalName}</span>
+              </figcaption>
+            </figure>
+          )}
           <a
             data-reveal="fade"
             href={about.cta.href}
