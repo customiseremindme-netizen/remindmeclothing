@@ -1,11 +1,35 @@
 import type { NextConfig } from "next";
 
 /**
- * Security headers sent with every page.
- * The Content-Security-Policy blocks plugins, clickjacking (framing), form
- * posts to other sites and <base> tag hijacking, without breaking the inline
- * theme script or Next.js's own scripts.
+ * Content-Security-Policy: the site loads everything from its own origin
+ * (fonts are self-hosted by next/font, images and SVGs live in /public), so
+ * scripts, styles, images, fonts and network requests are limited to 'self'.
+ * Injected scripts from other sites can't load, and nothing can send data
+ * to another server. Inline scripts stay allowed for Next.js and the
+ * theme script; 'unsafe-eval' is only needed by the development server.
+ * If you add a third-party service later (analytics, maps, chat), add its
+ * domain to the matching directive here.
  */
+const isDev = process.env.NODE_ENV === "development";
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "media-src 'self'",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+/** Security headers sent with every page. */
 const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -13,10 +37,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-  {
-    key: "Content-Security-Policy",
-    value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
-  },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
 ];
 
 const nextConfig: NextConfig = {

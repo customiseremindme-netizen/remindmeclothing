@@ -152,8 +152,9 @@ Before launch, check that every photo accurately represents the real factory, st
 
 ## Security
 
-- Security headers (HSTS, no framing, no MIME sniffing, strict referrer, locked-down browser permissions, a restrictive Content-Security-Policy) are set in `next.config.ts`.
-- The enquiry endpoint accepts posts only from this site, limits each visitor to 5 enquiries per 10 minutes, caps uploads at 4 MB and checks that uploaded files really are JPG, PNG, WEBP or PDF.
+- Security headers (HSTS, no framing, no MIME sniffing, strict referrer, locked-down browser permissions) and a Content-Security-Policy are set in `next.config.ts`. The policy only allows scripts, styles, images, fonts and network requests from the site itself. **If you add a third-party service** (analytics, maps, chat widget), add its domain to the matching line in `next.config.ts`, or it will be blocked.
+- The enquiry and job application endpoints accept posts only from this site, rate-limit each visitor, cap uploads at 4 MB and check that files really are what they claim (JPG, PNG, WEBP or PDF for references; PDF or Word for CVs).
+- The admin dashboard uses a signed, HttpOnly, SameSite=Strict session cookie; every admin page, action and download checks it on the server. Uploaded files sit in private storage and open through 10-minute links.
 - Run `npm audit` before each release; update with `npm update` and rebuild.
 
 ## Redirects
