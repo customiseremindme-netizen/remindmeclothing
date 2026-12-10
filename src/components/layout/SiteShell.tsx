@@ -4,6 +4,7 @@ import MotionProvider from "@/components/motion/MotionProvider";
 import CursorFollower from "@/components/motion/CursorFollower";
 import Footer from "@/components/sections/Footer";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
+import StructuredData from "@/components/StructuredData";
 
 /**
  * The frame every page shares: skip link, header, footer, floating WhatsApp
@@ -23,6 +24,7 @@ export default function SiteShell({ children, preloader = false }: { children: R
       <Navigation />
       <main id="main">{children}</main>
       <Footer />
+      <StructuredData />
       <WhatsAppFloat />
       <CursorFollower />
       <MotionProvider />

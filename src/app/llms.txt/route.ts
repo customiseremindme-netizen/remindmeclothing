@@ -1,4 +1,4 @@
-import { site, isPlaceholder } from "@/config/site";
+import { site, isPlaceholder, addressLine } from "@/config/site";
 import { faq, fabrics, garments, guidePages, moq, printing } from "@/data/guides";
 import { careers } from "@/data/careers";
 
@@ -17,10 +17,12 @@ export function GET() {
   const text = [
     `# ${site.legalName}`,
     "",
-    `> ${site.name} (${site.legalName}) is a knitted garment manufacturer in ${site.location.city}, ${site.location.region}, India. It makes custom and private-label knitwear in bulk for clothing brands, streetwear labels, baby and kidswear labels, schools, sports teams, corporates and hospitality businesses, from first sample to bulk production, quality inspection, packing and dispatch, for buyers in India and overseas.`,
+    `> ${site.name} (${site.legalName}) is a knitted garment manufacturer in ${site.location.city}, ${site.location.area}, ${site.location.region}, India. It makes custom and private-label knitwear in bulk for clothing brands, streetwear labels, baby and kidswear labels, schools, sports teams, corporates and hospitality businesses, from first sample to bulk production, quality inspection, packing and dispatch, for buyers in India and overseas.`,
     "",
     `- Website: ${site.url}`,
-    `- Location: ${site.location.city}, ${site.location.region}, India`,
+    `- Address: ${site.legalName}, ${addressLine()}`,
+    `- Google Maps: ${site.location.mapsUrl}`,
+    `- In business since: ${site.foundingDate}`,
     ...(isPlaceholder(email) ? [] : [`- Email: ${email}`]),
     ...(isPlaceholder(phone) ? [] : [`- Phone / WhatsApp: ${phone}`]),
     ...(site.social.instagram ? [`- Instagram: ${site.social.instagram}`] : []),

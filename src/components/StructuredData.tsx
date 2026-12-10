@@ -8,9 +8,11 @@ import { garments } from "@/data/guides";
  * once they are filled in src/config/site.ts.
  */
 export default function StructuredData() {
-  const { phone, email } = site.contact;
-  const { street, city, region, postalCode, countryCode } = site.location;
-  const sameAs = socialLinks().map((link) => link.href);
+  const { phone, email, openingHours } = site.contact;
+  const { street, city, region, postalCode, countryCode, geo, mapsUrl } = site.location;
+  // Google Business Profile, social profiles (LinkedIn: TODO in site.ts) and our design studio
+  const telephone = phone.replace(/^(\+\d{2})\s*(\d{5})\s*(\d{5})$/, "$1 $2$3"); // "+91 9600908127", as on Google
+  const sameAs = [mapsUrl, ...socialLinks().map((link) => link.href), site.designPartner.url];
   const address = {
     "@type": "PostalAddress",
     ...(street ? { streetAddress: street } : {}),
@@ -34,6 +36,7 @@ export default function StructuredData() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        // "ClothingManufacturer" is not a schema.org type, so Organization + LocalBusiness it is.
         "@type": ["Organization", "LocalBusiness"],
         "@id": `${site.url}/#organization`,
         name: site.name,
@@ -44,6 +47,9 @@ export default function StructuredData() {
         logo: `${site.url}${logos.icon.src}`,
         image: `${site.url}${site.seo.ogImage}`,
         address,
+        geo: { "@type": "GeoCoordinates", latitude: geo.latitude, longitude: geo.longitude },
+        hasMap: mapsUrl,
+        foundingDate: site.foundingDate,
         areaServed: ["India", "Worldwide"],
         knowsAbout: [
           "Knitted garment manufacturing",
@@ -55,7 +61,7 @@ export default function StructuredData() {
           {
             "@type": "ContactPoint",
             contactType: "sales",
-            ...(isPlaceholder(phone) ? {} : { telephone: phone }),
+            ...(isPlaceholder(phone) ? {} : { telephone }),
             ...(isPlaceholder(email) ? {} : { email }),
             areaServed: "Worldwide",
             availableLanguage: ["English"],
@@ -75,14 +81,14 @@ export default function StructuredData() {
         },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          opens: "09:00",
-          closes: "19:00",
+          dayOfWeek: openingHours.days,
+          opens: openingHours.opens,
+          closes: openingHours.closes,
         },
         ...founder,
-        ...(isPlaceholder(phone) ? {} : { telephone: phone }),
+        ...(isPlaceholder(phone) ? {} : { telephone }),
         ...(isPlaceholder(email) ? {} : { email }),
-        ...(sameAs.length ? { sameAs } : {}),
+        sameAs,
       },
       {
         "@type": "WebSite",

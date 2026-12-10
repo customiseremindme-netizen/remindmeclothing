@@ -13,18 +13,29 @@ export const site = {
   wordmark: "REMIND ME",
   tagline: "Experience the Difference",
   descriptor: "Knitted Garment Manufacturing",
+  /**
+   * Name, address and phone must match the Google Business Profile exactly.
+   * TODO(owner): confirm the exact door/street wording of `street`.
+   */
   location: {
-    city: "Tiruppur",
+    street: "A.S.M Garden, Semmipalayam, Samigoundanpalayam",
+    city: "Palladam",
+    /** District / knitwear cluster, used in copy ("Palladam, Tiruppur"). */
+    area: "Tiruppur",
     region: "Tamil Nadu",
+    postalCode: "641662",
     country: "India",
     countryCode: "IN",
-    /**
-     * Street address, e.g. "12 Example Road, Tiruppur 641601".
-     * Leave "" to show only the city. Shown on the site and in search data.
-     */
-    street: "",
-    postalCode: "",
+    geo: { latitude: 11.0099714, longitude: 77.2258455 },
+    /** Google Business Profile (Maps) link. */
+    mapsUrl: "https://maps.google.com/?cid=7142405195182214162",
+    /** Lazy-loaded map on /contact (no API key needed). */
+    mapEmbedUrl:
+      "https://maps.google.com/maps?q=Remind%20Me%2C%20Semmipalayam%2C%20Palladam&ll=11.0099714,77.2258455&z=15&output=embed",
   },
+
+  /** Month the business started (schema.org foundingDate). */
+  foundingDate: "2022-12",
 
   /**
    * Founder shown in the About section and in search data.
@@ -41,11 +52,12 @@ export const site = {
 
   /**
    * Live website address, used for canonical links, the sitemap and search
-   * data. Set NEXT_PUBLIC_SITE_URL in Vercel (e.g. https://www.yourdomain.com).
-   * Without it, Vercel's production domain for the project is used.
+   * data. NEXT_PUBLIC_SITE_URL in Vercel wins; production builds otherwise use
+   * https://www.remindmeclothing.com, previews their own Vercel address.
    */
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_ENV === "production" && "https://www.remindmeclothing.com") ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
     "http://localhost:3000"
   ).replace(/\/$/, ""),
@@ -58,24 +70,30 @@ export const site = {
     /** Default message pre-filled when someone opens WhatsApp. */
     whatsappMessage: "Hello Remind Me, I have a garment manufacturing requirement.",
     email: "info@remindmeclothing.com",
-    hours: "Monday – Saturday · 9:00 AM – 7:00 PM",
     /**
-     * Google Maps link for the "Get Directions" button.
-     * Replace with the exact factory pin link when available.
+     * Opening hours — must match Google. Google shows closing at 8 PM.
+     * TODO(owner): confirm the days and the opening time (9 AM is from the old site).
      */
-    directionsUrl: "https://www.google.com/maps/search/?api=1&query=Tiruppur%2C%20Tamil%20Nadu%2C%20India",
+    hours: "Monday – Saturday · 9:00 AM – 8:00 PM",
+    openingHours: {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:00",
+      closes: "20:00",
+    },
+    /** "Get Directions" opens the Google Business Profile. */
+    directionsUrl: "https://maps.google.com/?cid=7142405195182214162",
   },
 
   /** Our branding & design studio, linked from the Branding section and footer. */
   designPartner: {
     name: "Designing Portal",
-    url: "https://designingportal.com",
+    url: "https://www.designingportal.com/",
   },
 
   social: {
     /** Full profile URLs. Leave "" to hide a link. */
     instagram: "https://www.instagram.com/remindmeclothing/",
-    /** Company page, e.g. "https://www.linkedin.com/company/remindmeclothing/". */
+    /** Company page, e.g. "https://www.linkedin.com/company/remindmeclothing/". TODO(owner): add when it exists. */
     linkedin: "",
   },
 
@@ -121,12 +139,14 @@ export function emailHref() {
   return isPlaceholder(email) ? "/contact" : `mailto:${email}`;
 }
 
-/** Full address line for display, falling back to the city. */
+/** Address exactly as on Google: "Street, City, Region Postcode, Country". */
 export function addressLine() {
   const { street, city, region, postalCode, country } = site.location;
-  const cityLine = [city, postalCode].filter(Boolean).join(" ");
-  return [street, cityLine, region, country].filter(Boolean).join(", ");
+  return [street, city, [region, postalCode].filter(Boolean).join(" "), country].filter(Boolean).join(", ");
 }
+
+/** Plain WhatsApp chat link (no pre-filled text), e.g. https://wa.me/919600908127 */
+export const whatsappPlainHref = () => `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`;
 
 /** Social links that have been filled in, in display order. */
 export function socialLinks() {

@@ -21,7 +21,7 @@ const contentSecurityPolicy = [
   "media-src 'self'",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
-  "frame-src 'none'",
+  "frame-src https://maps.google.com https://www.google.com", // Google Maps embed on /contact
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

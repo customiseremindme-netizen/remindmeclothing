@@ -127,10 +127,11 @@ export const preloader = { subtitle: "GARMENT MANUFACTURING · TIRUPPUR" };
 export const hero = {
   overline: "KNITTED GARMENT MANUFACTURER · TIRUPPUR",
   headingLines: ["Made With Precision.", "Built For Brands."],
-  copy: "A Tiruppur manufacturer of knitted garments — babywear to oversized streetwear tees and corporate uniforms — taken from first sample to bulk production, inspection and dispatch.",
+  /* Answer-first summary for search engines and AI assistants (facts supplied by the owner). */
+  copy: "Remind Me Clothing is a knitted garment manufacturer in Palladam, Tiruppur, India, making T-shirts, polos, oversized tees, hoodies, babywear, kidswear, sportswear and uniforms for brands. Starting MOQ is 100 pieces per colour; sampling takes 7–10 days and bulk production 30–45 days. We export worldwide.",
   primaryCta: { label: "See How We Work", href: "#process" },
   secondaryCta: { label: "Start a Project", href: "/contact" },
-  microcopy: "Tiruppur · Tamil Nadu · India",
+  microcopy: "Palladam · Tiruppur · India",
   scrollCue: "SCROLL TO DISCOVER",
   image: images.hero,
 };
@@ -199,6 +200,22 @@ export const founder = {
     { title: "Made in Tiruppur", copy: "Knitting, dyeing, printing and trims sourced close to our floor." },
     { title: "Checked by people", copy: "Measurements, stitching and print checked before anything is packed." },
   ],
+};
+
+/* ---------- Export (shown on /process) ---------- */
+
+export const exportInfo = {
+  overline: "EXPORT",
+  heading: "Made in Tiruppur, Shipped Worldwide.",
+  paragraphs: [
+    "We make garments for brands in India and export worldwide. You can send your enquiry, artwork and approvals by email or WhatsApp from anywhere.",
+    "Finished orders are checked, packed to your requirement and handed to your courier or transporter.",
+  ],
+  /** TODO(owner): list the export documents you provide (e.g. commercial invoice, packing list). Hidden while empty. */
+  documents: [] as string[],
+  /** TODO(owner): countries shipped to so far. Kept hidden until you confirm them. */
+  countries: [] as string[],
+  cta: { label: "Start an export enquiry", href: "/contact" },
 };
 
 /* ---------- Capabilities ---------- */

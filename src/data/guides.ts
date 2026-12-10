@@ -407,36 +407,36 @@ export const faq = {
   heading: "Frequently Asked Questions.",
   items: [
     {
-      q: "Where is Remind Me located?",
-      a: "Remind Me Clothing is a knitted garment manufacturer in Tiruppur, Tamil Nadu, India — the country's largest knitwear cluster.",
-    },
-    {
-      q: "What garments do you manufacture?",
-      a: "All types of knitted garments: regular and oversized T-shirts, polos, hoodies, sweatshirts, joggers, sports jerseys, tank tops, babywear and kidswear, corporate and school uniforms, and private-label apparel.",
-    },
-    {
       q: "What is your minimum order quantity (MOQ)?",
-      a: "Most styles start from 300 pieces per style and 100 pieces per colour; sublimated sports jerseys start from 100 pieces. The final MOQ is confirmed in your quotation.",
+      a: "Our starting MOQ is 100 pieces per colour. Most styles start from 300 pieces per style; sublimated sports jerseys start from 100 pieces in any design mix. The final MOQ is confirmed in your written quotation.",
     },
     {
-      q: "How long does production take?",
-      a: "Sampling usually takes 7–10 days. Bulk production typically takes 30–45 days after sample approval and advance payment, depending on quantity, fabric and decoration.",
+      q: "How long does sampling take?",
+      a: "Sampling usually takes 7–10 days. Fabric, fit and decoration are sampled for your approval before bulk production starts.",
     },
     {
-      q: "Which printing and embellishment methods do you offer?",
+      q: "How long does bulk production take?",
+      a: "Bulk production typically takes 30–45 days after sample approval and advance payment, depending on quantity, fabric and decoration.",
+    },
+    {
+      q: "Do you do private label?",
+      a: "Yes. We manufacture private-label garments with your woven or printed neck labels, swing tags and custom packaging. Our design studio, Designing Portal, can design the labels, tags and packaging too.",
+    },
+    {
+      q: "Which printing methods do you offer?",
       a: "Screen printing, DTF, DTG, sublimation, embroidery, puff and high-density print, heat transfer and vinyl, and water-based or discharge printing.",
     },
     {
-      q: "Can you make garments under my own brand label?",
-      a: "Yes. We manufacture private-label garments with your woven or printed neck labels, swing tags and custom packaging.",
+      q: "Do you export?",
+      a: "Yes. We make garments for brands in India and export worldwide. Orders are packed to your requirement and handed to your courier or transporter.",
     },
     {
-      q: "Do you help with branding and design?",
-      a: "Yes. Our design studio, Designing Portal, helps with logos, labels, tags, packaging, print-ready artwork and tech packs.",
+      q: "Where are you located?",
+      a: "Remind Me Clothing is at A.S.M Garden, Semmipalayam, Samigoundanpalayam, Palladam, Tamil Nadu 641662, India, in the Tiruppur knitwear cluster. Phone and WhatsApp: +91 96009 08127.",
     },
     {
-      q: "What are the payment terms?",
-      a: "Typically 50% advance to confirm the order and the balance before dispatch. Prices are exclusive of GST and freight unless stated.",
+      q: "How do I start an order?",
+      a: "Send your design or reference, garment type, quantity and timeline through the enquiry form, on WhatsApp at +91 96009 08127 or by email to info@remindmeclothing.com. We reply with a written quotation within 1–2 days, then sample for your approval.",
     },
   ],
 };

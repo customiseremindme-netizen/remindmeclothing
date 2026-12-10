@@ -61,7 +61,7 @@ its database, replace my old website at remindmeclothing.com, and set up Google 
    - `ADMIN_PASSWORD` = STOP and let me type it myself (at least 12 characters)
    - `ADMIN_SESSION_SECRET` = a random string of at least 40 letters and numbers. Ask me to generate
      it with my password manager and paste it myself. Mark it Sensitive.
-   - `NEXT_PUBLIC_SITE_URL` = `https://remindmeclothing.com`
+   - `NEXT_PUBLIC_SITE_URL` = `https://www.remindmeclothing.com`
 4. Deployments → latest → Redeploy (untick "use existing build cache"). Wait until it says Ready.
 5. Open the deployment's `.vercel.app` address and check:
    - the home page loads, with the founder section and the navy-and-yellow design
@@ -72,8 +72,8 @@ its database, replace my old website at remindmeclothing.com, and set up Google 
 
 ## Part 4. Point remindmeclothing.com to the new site
 
-1. Vercel → project → Settings → Domains: add `remindmeclothing.com` and `www.remindmeclothing.com`,
-   with www redirecting to remindmeclothing.com. Vercel will show the DNS records it needs.
+1. Vercel → project → Settings → Domains: add `www.remindmeclothing.com` (primary) and
+   `remindmeclothing.com`, with remindmeclothing.com redirecting to www.remindmeclothing.com. Vercel will show the DNS records it needs.
 2. At my domain registrar's DNS page, show me a table of ALL current records first. Then propose only
    these changes and wait for my "yes":
    - the `@`/apex A (or ALIAS) record → the value Vercel shows
@@ -81,9 +81,10 @@ its database, replace my old website at remindmeclothing.com, and set up Google 
    - remove only the old website records that conflict with these two (old A/CNAME for @ and www)
    - leave every MX, TXT, SPF, DKIM, DMARC and other record exactly as it is
 3. Wait until Vercel shows both domains as "Valid Configuration" (this can take minutes to hours).
-   Then check that https://remindmeclothing.com opens the new site with a padlock.
+   Then check that https://www.remindmeclothing.com opens the new site with a padlock, and that
+   https://remindmeclothing.com redirects to it.
 4. If I also own `moonmistclothing.com` (printed on my packaging QR codes), add it to the same Vercel
-   project and set it to redirect to `remindmeclothing.com`. Then test
+   project and set it to redirect to `www.remindmeclothing.com`. Then test
    `https://moonmistclothing.com/https:/moonmistclothing.com/`: it should end on the new home page.
 
 ## Part 5. Retire the old website (only after Part 4 works)
@@ -98,8 +99,8 @@ its database, replace my old website at remindmeclothing.com, and set up Google 
 1. At https://search.google.com/search-console, add a "Domain" property for `remindmeclothing.com`.
    Verify it with the TXT record Google gives. Show me the record before adding it at the registrar.
    It's a new TXT record and doesn't replace any existing one.
-2. Sitemaps → submit `https://remindmeclothing.com/sitemap.xml`. Report the status.
-3. URL Inspection → request indexing for: https://remindmeclothing.com/ , /garments , /fabrics ,
+2. Sitemaps → submit `https://www.remindmeclothing.com/sitemap.xml`. Report the status.
+3. URL Inspection → request indexing for: https://www.remindmeclothing.com/ , /garments , /fabrics ,
    /printing , /moq-terms , /process , /contact , /careers
 4. If there was an older property for the old site, tell me what Pages/Indexing reports show for old
    URLs. Don't use the Removals tool unless I ask.
@@ -107,13 +108,13 @@ its database, replace my old website at remindmeclothing.com, and set up Google 
 ## Part 7. Bing Webmaster Tools (feeds ChatGPT search and Copilot)
 
 1. At https://www.bing.com/webmasters, choose "Import from Google Search Console" (or add the site
-   and verify the same way). Submit `https://remindmeclothing.com/sitemap.xml`.
+   and verify the same way). Submit `https://www.remindmeclothing.com/sitemap.xml`.
 2. In URL Submission, submit the same 8 URLs as above.
 
 ## Part 8. Google Business Profile (local search, optional)
 
 If I have a Google Business Profile for Remind Me Clothing, show me its current details and suggest
-updates: website `https://remindmeclothing.com`, phone +91 96009 08127, primary category
+updates: website `https://www.remindmeclothing.com`, phone +91 96009 08127, primary category
 "Clothing manufacturer" (or the closest match). Make changes only after I approve.
 
 ## Final report

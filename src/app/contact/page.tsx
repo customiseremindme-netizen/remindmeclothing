@@ -5,8 +5,8 @@ import Contact from "@/components/sections/Contact";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
-  "Contact Us — Garment Manufacturing Enquiry",
-  "Start a garment manufacturing project with Remind Me in Tiruppur. Send your requirement, quantity and timeline, or reach us on WhatsApp or email.",
+  "Contact Remind Me — Garment Manufacturer, Palladam, Tiruppur",
+  "Remind Me Clothing, A.S.M Garden, Semmipalayam, Palladam, Tamil Nadu 641662. Call or WhatsApp +91 96009 08127, or send your garment enquiry online.",
   "/contact",
 );
 

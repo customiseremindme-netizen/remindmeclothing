@@ -3,6 +3,7 @@ import PageHero from "@/components/layout/PageHero";
 import BulkProduction from "@/components/sections/BulkProduction";
 import Quality from "@/components/sections/Quality";
 import Gallery from "@/components/sections/Gallery";
+import ExportInfo from "@/components/sections/ExportInfo";
 import BigCta from "@/components/sections/BigCta";
 import { pageMeta } from "@/lib/meta";
 
@@ -23,6 +24,7 @@ export default function ProcessPage() {
       />
       <BulkProduction />
       <Quality />
+      <ExportInfo />
       <Gallery />
       <BigCta />
     </SiteShell>

@@ -2,13 +2,12 @@ import { ArrowUpRight, AtSign, Clock, Link2, Mail, MapPin, MessageCircle, Phone 
 import Overline from "@/components/ui/Overline";
 import Logo from "@/components/ui/Logo";
 import { contact } from "@/data/content";
-import { site, phoneHref, emailHref, whatsappHref, addressLine } from "@/config/site";
+import { site, phoneHref, emailHref, whatsappPlainHref, addressLine } from "@/config/site";
 
 export default function Contact() {
-  const wa = whatsappHref();
   const rows = [
     { icon: Phone, label: "Phone", value: site.contact.phone, href: phoneHref() },
-    { icon: MessageCircle, label: "WhatsApp", value: site.contact.whatsapp, href: wa, external: wa.startsWith("http") },
+    { icon: MessageCircle, label: "WhatsApp", value: site.contact.phone, href: whatsappPlainHref(), external: true },
     { icon: Mail, label: "Email", value: site.contact.email, href: emailHref() },
     ...(site.social.instagram
       ? [{ icon: AtSign, label: "Instagram", value: "@" + handleFrom(site.social.instagram), href: site.social.instagram, external: true }]
@@ -32,8 +31,7 @@ export default function Contact() {
           <address className="not-italic">
             <Logo className="h-14 w-auto" />
             <p className="mt-3 text-base text-fg-muted">
-              <span className="sr-only">{site.name} — </span>
-              {site.legalName} · {site.descriptor}
+              <span className="font-semibold text-fg">{site.legalName}</span> · {site.descriptor}
             </p>
             <p className="mt-6 flex items-start gap-3 text-base">
               <MapPin size={18} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
@@ -77,6 +75,22 @@ export default function Contact() {
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* Map of the Google Business Profile location; loads only when scrolled near */}
+        <div data-reveal="fade" className="lg:col-span-12">
+          <div className="overflow-hidden rounded-sm border border-line bg-card">
+            <iframe
+              src={site.location.mapEmbedUrl}
+              title={`Map: ${site.legalName}, ${site.location.city}`}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="block aspect-[4/3] w-full sm:aspect-[21/9]"
+            />
+          </div>
+          <a href={site.location.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-3 inline-block text-sm text-fg-muted">
+            Open {site.legalName} on Google Maps
+          </a>
         </div>
       </div>
     </section>

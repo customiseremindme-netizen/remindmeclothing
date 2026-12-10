@@ -88,7 +88,7 @@ export default function CareersPage() {
                       </li>
                       <li className="flex items-center gap-2">
                         <MapPin size={15} className="text-accent" aria-hidden="true" />
-                        Reports to {site.location.city} HQ
+                        Reports to {site.location.area} HQ
                       </li>
                     </ul>
                     <p className="mt-6 text-base leading-relaxed sm:text-[17px]">{role.summary}</p>

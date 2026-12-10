@@ -3,7 +3,8 @@ import { site } from "@/config/site";
 
 /** Per-page title, description, canonical and social preview. */
 export function pageMeta(title: string, description: string, path: string): Metadata {
-  const fullTitle = `${title} | ${site.name}`;
+  // Titles that already name the brand are used as written; others get " | Remind Me".
+  const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
   return {
     title: fullTitle,
     description,

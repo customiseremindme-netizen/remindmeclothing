@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { footer } from "@/data/content";
-import { site, whatsappHref, emailHref, socialLinks } from "@/config/site";
+import { site, whatsappHref, emailHref, socialLinks, addressLine, phoneHref, whatsappPlainHref } from "@/config/site";
 import BackToTop from "@/components/ui/BackToTop";
 import Logo from "@/components/ui/Logo";
 
@@ -20,9 +20,24 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <Logo className="h-14 w-auto sm:h-16" />
             <p className="mt-3 font-serif text-2xl italic text-fg-muted">{site.tagline}</p>
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-fg-muted">
-              {site.legalName} · {site.descriptor} · {site.location.city}, {site.location.region}, {site.location.country}
-            </p>
+            {/* Name, address, phone: matches the Google Business Profile */}
+            <address className="mt-6 max-w-sm space-y-2 text-sm not-italic leading-relaxed text-fg-muted">
+              <p>
+                <a href={site.location.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-underline">
+                  <span className="font-semibold text-fg">{site.legalName}</span>
+                  <br />
+                  {addressLine()}
+                </a>
+              </p>
+              <p>
+                <a href={phoneHref()} className="link-underline">{site.contact.phone}</a>
+                {" · "}
+                <a href={whatsappPlainHref()} target="_blank" rel="noopener noreferrer" className="link-underline">WhatsApp</a>
+                {" · "}
+                <a href={emailHref()} className="link-underline">{site.contact.email}</a>
+              </p>
+              <p>{site.contact.hours}</p>
+            </address>
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
