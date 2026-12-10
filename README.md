@@ -155,6 +155,7 @@ Before launch, check that every photo accurately represents the real factory, st
 - Security headers (HSTS, no framing, no MIME sniffing, strict referrer, locked-down browser permissions) and a Content-Security-Policy are set in `next.config.ts`. The policy only allows scripts, styles, images, fonts and network requests from the site itself. **If you add a third-party service** (analytics, maps, chat widget), add its domain to the matching line in `next.config.ts`, or it will be blocked.
 - The enquiry and job application endpoints accept posts only from this site, rate-limit each visitor, cap uploads at 4 MB and check that files really are what they claim (JPG, PNG, WEBP or PDF for references; PDF or Word for CVs).
 - The admin dashboard uses a signed, HttpOnly, SameSite=Strict session cookie; every admin page, action and download checks it on the server. Uploaded files sit in private storage and open through 10-minute links.
+- Uploaded files are stored with a random prefix and the extension of their checked type, never the uploader's own. CSV downloads neutralise spreadsheet formulas, including in Excel set to semicolon separators, and email buttons appear only for plain addresses. Logging out ends the session in that browser; to cut off every session at once (for example after a lost laptop), change `ADMIN_PASSWORD` in Vercel and redeploy.
 - Run `npm audit` before each release; update with `npm update` and rebuild.
 
 ## Redirects

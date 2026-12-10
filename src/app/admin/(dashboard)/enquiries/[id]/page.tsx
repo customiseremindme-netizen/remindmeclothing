@@ -7,7 +7,7 @@ import { saveRecord } from "@/app/admin/actions";
 import RecordForm from "@/components/admin/RecordForm";
 import StatusBadge from "@/components/admin/StatusBadge";
 import { DbError, SetupNotice } from "@/components/admin/Notices";
-import { digits, formatDateTime } from "@/components/admin/format";
+import { digits, formatDateTime, isPlainEmail } from "@/components/admin/format";
 
 export const metadata = { title: "Enquiry" };
 
@@ -50,7 +50,7 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
         <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
           <MessageCircle size={15} aria-hidden="true" /> WhatsApp
         </a>
-        {record.email && (
+        {isPlainEmail(record.email) && (
           <a href={`mailto:${record.email}?subject=${encodeURIComponent("Your enquiry with Remind Me")}`} className="btn btn-outline btn-sm">
             <Mail size={15} aria-hidden="true" /> Email
           </a>

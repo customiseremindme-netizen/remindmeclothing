@@ -67,11 +67,15 @@ export const isRecordId = (id: string) => UUID.test(id);
 
 /** Keeps letters, numbers and a few safe symbols, so a search can't change the meaning of the database filter. */
 export const cleanSearch = (q?: string | null) =>
-  (q ?? "")
-    .replace(/[^\p{L}\p{N}\s@+._'-]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 60);
+  Array.from(
+    (q ?? "")
+      .replace(/[^\p{L}\p{M}\p{N}\s@+._'-]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim(),
+  )
+    .slice(0, 60)
+    .join("")
+    .trim();
 
 function filters(kind: RecordKind, status?: string, q?: string) {
   const term = cleanSearch(q);

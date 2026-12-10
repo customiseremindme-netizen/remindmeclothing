@@ -25,6 +25,10 @@ export function timeAgo(iso: string) {
 
 export const digits = (phone: string) => phone.replace(/\D/g, "");
 
+/** Only plain addresses become mailto: links, so a stored address can't add BCC or body fields to a reply. */
+export const isPlainEmail = (email: string | null): email is string =>
+  !!email && /^[A-Za-z0-9._+'-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(email);
+
 /** Builds a /admin URL keeping the current filters. */
 export function adminHref(path: string, params: Record<string, string | number | undefined>) {
   const qs = Object.entries(params)

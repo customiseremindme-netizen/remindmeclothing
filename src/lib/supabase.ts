@@ -61,11 +61,21 @@ export function totalFrom(res: Response) {
 
 const encodePath = (path: string) => path.split("/").map(encodeURIComponent).join("/");
 
+/* Stored files take the extension of their checked type, never the uploader's (no "CV.jar"). */
+const EXTENSIONS: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "application/pdf": "pdf",
+  "application/msword": "doc",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
+};
+
 /** Uploads a file to a private storage bucket. Returns its path, or undefined if the upload failed. */
 export async function uploadFile(bucket: string, file: File): Promise<string | undefined> {
   const { url, key } = env();
-  const safeName = file.name.replace(/[^\w.-]+/g, "_").slice(-80) || "file";
-  const path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}-${safeName}`;
+  const base = file.name.replace(/\.[^.]*$/, "").replace(/[^\w-]+/g, "_").slice(-60) || "file";
+  const path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}-${base}.${EXTENSIONS[file.type] ?? "bin"}`;
   const res = await fetch(`${url}/storage/v1/object/${bucket}/${encodePath(path)}`, {
     method: "POST",
     headers: { ...auth(key), "Content-Type": file.type || "application/octet-stream", "x-upsert": "false" },

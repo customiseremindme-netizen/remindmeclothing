@@ -47,7 +47,7 @@ export function validateEnquiry(f: EnquiryFields, file?: File | null): FieldErro
   if (!f.phone) errors.phone = "Please enter a phone number.";
   else if (digits.length < 8 || digits.length > 15 || !/^[\d\s+()-]+$/.test(f.phone))
     errors.phone = "Please enter a valid phone number.";
-  if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email))
+  if (f.email && !/^[A-Za-z0-9._+'-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(f.email))
     errors.email = "Please enter a valid email address.";
   if (!enquiryContent.garmentTypes.includes(f.garmentType)) errors.garmentType = "Please choose a garment type.";
   if (!enquiryContent.quantities.includes(f.quantity)) errors.quantity = "Please choose an estimated quantity.";

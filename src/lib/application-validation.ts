@@ -57,7 +57,7 @@ export function validateApplication(f: ApplicationFields, cv?: File | null): App
   const errors: ApplicationErrors = {};
   if (!applyRoles().includes(f.role)) errors.role = "Please choose a role.";
   if (f.fullName.length < 2) errors.fullName = "Please enter your full name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) errors.email = "Please enter a valid email address.";
+  if (!/^[A-Za-z0-9._+'-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(f.email)) errors.email = "Please enter a valid email address.";
   const digits = f.phone.replace(/\D/g, "");
   if (!f.phone) errors.phone = "Please enter a phone number with country code.";
   else if (digits.length < 8 || digits.length > 15 || !/^[\d\s+()-]+$/.test(f.phone))

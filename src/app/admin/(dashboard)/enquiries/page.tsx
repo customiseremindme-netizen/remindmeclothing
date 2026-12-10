@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Paperclip } from "lucide-react";
 import { requireAdmin } from "@/lib/admin/session";
-import { PAGE_SIZE, isStorageConfigured, listRecords, statusCounts, type EnquiryRecord } from "@/lib/admin/data";
+import { PAGE_SIZE, cleanSearch, isStorageConfigured, listRecords, statusCounts, type EnquiryRecord } from "@/lib/admin/data";
 import { isStatus } from "@/lib/admin/statuses";
 import ListControls from "@/components/admin/ListControls";
 import Pagination from "@/components/admin/Pagination";
@@ -17,7 +17,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Se
   await requireAdmin();
   const sp = await searchParams;
   const status = isStatus("enquiry", sp.status) ? sp.status : undefined;
-  const q = (sp.q ?? "").slice(0, 60) || undefined;
+  const q = cleanSearch(sp.q) || undefined;
   const page = Number(sp.page) || 1;
 
   const title = <h1 className="mb-6 text-2xl font-medium tracking-tight sm:text-3xl">Enquiries</h1>;

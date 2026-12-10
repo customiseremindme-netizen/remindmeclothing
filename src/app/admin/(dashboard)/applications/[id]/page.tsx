@@ -7,7 +7,7 @@ import { saveRecord } from "@/app/admin/actions";
 import RecordForm from "@/components/admin/RecordForm";
 import StatusBadge from "@/components/admin/StatusBadge";
 import { DbError, SetupNotice } from "@/components/admin/Notices";
-import { digits, formatDateTime } from "@/components/admin/format";
+import { digits, formatDateTime, isPlainEmail } from "@/components/admin/format";
 
 export const metadata = { title: "Application" };
 
@@ -50,9 +50,11 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
-        <a href={`mailto:${record.email}?subject=${encodeURIComponent(`Your application – ${record.role}`)}`} className="btn btn-outline btn-sm">
-          <Mail size={15} aria-hidden="true" /> Email
-        </a>
+        {isPlainEmail(record.email) && (
+          <a href={`mailto:${record.email}?subject=${encodeURIComponent(`Your application – ${record.role}`)}`} className="btn btn-outline btn-sm">
+            <Mail size={15} aria-hidden="true" /> Email
+          </a>
+        )}
         <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
           <MessageCircle size={15} aria-hidden="true" /> WhatsApp
         </a>
