@@ -21,7 +21,7 @@ export default function Hero() {
       const mm = gsap.matchMedia();
 
       mm.add(MQ.motion, () => {
-        const split = SplitText.create("[data-hero-title] > span", { type: "lines", mask: "lines" });
+        const split = SplitText.create("[data-hero-title] > span", { type: "lines", mask: "lines", linesClass: "split-line" });
         const fades = gsap.utils.toArray<HTMLElement>("[data-hero-fade]");
 
         gsap.set("[data-hero-image] img", { scale: 1.08 });

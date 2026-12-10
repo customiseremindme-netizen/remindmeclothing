@@ -67,7 +67,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-20 flex flex-col-reverse gap-6 border-t border-line pt-6 sm:mt-28 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-fg-muted">{footer.copyright}</p>
+          <div className="flex flex-col gap-1.5 text-sm text-fg-muted sm:flex-row sm:gap-6">
+            <p>{footer.copyright}</p>
+            <p>
+              Designed by{" "}
+              <a href={site.designPartner.url} target="_blank" rel="noopener noreferrer" className="link-underline font-medium text-fg">
+                {site.designPartner.name}
+              </a>
+            </p>
+          </div>
           <BackToTop />
         </div>
       </div>

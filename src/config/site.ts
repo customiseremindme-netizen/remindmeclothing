@@ -31,10 +31,10 @@ export const site = {
    * Leave name "" to hide the founder block.
    */
   founder: {
-    name: "",
+    name: "Surya",
     role: "Founder",
     /** One or two sentences, in the founder's own words if possible. */
-    note: "",
+    note: "A garment carries a brand's name every day it is worn. We make each one as if it were our own.",
     /** Optional personal LinkedIn profile URL. */
     linkedin: "",
   },

@@ -476,3 +476,10 @@ html[data-skip-preloader] [data-preloader] {
     display: none;
   }
 }
+
+/* Line-reveal masks (SplitText, data-reveal="lines"): give descenders (g, y, p) and accents room
+   inside the clipping box, then pull the spacing back so the layout doesn't move. */
+.split-line-mask {
+  padding-block: 0.06em 0.2em;
+  margin-block: -0.06em -0.2em;
+}

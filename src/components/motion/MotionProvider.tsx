@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger, SplitText, MQ } from "@/lib/gsap";
 import { scrollToTarget, startLenis } from "@/lib/lenis";
@@ -21,6 +22,15 @@ export default function MotionProvider() {
     if (window.matchMedia(MQ.reduced).matches) return;
     return startLenis();
   }, []);
+
+  // A new page starts at the top. Smooth scrolling keeps its own position, so without this a page
+  // opened from far down the home page would open at its footer. Links to a #section still land there.
+  const pathname = usePathname();
+  useEffect(() => {
+    if (location.hash.length > 1) return;
+    scrollToTarget(0, true);
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   // Same-page anchor links glide with Lenis instead of jumping.
   useEffect(() => {

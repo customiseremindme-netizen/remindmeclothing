@@ -164,6 +164,43 @@ export const about = {
   caption: "Stitching on the production floor, Tiruppur",
 };
 
+/* ---------- Founder ---------- */
+
+export const founder = {
+  overline: "MEET THE FOUNDER",
+  heading: "Built by a Designer Who Knows Garments.",
+  image: {
+    src: "/images/rm-founder-surya.webp",
+    width: 1200,
+    height: 1499,
+    alt: "Surya, founder of Remind Me, in an olive oversized hoodie",
+    position: "50% 30%",
+  } satisfies SiteImage,
+  paragraphs: [
+    "Remind Me was founded by Surya, who also runs Designing Portal, a branding, packaging and graphic design studio in Tiruppur. Designing labels, tags, packaging and prints for clothing brands showed him the same problem again and again: a brand had a strong idea, but no single partner who understood both the design and the making.",
+    "Remind Me closes that gap. The team that helps shape your brand also samples, produces, checks and packs your garments here in Tiruppur, India's knitwear capital, so what you approve on screen is what arrives in the carton.",
+  ],
+  makesTitle: "What we make",
+  makes: [
+    "Babywear & rompers",
+    "Kidswear sets",
+    "Regular & oversized T-shirts",
+    "Hoodies & sweatshirts",
+    "Polos & corporate uniforms",
+    "School uniforms",
+    "Sports jerseys & activewear",
+    "Joggers & loungewear",
+    "Private label collections",
+  ],
+  fabricsTitle: "Knit fabrics we work with",
+  fabrics: ["Single jersey", "Interlock", "Rib", "Piqué", "French terry", "Fleece", "Cotton-spandex", "Polyester dry-fit"],
+  promises: [
+    { title: "Design-led", copy: "Artwork, labels, tags and packaging planned with the garment, not after it." },
+    { title: "Made in Tiruppur", copy: "Knitting, dyeing, printing and trims sourced close to our floor." },
+    { title: "Checked by people", copy: "Measurements, stitching and print checked before anything is packed." },
+  ],
+};
+
 /* ---------- Capabilities ---------- */
 
 export const capabilities = {
