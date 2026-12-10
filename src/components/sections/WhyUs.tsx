@@ -19,12 +19,12 @@ export default function WhyUs() {
 
         <ol data-reveal="stagger" className="mt-16 grid gap-px overflow-hidden border border-line bg-line sm:mt-24 sm:grid-cols-2 lg:grid-cols-4">
           {why.principles.map((p, i) => (
-            <li key={p.title} className="flex flex-col bg-canvas p-7 sm:p-9">
-              <span className="font-serif text-5xl italic leading-none text-accent" aria-hidden="true">
+            <li key={p.title} className="fill-card flex flex-col bg-canvas p-7 sm:p-9">
+              <span data-fill-icon className="font-serif text-5xl italic leading-none text-accent" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-10 text-xl font-medium tracking-tight sm:text-2xl lg:mt-20">{p.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-fg-muted">{p.copy}</p>
+              <p data-fill-muted className="mt-3 text-base leading-relaxed text-fg-muted">{p.copy}</p>
             </li>
           ))}
         </ol>

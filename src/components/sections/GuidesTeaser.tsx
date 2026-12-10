@@ -55,21 +55,21 @@ export default function GuidesTeaser() {
             <li key={g.href}>
               <Link
                 href={g.href}
-                className="group flex h-full flex-col rounded-sm border border-line bg-card p-6 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-accent hover:shadow-[0_20px_40px_-24px_rgb(5_44_109/0.45)]"
+                className="fill-card group flex h-full flex-col overflow-hidden rounded-sm border border-line bg-card p-6"
               >
-                <div data-reveal="draw" className="grid h-28 place-items-center rounded-sm bg-canvas text-accent">
+                <div data-reveal="draw" data-fill-icon className="grid h-28 place-items-center rounded-sm bg-canvas text-accent transition-colors duration-500 group-hover:bg-white/10">
                   <div className="h-20">
                     <Glyph href={g.href} />
                   </div>
                 </div>
-                <span className="mt-6 text-[11px] font-semibold tabular-nums tracking-[0.2em] text-fg-muted">
+                <span data-fill-muted className="mt-6 text-[11px] font-semibold tabular-nums tracking-[0.2em] text-fg-muted">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="mt-2 flex items-start justify-between gap-3 text-xl font-medium tracking-tight">
                   {g.label}
-                  <ArrowUpRight size={18} aria-hidden="true" className="mt-1 shrink-0 text-accent transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight data-fill-arrow size={18} aria-hidden="true" className="mt-1 shrink-0 text-accent" />
                 </span>
-                <span className="mt-2 text-[15px] leading-relaxed text-fg-muted">{g.blurb}</span>
+                <span data-fill-muted className="mt-2 text-[15px] leading-relaxed text-fg-muted">{g.blurb}</span>
               </Link>
             </li>
           ))}

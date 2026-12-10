@@ -88,6 +88,9 @@ Good to know:
 
 ## Push to GitHub and deploy on Vercel
 
+To do the launch, database and Google setup with Claude in Chrome, paste `docs/claude-chrome-launch-prompt.md` into it.
+
+
 1. **GitHub.** This repository is already connected (`customiseremindme-netizen/remindmeclothing`). Merge the working branch into `main` on GitHub (open a pull request, then click *Merge*).
 2. **Vercel.** Sign in at [vercel.com](https://vercel.com) with GitHub → **Add New… → Project** → import `remindmeclothing`. Vercel detects Next.js automatically, so keep the default settings.
 3. **Environment variables** (Project → Settings → Environment Variables):

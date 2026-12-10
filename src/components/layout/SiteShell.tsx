@@ -1,6 +1,7 @@
 import Navigation from "@/components/navigation/Navigation";
 import Preloader from "@/components/motion/Preloader";
 import MotionProvider from "@/components/motion/MotionProvider";
+import CursorFollower from "@/components/motion/CursorFollower";
 import Footer from "@/components/sections/Footer";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
 
@@ -23,6 +24,7 @@ export default function SiteShell({ children, preloader = false }: { children: R
       <main id="main">{children}</main>
       <Footer />
       <WhatsAppFloat />
+      <CursorFollower />
       <MotionProvider />
     </>
   );
