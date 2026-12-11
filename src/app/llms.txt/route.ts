@@ -22,7 +22,7 @@ export function GET() {
     `- Website: ${site.url}`,
     `- Address: ${site.legalName}, ${addressLine()}`,
     `- Google Maps: ${site.location.mapsUrl}`,
-    `- In business since: ${site.foundingDate}`,
+    `- In business since: ${new Date(`${site.foundingDate}-01T00:00:00Z`).toLocaleDateString("en-IN", { month: "long", year: "numeric", timeZone: "UTC" })}`,
     ...(isPlaceholder(email) ? [] : [`- Email: ${email}`]),
     ...(isPlaceholder(phone) ? [] : [`- Phone / WhatsApp: ${phone}`]),
     ...(site.social.instagram ? [`- Instagram: ${site.social.instagram}`] : []),
@@ -38,7 +38,10 @@ export function GET() {
     `${printing.methods.map((m) => m.name).join(", ")}.`,
     "",
     "## Minimum order quantities (indicative)",
-    ...moq.table.rows.map(([garment, perStyle, perColour, sizes]) => `- ${garment}: ${perStyle} per style, ${perColour} per colour, sizes: ${sizes}`),
+    ...moq.table.rows.map(
+      ([garment, perStyle, perColour, sizes]) =>
+        `- ${garment}: ${perStyle} per style; per colour: ${perColour}; sizes per colour: ${sizes}`,
+    ),
     moq.disclaimer,
     "",
     "## From enquiry to dispatch",

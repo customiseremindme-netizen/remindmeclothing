@@ -408,7 +408,7 @@ export const faq = {
   items: [
     {
       q: "What is your minimum order quantity (MOQ)?",
-      a: "Our starting MOQ is 100 pieces per colour. Most styles start from 300 pieces per style; sublimated sports jerseys start from 100 pieces in any design mix. The final MOQ is confirmed in your written quotation.",
+      a: "Our starting MOQ is 100 pieces per colour. Most styles start from 300 pieces per style, babywear and kidswear from 500 pieces per style, corporate and school uniforms from 200 pieces per style, and sublimated sports jerseys from 100 pieces in any design mix. The final MOQ is confirmed in your written quotation.",
     },
     {
       q: "How long does sampling take?",
