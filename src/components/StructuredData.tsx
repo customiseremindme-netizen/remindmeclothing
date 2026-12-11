@@ -41,6 +41,8 @@ export default function StructuredData() {
         "@id": `${site.url}/#organization`,
         name: site.name,
         legalName: site.legalName,
+        // Other ways people search for the brand.
+        alternateName: [site.legalName, "RemindMe", "Remind Me Garments"],
         slogan: site.tagline,
         description: site.seo.description,
         url: site.url,
@@ -96,7 +98,7 @@ export default function StructuredData() {
         url: site.url,
         // Google's site name in results: the full brand, with the short name as the alternative.
         name: site.legalName,
-        alternateName: site.name,
+        alternateName: [site.name, "RemindMe", "Remind Me Garments"],
         inLanguage: "en-IN",
         publisher: { "@id": `${site.url}/#organization` },
       },

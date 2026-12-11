@@ -100,7 +100,7 @@ export const site = {
   seo: {
     title: "Knitted Garment Manufacturer in Tiruppur | Remind Me Clothing",
     description:
-      "Knitted garment manufacturer in Tiruppur, India: T-shirts, oversized streetwear, babywear, kidswear, uniforms and private-label apparel, made in bulk.",
+      "Knitted garment manufacturer in Tiruppur (Tirupur), India: T-shirts, oversized streetwear, babywear, kidswear, uniforms and private-label apparel, made in bulk.",
     keywords: [
       "knitted garment manufacturer Tiruppur",
       "garment manufacturer in Tiruppur",
