@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
 import { themeInitScript } from "@/lib/theme-script";
+import { ogImage } from "@/lib/meta";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -26,11 +27,11 @@ export const metadata: Metadata = {
   applicationName: site.name,
   openGraph: {
     type: "website",
-    siteName: site.name,
+    siteName: site.legalName,
     title: site.seo.title,
     description: site.seo.description,
     locale: "en_IN",
-    images: [{ url: site.seo.ogImage, width: 2000, height: 1131, alt: "Remind Me knitted garment production floor in Tiruppur" }],
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",

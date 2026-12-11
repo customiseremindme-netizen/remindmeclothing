@@ -94,8 +94,9 @@ export default function StructuredData() {
         "@type": "WebSite",
         "@id": `${site.url}/#website`,
         url: site.url,
-        name: site.name,
-        alternateName: site.legalName,
+        // Google's site name in results: the full brand, with the short name as the alternative.
+        name: site.legalName,
+        alternateName: site.name,
         inLanguage: "en-IN",
         publisher: { "@id": `${site.url}/#organization` },
       },

@@ -5,7 +5,7 @@ import { guidePages } from "@/data/guides";
 import { site } from "@/config/site";
 
 export const metadata = {
-  title: `Page not found | ${site.name}`,
+  title: `Page not found | ${site.legalName}`,
   robots: { index: false, follow: true },
 };
 

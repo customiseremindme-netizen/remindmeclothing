@@ -8,7 +8,7 @@ import { moq } from "@/data/guides";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
-  "MOQ & Terms — Garment Manufacturer Tiruppur | Remind Me",
+  "MOQ & Order Terms, Tiruppur | Remind Me Clothing",
   "Minimum order quantities, sampling and production timelines, payment terms and order conditions for garment manufacturing with Remind Me, Tiruppur.",
   "/moq-terms",
 );

@@ -46,6 +46,25 @@ const nextConfig: NextConfig = {
     qualities: [75, 85, 90],
   },
   poweredByHeader: false,
+  /**
+   * Common addresses from the old WordPress / WooCommerce site, sent permanently
+   * to the nearest new page so old Google results and links don't end on a 404.
+   * Add any other old paths here (old path → new page).
+   */
+  async redirects() {
+    return [
+      { source: "/about-us", destination: "/#about", permanent: true },
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/shop/:path*", destination: "/garments", permanent: true },
+      { source: "/products", destination: "/garments", permanent: true },
+      { source: "/product/:path*", destination: "/garments", permanent: true },
+      { source: "/product-category/:path*", destination: "/garments", permanent: true },
+      { source: "/cart", destination: "/", permanent: true },
+      { source: "/checkout/:path*", destination: "/", permanent: true },
+      { source: "/my-account/:path*", destination: "/", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

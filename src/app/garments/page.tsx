@@ -9,7 +9,7 @@ import { garments } from "@/data/guides";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(
-  "Garments We Make — T-shirts, Hoodies, Babywear | Remind Me",
+  "T-shirts, Hoodies & Babywear We Make | Remind Me Clothing",
   "Knitted garments made in Tiruppur: T-shirts, oversized streetwear tees, polos, hoodies, sweatshirts, babywear, kidswear, joggers, sports jerseys and tanks.",
   "/garments",
 );

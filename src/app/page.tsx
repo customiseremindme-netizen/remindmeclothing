@@ -9,10 +9,12 @@ import GuidesTeaser from "@/components/sections/GuidesTeaser";
 import BrandingSupport from "@/components/sections/BrandingSupport";
 import WhyUs from "@/components/sections/WhyUs";
 import BigCta from "@/components/sections/BigCta";
+import { pageMeta } from "@/lib/meta";
+import { site } from "@/config/site";
 
 /** Home: a short overview. Detail lives on the guide, process and contact pages. */
-/* The home page's own canonical; every other page sets its own through pageMeta(). */
-export const metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
+/* Built with pageMeta() like every other page, so the home page keeps its share image. */
+export const metadata = pageMeta(site.seo.title, site.seo.description, "/");
 
 export default function HomePage() {
   return (
