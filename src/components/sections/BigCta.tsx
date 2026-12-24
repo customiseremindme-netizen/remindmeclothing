@@ -13,7 +13,7 @@ export default function BigCta() {
     <section
       data-nav-theme="dark"
       aria-labelledby="cta-title"
-      className="scheme-dark grain relative isolate overflow-hidden bg-canvas py-28 text-fg sm:py-36 lg:py-48"
+      className="scheme-dark relative isolate overflow-hidden bg-canvas py-28 text-fg sm:py-36 lg:py-48"
     >
       <div data-parallax="4" className="absolute inset-0 -z-10">
         <div data-parallax-target className="absolute inset-0">

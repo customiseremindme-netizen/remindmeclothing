@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navCta, navItems } from "@/data/content";
 import { site, whatsappHref, emailHref, phoneHref } from "@/config/site";
-import { getLenis, scrollToTarget } from "@/lib/lenis";
+import { pauseScroll, resumeScroll, scrollToTarget } from "@/lib/lenis";
 import Logo from "@/components/ui/Logo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
@@ -18,7 +18,7 @@ const hashOnHome = (href: string, pathname: string) =>
 
 /**
  * Fixed header. Transparent over the hero; after scrolling it picks up a
- * translucent light or dark treatment depending on the section beneath it.
+ * solid light or dark background, depending on the section beneath it.
  * Sections declare their tone with data-nav-theme="dark" | "light".
  * Links are either home-page sections ("/#about") or guide pages ("/fabrics").
  */
@@ -78,10 +78,8 @@ export default function Navigation() {
   // Mobile menu: lock scroll, close on Escape, keep focus inside
   useEffect(() => {
     if (!open) return;
-    const lenis = getLenis();
     const toggle = toggleRef.current;
-    lenis?.stop();
-    document.documentElement.style.overflow = "hidden";
+    pauseScroll();
     const first = menuRef.current?.querySelector<HTMLElement>("a, button");
     first?.focus();
 
@@ -103,8 +101,7 @@ export default function Navigation() {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
-      lenis?.start();
+      resumeScroll();
       toggle?.focus();
     };
   }, [open]);
@@ -126,7 +123,7 @@ export default function Navigation() {
   // In site-wide dark mode the colour variables are already dark everywhere.
   const scheme = theme === "dark" || open ? "scheme-dark" : "";
   const surface =
-    !scrolled || open ? "bg-transparent border-transparent" : "bg-canvas/70 border-line backdrop-blur-xl";
+    !scrolled || open ? "bg-transparent border-transparent" : "bg-canvas border-line";
 
   const contactLinks = [
     { label: site.contact.phone, href: phoneHref() },

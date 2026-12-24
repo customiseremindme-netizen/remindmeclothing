@@ -144,11 +144,13 @@ docs/                    briefs, asset notes, database setup (supabase-setup.sql
 
 ### Motion notes
 
-- Sections opt into animation with `data-reveal="lines" | "fade" | "stagger" | "clip" | "draw" | "bars" | "dots"`, `data-counter` and `data-parallax="8"`. This is handled once in `components/motion/MotionProvider.tsx`, which prepares each animation only when its section comes close, so pages stay quick to open on phones.
+- Sections opt into animation with `data-reveal="lines" | "fade" | "stagger" | "clip" | "draw" | "bars" | "dots"`, `data-counter` and `data-parallax="8"`. This is handled once in `components/motion/MotionProvider.tsx`, which gets each animation ready in the quiet moments after a page opens and plays it when its section comes into view.
 - Page headers (`PageHero.tsx`) animate with plain CSS (`.rise`, `.rise-mask` in `globals.css`), so their text appears with the first paint.
 - If the scripts never arrive (lost connection), a timer in `layout.tsx` shows the whole page after 6 seconds. Printing a page shows everything too.
 - Inside `data-reveal="draw"`, garment flats (`data-sketch`) wipe in from top to bottom, SVG lines marked `data-stroke` draw along their length, and `data-fill` details fade in after.
 - Heavy effects (hero framing, pinned horizontal products, parallax) run on desktop only. Phones get light, cheap motion.
+- Lenis runs for mouse and trackpad only. Phones and tablets keep their own scrolling, which is smoother there.
+- To keep scrolling smooth, avoid `backdrop-blur`, blend modes and CSS filters on anything that stays on screen or moves while scrolling, and never let an animation change the height of the page.
 - Visitors with *reduce motion* switched on get a static site with every element visible.
 - The hero image layer is isolated in `sections/Hero.tsx`, so a future 3D (React Three Fiber) scene could replace it without touching the rest of the site.
 

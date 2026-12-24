@@ -7,7 +7,7 @@ export default function WhyUs() {
       id="why"
       data-nav-theme="dark"
       aria-labelledby="why-title"
-      className="scheme-dark grain relative bg-canvas py-24 text-fg sm:py-32"
+      className="scheme-dark relative bg-canvas py-24 text-fg sm:py-32"
     >
       <div className="container-x relative">
         <div className="max-w-4xl">

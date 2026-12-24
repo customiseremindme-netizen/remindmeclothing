@@ -8,7 +8,7 @@ export default function BulkProduction() {
     <section
       data-nav-theme="dark"
       aria-labelledby="bulk-title"
-      className="scheme-dark grain relative overflow-hidden bg-canvas py-24 text-fg sm:py-32 lg:py-40"
+      className="scheme-dark relative overflow-hidden bg-canvas py-24 text-fg sm:py-32 lg:py-40"
     >
       <div className="container-x relative">
         <Overline>{bulk.overline}</Overline>

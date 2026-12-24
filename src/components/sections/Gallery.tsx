@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import Overline from "@/components/ui/Overline";
 import { gallery } from "@/data/content";
-import { getLenis } from "@/lib/lenis";
+import { pauseScroll, resumeScroll } from "@/lib/lenis";
 
 const LAYOUT = [
   "col-span-2 aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:h-[480px]",
@@ -32,7 +32,7 @@ export default function Gallery() {
     if (!dialog) return;
     if (index !== null && !dialog.open) {
       dialog.showModal();
-      getLenis()?.stop();
+      pauseScroll();
     } else if (index === null && dialog.open) {
       dialog.close();
     }
@@ -97,7 +97,7 @@ export default function Gallery() {
         ref={dialogRef}
         onClose={() => {
           close();
-          getLenis()?.start();
+          resumeScroll();
         }}
         onClick={(e) => {
           if (e.target === e.currentTarget) close();

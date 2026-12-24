@@ -19,6 +19,7 @@ export const MQ = {
   mobile: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
   motion: "(prefers-reduced-motion: no-preference)",
   reduced: "(prefers-reduced-motion: reduce)",
+  touch: "(pointer: coarse)", // not "hover: none": Samsung phones claim to support hover
 } as const;
 
 export const prefersReducedMotion = () =>

@@ -16,7 +16,7 @@ export default function PageHero({ overline, heading, intro, crumb, path, childr
       id="top"
       data-nav-theme="dark"
       aria-labelledby="page-title"
-      className="scheme-dark grain relative isolate overflow-hidden bg-canvas pb-16 pt-32 text-fg sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-48"
+      className="scheme-dark relative isolate overflow-hidden bg-canvas pb-16 pt-32 text-fg sm:pb-24 sm:pt-40 lg:pb-28 lg:pt-48"
     >
       <span
         aria-hidden="true"

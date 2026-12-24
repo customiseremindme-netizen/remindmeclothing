@@ -117,7 +117,7 @@ export default function CareersPage() {
         id="apply"
         data-nav-theme="dark"
         aria-labelledby="apply-title"
-        className="scheme-dark grain relative scroll-mt-20 bg-canvas py-20 text-fg sm:py-28"
+        className="scheme-dark relative scroll-mt-20 bg-canvas py-20 text-fg sm:py-28"
       >
         <div className="container-x relative grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">

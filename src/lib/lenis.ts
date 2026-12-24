@@ -35,6 +35,17 @@ export function startLenis() {
 
 export const getLenis = () => instance;
 
+/** Holds the page still while something covers it (the menu, the photo viewer), with or without Lenis. */
+export function pauseScroll() {
+  instance?.stop();
+  document.documentElement.style.overflow = "hidden";
+}
+
+export function resumeScroll() {
+  document.documentElement.style.overflow = "";
+  instance?.start();
+}
+
 /** Scroll helper that works with or without Lenis running. `immediate` jumps, otherwise it glides. */
 export function scrollToTarget(target: string | HTMLElement | number, immediate = false) {
   if (instance) {

@@ -107,10 +107,10 @@ export default function Products() {
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 82vw"
                     className="aspect-[4/5] rounded-sm lg:aspect-auto lg:h-[min(48vh,520px)]"
                   >
-                    <span className="absolute left-4 top-4 rounded-full bg-snow/90 px-3 py-1 text-[11px] font-semibold tracking-[0.18em] text-coal backdrop-blur">
+                    <span className="absolute left-4 top-4 rounded-full bg-snow/95 px-3 py-1 text-[11px] font-semibold tracking-[0.18em] text-coal">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-snow/90 px-4 py-2 text-[13px] font-semibold text-coal backdrop-blur transition-colors duration-500 group-hover/card:bg-brand-accent">
+                    <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-snow/95 px-4 py-2 text-[13px] font-semibold text-coal transition-colors duration-500 group-hover/card:bg-brand-accent">
                       {products.quoteLabel}
                       <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-500 group-hover/card:translate-x-1" />
                     </span>
