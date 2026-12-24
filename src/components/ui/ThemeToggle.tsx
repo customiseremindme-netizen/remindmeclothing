@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Moon, Sun } from "lucide-react";
 import { setTheme, useTheme } from "@/lib/theme";
 
@@ -8,6 +9,10 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
   const theme = useTheme();
   const dark = theme === "dark";
 
+  // On phones the browser's own address bar takes the page's colour. Every page arrives with the light one.
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#07070F" : "#E8EBF0");
+  }, [dark]);
 
   return (
     <button

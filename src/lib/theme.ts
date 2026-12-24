@@ -7,19 +7,26 @@ export type Theme = "light" | "dark";
 
 const read = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
-function apply(theme: Theme, animate: boolean) {
-  const html = document.documentElement;
-  if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    html.classList.add("theme-anim");
-    window.setTimeout(() => html.classList.remove("theme-anim"), 650);
-  }
-  html.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#07070F" : "#E8EBF0");
-}
+const apply = (theme: Theme) => {
+  document.documentElement.dataset.theme = theme;
+};
 
-/** Called by the toggle: switches theme and remembers the choice. */
+/**
+ * Called by the toggle: switches theme and remembers the choice. The browser fades from a picture of the old
+ * page to the new one. (A colour transition on every element would freeze phones for half a second.)
+ * Browsers that can't do that, and visitors who prefer reduced motion, get the new colours straight away.
+ */
 export function setTheme(theme: Theme) {
-  apply(theme, true);
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm || typeof document.startViewTransition !== "function") apply(theme);
+  else {
+    const fade = document.startViewTransition(() => {
+      apply(theme);
+      // The header, buttons and links have colour transitions of their own: end those, so everything fades together
+      document.getAnimations().forEach((a) => a instanceof CSSTransition && a.finish());
+    });
+    fade.ready.catch(() => {}); // the fade can be skipped, e.g. in a hidden tab; the theme still changes
+  }
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {

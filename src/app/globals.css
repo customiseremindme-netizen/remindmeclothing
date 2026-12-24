@@ -176,17 +176,10 @@
   }
 }
 
-/* Smooth colour change while the theme toggles (class added for ~600ms) */
-html.theme-anim,
-html.theme-anim *,
-html.theme-anim *::before,
-html.theme-anim *::after {
-  transition:
-    background-color 0.6s var(--ease-out-expo),
-    color 0.6s var(--ease-out-expo),
-    border-color 0.6s var(--ease-out-expo),
-    fill 0.6s var(--ease-out-expo),
-    filter 0.6s var(--ease-out-expo) !important;
+/* Light/dark switch (lib/theme.ts): the old page fades into the new one */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.4s;
 }
 
 /* ============================================================

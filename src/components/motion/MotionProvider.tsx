@@ -260,7 +260,7 @@ const noteBackPress = () => {
  *   data-reveal="draw" | "bars" | "dots", data-counter    diagrams, charts, numbers
  *   data-parallax="8"      inner image drifts ±8% while scrolling (desktop)
  */
-export default function MotionProvider() {
+export default function MotionProvider({ children }: { children: React.ReactNode }) {
   // Smooth scrolling for mouse and trackpad. Phones and tablets keep their own, which is smoother there:
   // with Lenis every swipe would first wait for the page's scripts. Also skipped for reduced motion.
   useEffect(() => {
@@ -412,5 +412,5 @@ export default function MotionProvider() {
     if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => ScrollTrigger.refresh());
   });
 
-  return null;
+  return children;
 }
