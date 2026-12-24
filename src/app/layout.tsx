@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.seo.title,
     description: site.seo.description,
-    images: [site.seo.ogImage],
+    images: [ogImage],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
@@ -49,8 +49,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/* Runs before paint: enables reveal start-states only when motion is allowed. */
-const motionScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')}catch(e){}try{if(sessionStorage.getItem('rm-preloaded'))document.documentElement.dataset.skipPreloader='1'}catch(e){}`;
+/*
+ * Runs before paint: enables reveal start-states only when motion is allowed.
+ * If the site's scripts haven't started after 6 seconds (lost connection), the page shows itself without them.
+ */
+const motionScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')}catch(e){}try{if(sessionStorage.getItem('rm-preloaded'))document.documentElement.dataset.skipPreloader='1'}catch(e){}setTimeout(function(){var h=document.documentElement;if(!h.dataset.motionReady){h.classList.remove('motion-ok');h.dataset.skipPreloader='1'}},6000)`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

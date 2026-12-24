@@ -8,8 +8,8 @@ import { markLoaded } from "./loaded";
 import { preloader } from "@/data/content";
 import Logo from "@/components/ui/Logo";
 
-const MIN_MS = 750; // never flash too quickly
-const MAX_MS = 2400; // never hold visitors hostage
+const MIN_MS = 500; // never flash too quickly
+const MAX_MS = 1600; // never hold visitors hostage
 
 function heroImageReady() {
   const img = document.querySelector<HTMLImageElement>("[data-hero-image] img");
@@ -61,18 +61,18 @@ export default function Preloader() {
         return;
       }
 
-      gsap.from(text, { yPercent: 110, duration: 0.9, ease: "power4.out", stagger: 0.08 });
-      const progress = gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 0.85, duration: 1.4, ease: "power2.out" });
+      gsap.from(text, { yPercent: 110, duration: 0.7, ease: "power4.out", stagger: 0.06 });
+      const progress = gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 0.85, duration: 1.1, ease: "power2.out" });
 
       const assets = Promise.all([document.fonts?.ready ?? Promise.resolve(), heroImageReady(), wait(MIN_MS)]);
       Promise.race([assets, wait(MAX_MS)]).then(() => {
         progress.kill();
         gsap
           .timeline({ onComplete: finish })
-          .to(bar, { scaleX: 1, duration: 0.35, ease: "power2.inOut" })
-          .to(text, { yPercent: -110, duration: 0.6, ease: "power3.in", stagger: 0.05 }, "+=0.05")
-          .add(markLoaded, "-=0.15")
-          .to(el, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.05, ease: "power4.inOut" }, "-=0.25");
+          .to(bar, { scaleX: 1, duration: 0.25, ease: "power2.inOut" })
+          .to(text, { yPercent: -110, duration: 0.45, ease: "power3.in", stagger: 0.04 }, "-=0.05")
+          .add(markLoaded, "-=0.2")
+          .to(el, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.9, ease: "power4.inOut" }, "-=0.25");
       });
     },
     { scope: root },

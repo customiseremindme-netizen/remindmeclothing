@@ -1,4 +1,5 @@
-import { ArrowRight, Briefcase, Check, Globe2, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, Briefcase, Check, Globe2, Mail, MapPin } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import SiteShell from "@/components/layout/SiteShell";
 import PageHero from "@/components/layout/PageHero";
 import Overline from "@/components/ui/Overline";
@@ -45,7 +46,10 @@ export default function CareersPage() {
     <SiteShell>
       <PageHero overline={careers.overline} heading={careers.heading} intro={careers.intro} crumb="Careers" path="/careers" />
 
-      <section data-nav-theme="light" aria-label="Why join us" className="bg-canvas py-20 text-fg sm:py-24">
+      <section data-nav-theme="light" aria-labelledby="why-title" className="bg-canvas py-20 text-fg sm:py-24">
+        <h2 id="why-title" className="sr-only">
+          Why Join Us
+        </h2>
         <ul data-reveal="stagger" className="container-x grid gap-5 sm:grid-cols-3">
           {careers.why.map((w, i) => (
             <li key={w.title} className="rounded-sm border border-line bg-card p-6 sm:p-8">
@@ -79,15 +83,15 @@ export default function CareersPage() {
                     <h3 className="heading-md">{role.title}</h3>
                     <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-fg-muted">
                       <li className="flex items-center gap-2">
-                        <Globe2 size={15} className="text-accent" aria-hidden="true" />
+                        <Globe2 size={15} className="shrink-0 text-accent" aria-hidden="true" />
                         {role.location}
                       </li>
                       <li className="flex items-center gap-2">
-                        <Briefcase size={15} className="text-accent" aria-hidden="true" />
+                        <Briefcase size={15} className="shrink-0 text-accent" aria-hidden="true" />
                         {role.type}
                       </li>
                       <li className="flex items-center gap-2">
-                        <MapPin size={15} className="text-accent" aria-hidden="true" />
+                        <MapPin size={15} className="shrink-0 text-accent" aria-hidden="true" />
                         Reports to {site.location.area} HQ
                       </li>
                     </ul>
@@ -148,7 +152,7 @@ export default function CareersPage() {
                 rel={waExternal ? "noopener noreferrer" : undefined}
                 className="btn btn-outline"
               >
-                <MessageCircle size={16} aria-hidden="true" />
+                <WhatsAppIcon size={16} />
                 WhatsApp us
               </a>
             </div>

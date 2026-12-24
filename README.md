@@ -13,17 +13,18 @@ Built with Next.js (App Router), TypeScript, Tailwind CSS, GSAP + ScrollTrigger,
 | Phone, WhatsApp, email, founder, street address, business hours, Instagram, LinkedIn, directions link, website address, SEO title/description | `src/config/site.ts` |
 | Any heading, paragraph, list, product category, process step, form dropdown options, image choices | `src/data/content.ts` |
 | Images | `public/images/` (replace a file with a new one **using the same file name**) |
+| Picture shown when the link is shared on WhatsApp, LinkedIn, etc. | `public/images/rm-share-1200x630.jpg` (exactly 1200 × 630, under 300 KB) |
 | Logos | `public/brand/` (the white logo is shown dark automatically on light backgrounds); favicon in `src/app/favicon.ico`, `icon.png`, `apple-icon.png` |
 | Colours (light + dark mode) | `src/app/globals.css`, top of the file |
 | Garment types, fabrics & GSM, printing options, MOQ table, order timeline, terms | `src/data/guides.ts` (MOQ, lead times and terms are indicative — confirm before launch) |
 | Garment drawings (technical flats) | `public/flats/` — one SVG per garment; replace with black line art using the same file name and a 1000 × 1000 artboard. The prompts and steps are in `docs/garment-flats.md` |
 
 Placeholders such as `[ADD PHONE]`, `[ADD WHATSAPP]` and `[ADD EMAIL]` appear on the site until you fill them in `src/config/site.ts`.
-While a value is still a placeholder, its buttons scroll to the enquiry form instead of opening a broken link.
+While a value is still a placeholder, its buttons open the contact page instead of a broken link.
 
 - **WhatsApp**: digits only, with country code, e.g. `919876543210`.
-- **Instagram**: the full profile URL. Leave it `""` and the footer link points to the contact section.
-- **Get Directions**: currently opens Tiruppur on Google Maps. Paste your exact Google Maps pin link into `directionsUrl` when you have it.
+- **Instagram, LinkedIn**: the full profile URL. Leave it `""` to hide the link.
+- **Get Directions**: opens the Google Business Profile (`directionsUrl`).
 
 You can also ask Claude: *"Update the phone number to …"* or *"Change the hero heading to …"*.
 
@@ -46,9 +47,11 @@ npm run lint     # code checks
 
 The form validates every field in the browser and again on the server (`src/app/api/enquiry/route.ts`).
 
-**Demo mode (default).** With no database connected, the form works and validates, but the success message says plainly that nothing was stored and asks the visitor to contact you directly.
+**Without a database.** The form checks everything, then tells the visitor plainly that it can't deliver messages yet and offers two buttons, **Send on WhatsApp** and **Send by email**, with their enquiry already written out. The same buttons appear if saving ever fails, so an enquiry is never lost. The wording is under `enquiry` in `src/data/content.ts`.
 
 **Saving enquiries:** connect the free Supabase database described in [Admin dashboard](#admin-dashboard) below. Enquiries (and any reference files) are then stored privately and appear in the dashboard.
+
+**Links that choose the garment.** Every "Get a quote" button opens the form with that garment already selected. You can use the same links in Instagram, WhatsApp or ads: `/contact?garment=` followed by the garment's name in lower case with hyphens, e.g. `/contact?garment=hoodie`, `/contact?garment=corporate-uniforms`, `/contact?garment=oversized-streetwear-tees`. Any form option (`enquiry.garmentTypes` in `content.ts`) or garment on the Garments page (`garments.items` in `guides.ts`) works.
 
 ## Admin dashboard
 
@@ -91,19 +94,19 @@ Good to know:
 To do the launch, database and Google setup with Claude in Chrome, paste `docs/claude-chrome-launch-prompt.md` into it.
 
 
-1. **GitHub.** This repository is already connected (`customiseremindme-netizen/remindmeclothing`). Merge the working branch into `main` on GitHub (open a pull request, then click *Merge*).
+1. **GitHub.** The code lives in `customiseremindme-netizen/remindmeclothing`. Its default branch is `claude/new-session-0rlefw`, and that is the branch Vercel publishes.
 2. **Vercel.** Sign in at [vercel.com](https://vercel.com) with GitHub → **Add New… → Project** → import `remindmeclothing`. Vercel detects Next.js automatically, so keep the default settings.
 3. **Environment variables** (Project → Settings → Environment Variables):
-   - `NEXT_PUBLIC_SITE_URL`: your live address, e.g. `https://remindmeclothing.com` (used for canonical links, sitemap and social previews)
-   - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: only if you set up Supabase
-4. Click **Deploy**. Every later push to `main` redeploys automatically.
+   - `NEXT_PUBLIC_SITE_URL`: your live address, `https://www.remindmeclothing.com` (used for canonical links, sitemap and social previews)
+   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`: see [Admin dashboard](#admin-dashboard)
+4. Click **Deploy**. Every later push to that branch goes live automatically.
 5. **Custom domain.** Project → Settings → Domains → add your domain and follow the DNS instructions.
 
 ---
 
 ## Project structure
 
-Pages: `/` (overview), `/garments`, `/fabrics`, `/printing`, `/moq-terms`, `/process`, `/contact`.
+Pages: `/` (overview), `/garments`, `/fabrics`, `/printing`, `/moq-terms`, `/process`, `/careers`, `/contact`.
 
 ```text
 src/
@@ -141,7 +144,9 @@ docs/                    briefs, asset notes, database setup (supabase-setup.sql
 
 ### Motion notes
 
-- Sections opt into animation with `data-reveal="lines" | "fade" | "stagger" | "clip" | "draw"` and `data-parallax="8"`. This is handled once in `components/motion/MotionProvider.tsx`.
+- Sections opt into animation with `data-reveal="lines" | "fade" | "stagger" | "clip" | "draw" | "bars" | "dots"`, `data-counter` and `data-parallax="8"`. This is handled once in `components/motion/MotionProvider.tsx`, which prepares each animation only when its section comes close, so pages stay quick to open on phones.
+- Page headers (`PageHero.tsx`) animate with plain CSS (`.rise`, `.rise-mask` in `globals.css`), so their text appears with the first paint.
+- If the scripts never arrive (lost connection), a timer in `layout.tsx` shows the whole page after 6 seconds. Printing a page shows everything too.
 - Inside `data-reveal="draw"`, garment flats (`data-sketch`) wipe in from top to bottom, SVG lines marked `data-stroke` draw along their length, and `data-fill` details fade in after.
 - Heavy effects (hero framing, pinned horizontal products, parallax) run on desktop only. Phones get light, cheap motion.
 - Visitors with *reduce motion* switched on get a static site with every element visible.

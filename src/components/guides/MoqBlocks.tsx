@@ -1,6 +1,9 @@
 import { Plus } from "lucide-react";
 import { moq } from "@/data/guides";
 
+/** "Sizes per colour" — shown under the garment's name on phones. */
+const SIZES_COLUMN = 3;
+
 export function MoqHighlights() {
   return (
     <ul data-reveal="stagger" className="mt-12 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-3">
@@ -23,23 +26,41 @@ export function MoqTable() {
   const { headers, rows } = moq.table;
   return (
     <div className="overflow-x-auto rounded-sm border border-line bg-card" role="region" aria-label="Minimum order quantities" tabIndex={0}>
-      <table className="w-full min-w-[560px] text-left text-[15px]">
+      <table className="w-full text-left text-[15px] sm:min-w-[560px]">
         <caption className="sr-only">Minimum order quantities by garment</caption>
         <thead>
           <tr className="border-b border-line bg-canvas-2">
-            {headers.map((h) => (
-              <th key={h} scope="col" className="px-5 py-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+            {headers.map((h, i) => (
+              <th
+                key={h}
+                scope="col"
+                className={`px-3 py-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-fg-muted first:pl-4 sm:px-5 sm:text-[12px] sm:tracking-[0.14em] sm:first:pl-5 ${
+                  i === SIZES_COLUMN ? "hidden sm:table-cell" : ""
+                }`}
+              >
                 {h}
               </th>
             ))}
           </tr>
         </thead>
         <tbody data-reveal="stagger">
-          {rows.map(([garment, ...cells]) => (
-            <tr key={garment} className="border-b border-line transition-colors last:border-0 hover:bg-canvas-2">
-              <th scope="row" className="px-5 py-4 font-semibold">{garment}</th>
-              {cells.map((c, i) => (
-                <td key={i} className={`px-5 py-4 tabular-nums ${i === 0 ? "font-medium text-accent" : "text-fg-muted"}`}>
+          {rows.map((row) => (
+            <tr key={row[0]} className="border-b border-line transition-colors last:border-0 hover:bg-canvas-2">
+              <th scope="row" className="py-4 pl-4 pr-3 font-semibold leading-snug sm:px-5">
+                {row[0]}
+                {/* Phones: three columns fit, so the sizes move under the garment's name */}
+                <span className="mt-1 block text-[13px] font-normal text-fg-muted sm:hidden">
+                  {row[SIZES_COLUMN]}
+                  {/\d$/.test(row[SIZES_COLUMN]) && " sizes"}
+                </span>
+              </th>
+              {row.slice(1).map((c, i) => (
+                <td
+                  key={i}
+                  className={`px-3 py-4 tabular-nums sm:px-5 ${i === 0 ? "font-medium text-accent" : "text-fg-muted"} ${
+                    i + 1 === SIZES_COLUMN ? "hidden sm:table-cell" : ""
+                  }`}
+                >
                   {c}
                 </td>
               ))}
@@ -71,7 +92,7 @@ export function OrderTimeline() {
               <h3 className="text-lg font-semibold tracking-tight">{s.title}</h3>
               <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-fg-muted">{s.detail}</p>
             </div>
-            <span className="self-start justify-self-start rounded-full bg-canvas-2 px-3 py-1 text-sm font-medium tabular-nums">
+            <span className="self-start justify-self-start rounded-full border border-line bg-card px-3 py-1 text-sm font-medium tabular-nums">
               {s.time}
             </span>
           </li>

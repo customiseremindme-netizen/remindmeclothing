@@ -1,7 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/gsap";
 
 let instance: Lenis | null = null;
 
@@ -35,24 +35,17 @@ export function startLenis() {
 
 export const getLenis = () => instance;
 
-/** Scroll helper that works with or without Lenis running. */
+/** Scroll helper that works with or without Lenis running. `immediate` jumps, otherwise it glides. */
 export function scrollToTarget(target: string | HTMLElement | number, immediate = false) {
   if (instance) {
+    if (immediate) instance.resize(); // the page may have just changed height
     instance.scrollTo(target, immediate ? { immediate: true, force: true } : { duration: 1.4 });
     return;
   }
-  if (immediate) {
-    const top =
-      typeof target === "number"
-        ? target
-        : ((typeof target === "string" ? document.querySelector(target) : target)?.getBoundingClientRect().top ?? 0) + window.scrollY;
-    window.scrollTo(0, top);
-    return;
-  }
+  const behavior = immediate ? "instant" : prefersReducedMotion() ? "auto" : "smooth";
   if (typeof target === "number") {
-    window.scrollTo({ top: target, behavior: "smooth" });
+    window.scrollTo({ top: target, behavior });
   } else {
-    const el = typeof target === "string" ? document.querySelector(target) : target;
-    el?.scrollIntoView({ behavior: "smooth" });
+    (typeof target === "string" ? document.querySelector(target) : target)?.scrollIntoView({ behavior });
   }
 }

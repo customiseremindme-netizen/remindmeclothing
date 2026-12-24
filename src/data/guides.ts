@@ -29,10 +29,13 @@ export const garments = {
   heading: "Every Knitted Garment, From Baby Pieces to Streetwear.",
   intro:
     "We cut, sew and finish knitted garments for every age and purpose. Each style below lists the fabrics, weights and decoration we usually recommend — all of it can be adjusted to your brief.",
+  /** `enquiry`: the garment type the enquiry form opens with (one of enquiry.garmentTypes in content.ts). */
+  quoteLabel: "Get a quote",
   items: [
     {
       shape: "tee" as GarmentShape,
       name: "Regular-Fit T-Shirt",
+      enquiry: "T-Shirts & Polos",
       category: "Everyday & Promotional",
       fabrics: ["Single jersey", "Organic cotton", "Cotton-poly"],
       gsm: "160–200",
@@ -42,6 +45,7 @@ export const garments = {
     {
       shape: "oversized" as GarmentShape,
       name: "Oversized / Streetwear Tee",
+      enquiry: "Oversized / Streetwear Tees",
       category: "Streetwear",
       fabrics: ["Heavy single jersey", "Combed cotton", "Garment-dyed"],
       gsm: "220–300",
@@ -51,6 +55,7 @@ export const garments = {
     {
       shape: "polo" as GarmentShape,
       name: "Polo T-Shirt",
+      enquiry: "T-Shirts & Polos",
       category: "Corporate & Uniforms",
       fabrics: ["Pique", "Honeycomb pique", "Dri-fit pique"],
       gsm: "200–240",
@@ -60,6 +65,7 @@ export const garments = {
     {
       shape: "hoodie" as GarmentShape,
       name: "Hoodie",
+      enquiry: "Hoodies & Sweatshirts",
       category: "Streetwear & Merch",
       fabrics: ["French terry", "Brushed fleece"],
       gsm: "280–400",
@@ -69,6 +75,7 @@ export const garments = {
     {
       shape: "sweatshirt" as GarmentShape,
       name: "Sweatshirt",
+      enquiry: "Hoodies & Sweatshirts",
       category: "Casual & Uniforms",
       fabrics: ["French terry", "Fleece", "Loopknit"],
       gsm: "260–360",
@@ -78,6 +85,7 @@ export const garments = {
     {
       shape: "romper" as GarmentShape,
       name: "Baby Romper / Bodysuit",
+      enquiry: "Babywear & Kidswear",
       category: "Babywear",
       fabrics: ["Interlock", "Organic cotton", "Rib"],
       gsm: "160–220",
@@ -87,6 +95,7 @@ export const garments = {
     {
       shape: "kidsTee" as GarmentShape,
       name: "Kids T-Shirt & Set",
+      enquiry: "Babywear & Kidswear",
       category: "Kidswear",
       fabrics: ["Single jersey", "Interlock", "Organic cotton"],
       gsm: "150–200",
@@ -96,6 +105,7 @@ export const garments = {
     {
       shape: "joggers" as GarmentShape,
       name: "Joggers & Track Pants",
+      enquiry: "Joggers & Loungewear",
       category: "Loungewear & Activewear",
       fabrics: ["French terry", "Fleece", "Poly-spandex"],
       gsm: "240–340",
@@ -105,6 +115,7 @@ export const garments = {
     {
       shape: "jersey" as GarmentShape,
       name: "Sports Jersey",
+      enquiry: "Sports & Activewear",
       category: "Sports & Activewear",
       fabrics: ["Polyester dri-fit", "Micro-mesh", "Interlock poly"],
       gsm: "140–180",
@@ -114,6 +125,7 @@ export const garments = {
     {
       shape: "tank" as GarmentShape,
       name: "Tank Top & Vest",
+      enquiry: "Sports & Activewear",
       category: "Activewear & Basics",
       fabrics: ["Single jersey", "Rib", "Lycra jersey"],
       gsm: "140–200",
@@ -121,6 +133,13 @@ export const garments = {
       note: "Racer or regular back, bound or turned armholes.",
     },
   ],
+  other: {
+    overline: "SOMETHING ELSE IN MIND?",
+    heading: "Don't See Your Garment Here?",
+    copy: "Send us your design, a reference photo or your size specifications, and we'll work out the right way to make it.",
+    cta: "Send Your Design",
+    whatsapp: "WhatsApp Us",
+  },
   anatomy: {
     overline: "INSIDE A T-SHIRT",
     heading: "What Goes Into One Garment.",

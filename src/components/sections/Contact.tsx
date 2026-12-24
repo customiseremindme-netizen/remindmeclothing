@@ -1,4 +1,5 @@
-import { ArrowUpRight, AtSign, Clock, Link2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, AtSign, Clock, Link2, Mail, MapPin, Phone } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import Overline from "@/components/ui/Overline";
 import Logo from "@/components/ui/Logo";
 import { contact } from "@/data/content";
@@ -7,7 +8,7 @@ import { site, phoneHref, emailHref, whatsappPlainHref, addressLine } from "@/co
 export default function Contact() {
   const rows = [
     { icon: Phone, label: "Phone", value: site.contact.phone, href: phoneHref() },
-    { icon: MessageCircle, label: "WhatsApp", value: site.contact.phone, href: whatsappPlainHref(), external: true },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: site.contact.phone, href: whatsappPlainHref(), external: true },
     { icon: Mail, label: "Email", value: site.contact.email, href: emailHref() },
     ...(site.social.instagram
       ? [{ icon: AtSign, label: "Instagram", value: "@" + handleFrom(site.social.instagram), href: site.social.instagram, external: true }]

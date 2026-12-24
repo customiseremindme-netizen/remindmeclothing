@@ -2,6 +2,7 @@ import Link from "next/link";
 import { footer } from "@/data/content";
 import { site, whatsappHref, emailHref, socialLinks, addressLine, phoneHref, whatsappPlainHref } from "@/config/site";
 import BackToTop from "@/components/ui/BackToTop";
+import CurrentYear from "@/components/ui/CurrentYear";
 import Logo from "@/components/ui/Logo";
 
 export default function Footer() {
@@ -83,7 +84,9 @@ export default function Footer() {
 
         <div className="mt-20 flex flex-col-reverse gap-6 border-t border-line pt-6 sm:mt-28 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1.5 text-sm text-fg-muted sm:flex-row sm:gap-6">
-            <p>{footer.copyright}</p>
+            <p>
+              © <CurrentYear builtIn={new Date().getFullYear()} /> {footer.copyright}
+            </p>
             <p>
               Designed by{" "}
               <a href={site.designPartner.url} target="_blank" rel="noopener noreferrer" className="link-underline font-medium text-fg">

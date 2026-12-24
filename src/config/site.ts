@@ -113,7 +113,8 @@ export const site = {
       "private label clothing manufacturer",
       "bulk garment manufacturing",
     ],
-    ogImage: "/images/rm-01-hero-factory-floor.webp",
+    /** Picture shown when a page is shared on WhatsApp, LinkedIn, etc. Exactly 1200 × 630, JPG or PNG, under 300 KB. */
+    ogImage: "/images/rm-share-1200x630.jpg",
   },
 } as const;
 

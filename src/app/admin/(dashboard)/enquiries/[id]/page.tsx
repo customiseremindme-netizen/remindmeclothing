@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, FileText, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowLeft, FileText, Mail, Phone } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { requireAdmin } from "@/lib/admin/session";
 import { fileLink, getRecord, isStorageConfigured, type EnquiryRecord } from "@/lib/admin/data";
 import { saveRecord } from "@/app/admin/actions";
@@ -48,7 +49,7 @@ export default async function EnquiryPage({ params }: { params: Promise<{ id: st
           <Phone size={15} aria-hidden="true" /> Call
         </a>
         <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
-          <MessageCircle size={15} aria-hidden="true" /> WhatsApp
+          <WhatsAppIcon size={15} /> WhatsApp
         </a>
         {isPlainEmail(record.email) && (
           <a href={`mailto:${record.email}?subject=${encodeURIComponent("Your enquiry with Remind Me")}`} className="btn btn-outline btn-sm">

@@ -15,7 +15,9 @@ export default function CursorFollower() {
       cx += (x - cx) * 0.18;
       cy += (y - cy) * 0.18;
       el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      frame = requestAnimationFrame(loop);
+      // Rest once it has caught up with the mouse; the next movement starts it again.
+      const settled = Math.abs(x - cx) < 0.1 && Math.abs(y - cy) < 0.1;
+      frame = settled ? 0 : requestAnimationFrame(loop);
     };
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -26,15 +28,20 @@ export default function CursorFollower() {
         cy = y;
         el.dataset.on = "true";
       }
+      frame ||= requestAnimationFrame(loop);
+    };
+    // Fires when something new is under the mouse, even if the page moved and the mouse didn't.
+    const over = (e: PointerEvent) => {
       el.dataset.big = String(!!(e.target as Element).closest?.("a, button, [role='button'], summary, label, select"));
     };
     const leave = () => (el.dataset.on = "false");
     window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerover", over, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
-    frame = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerover", over);
       document.documentElement.removeEventListener("pointerleave", leave);
     };
   }, []);

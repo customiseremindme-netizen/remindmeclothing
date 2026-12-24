@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight } from "lucide-react";
 import { gsap, SplitText, MQ } from "@/lib/gsap";
-import { onLoaded } from "@/components/motion/loaded";
+import { isFirstPage, onLoaded } from "@/components/motion/loaded";
 import { hero } from "@/data/content";
 
 /**
@@ -20,26 +21,33 @@ export default function Hero() {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add(MQ.motion, () => {
-        const split = SplitText.create("[data-hero-title] > span", { type: "lines", mask: "lines", linesClass: "split-line" });
-        const fades = gsap.utils.toArray<HTMLElement>("[data-hero-fade]");
+      mm.add(MQ.motion, (context) => {
+        // No intro when the text is already on screen: a reload without the loader, or scripts that arrived very late.
+        const html = document.documentElement;
+        if (!html.classList.contains("motion-ok") || (isFirstPage() && html.dataset.skipPreloader)) return;
 
-        gsap.set("[data-hero-image] img", { scale: 1.08 });
-        gsap.set(split.lines, { yPercent: 110 });
-        gsap.set(fades, { autoAlpha: 0, y: 30 });
-
-        const stop = onLoaded(() => {
-          gsap
-            .timeline()
-            .to("[data-hero-image] img", { scale: 1, duration: 2.4, ease: "power3.out" }, 0)
-            .to(split.lines, { yPercent: 0, duration: 1.3, ease: "power4.out", stagger: 0.12 }, 0.15)
-            .to(fades, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.55);
-        });
-
-        return () => {
-          stop();
-          split.revert();
-        };
+        // Starts as the loader lifts, when the fonts are in and the heading's line breaks are final.
+        return onLoaded(() =>
+          context.add(() => {
+            const title = SplitText.create("[data-hero-title] > span", {
+              type: "lines",
+              mask: "lines",
+              linesClass: "split-line",
+              aria: "none", // the h1 keeps its own text for screen readers (a label isn't allowed on a plain span)
+            });
+            gsap
+              .timeline()
+              .fromTo("[data-hero-image] img", { scale: 1.08 }, { scale: 1, duration: 2.4, ease: "power3.out" }, 0)
+              .fromTo(
+                title.lines,
+                { yPercent: 110 },
+                // Back to plain text afterwards, so the heading wraps freely when a phone is turned
+                { yPercent: 0, duration: 1.3, ease: "power4.out", stagger: 0.12, onComplete: () => title.revert() },
+                0.15,
+              )
+              .fromTo("[data-hero-fade]", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.55);
+          }),
+        );
       });
 
       // Scroll-out: frame the image, drift the headline, fade the copy (desktop only)
@@ -72,14 +80,9 @@ export default function Hero() {
   );
 
   return (
-    <section
-      ref={root}
-      id="top"
-      data-nav-theme="dark"
-      aria-labelledby="hero-title"
-      className="relative h-[100svh] min-h-[600px] bg-canvas"
-    >
-      <div data-hero-frame className="scheme-dark absolute inset-0 overflow-hidden bg-coal">
+    <section ref={root} id="top" data-nav-theme="dark" aria-labelledby="hero-title" className="relative bg-canvas">
+      {/* At least one full screen, and taller when the text needs it (small phones, landscape), so the header never covers it */}
+      <div data-hero-frame className="scheme-dark relative flex min-h-[100svh] flex-col overflow-hidden bg-coal">
         <div data-hero-image className="absolute inset-0">
           <Image
             src={hero.image.src}
@@ -97,14 +100,14 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-coal/50 via-coal/15 to-coal/85" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-r from-coal/70 via-coal/25 to-transparent" aria-hidden="true" />
 
-        <div className="container-x relative flex h-full flex-col justify-end pb-24 pt-28 text-snow sm:pb-28 lg:pb-32">
+        <div className="container-x relative flex flex-1 flex-col justify-end pb-7 pt-24 text-snow sm:pb-12 lg:pb-16 lg:pt-28">
           <div className="max-w-5xl">
             {/* The eyebrow is part of the h1, so the main heading says what the business is */}
             <h1 id="hero-title">
-              <span data-hero-fade className="eyebrow mb-6 block text-snow/80">
+              <span data-hero-fade className="eyebrow mb-4 block text-snow/80 max-sm:tracking-[0.14em] sm:mb-6">
                 {hero.overline}
               </span>{" "}
-              <span data-hero-title className="heading-xl block">
+              <span data-hero-title className="heading-xl block text-[clamp(2.6rem,min(7.4vw,13.5svh),7.5rem)]">
                 {hero.headingLines.map((line, i) => (
                   <span key={line} className="block">
                     {i > 0 && " "}
@@ -113,25 +116,24 @@ export default function Hero() {
                 ))}
               </span>
             </h1>
-            <div data-hero-copy className="mt-8 max-w-xl">
-              <p data-hero-fade className="text-base leading-relaxed text-snow/85 sm:text-lg">
+            <div data-hero-copy className="mt-6 max-w-xl sm:mt-8">
+              <p data-hero-fade className="text-[15px] leading-relaxed text-snow/85 sm:text-lg">
                 {hero.copy}
               </p>
-              <div data-hero-fade className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href={hero.primaryCta.href} className="btn btn-primary">
+              <div data-hero-fade className="mt-7 flex flex-wrap gap-3 sm:mt-9">
+                <Link href={hero.primaryCta.href} className="btn btn-primary flex-1 px-5 sm:flex-none sm:px-[1.6rem]">
                   {hero.primaryCta.label}
                   <ArrowRight size={16} aria-hidden="true" />
-                </a>
-                <a href={hero.secondaryCta.href} className="btn btn-outline">
+                </Link>
+                <a href={hero.secondaryCta.href} className="btn btn-outline flex-1 px-5 sm:flex-none sm:px-[1.6rem]">
                   {hero.secondaryCta.label}
                 </a>
               </div>
             </div>
           </div>
-
         </div>
 
-        <div data-hero-fade className="absolute inset-x-0 bottom-0 border-t border-snow/15">
+        <div data-hero-fade className="relative border-t border-snow/15">
           <div className="container-x flex items-center justify-between py-4 text-[11px] font-medium tracking-[0.2em] text-snow/75 sm:py-5">
             <span>{hero.microcopy}</span>
             <a href="#about" className="hidden items-center gap-3 uppercase hover:text-snow sm:flex">

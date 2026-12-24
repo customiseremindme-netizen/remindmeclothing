@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, FileText, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileText, Mail, Phone } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { requireAdmin } from "@/lib/admin/session";
 import { fileLink, getRecord, isStorageConfigured, type ApplicationRecord } from "@/lib/admin/data";
 import { saveRecord } from "@/app/admin/actions";
@@ -56,7 +57,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
           </a>
         )}
         <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
-          <MessageCircle size={15} aria-hidden="true" /> WhatsApp
+          <WhatsAppIcon size={15} /> WhatsApp
         </a>
         <a href={`tel:+${phone}`} className="btn btn-outline btn-sm">
           <Phone size={15} aria-hidden="true" /> Call

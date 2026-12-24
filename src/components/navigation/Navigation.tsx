@@ -59,7 +59,9 @@ export default function Navigation() {
     const activeObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveHash(`/#${entry.target.id}`);
+          const hash = `/#${entry.target.id}`;
+          // Set it while the section is on screen, clear it once the section has passed.
+          setActiveHash((current) => (entry.isIntersecting ? hash : current === hash ? "" : current));
         });
       },
       { rootMargin: "-45% 0px -54% 0px" },

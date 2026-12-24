@@ -1,24 +1,48 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import GarmentFlat from "@/components/diagrams/GarmentFlat";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { garments } from "@/data/guides";
+import { whatsappHref } from "@/config/site";
+import { quoteHref } from "@/lib/quote-link";
 
+/**
+ * One card per garment. Phones get a compact card (drawing beside the name) so ten styles stay
+ * quick to scroll; larger screens show the drawing on top. Each card opens the enquiry form with
+ * that garment chosen, and a last tile covers everything that isn't listed.
+ */
 export default function GarmentGrid() {
+  const { items, quoteLabel, other } = garments;
+  const wa = whatsappHref();
+  const waExternal = wa.startsWith("http");
+
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {garments.items.map((g) => (
-        <li key={g.name} className="group flex flex-col rounded-sm border border-line bg-card p-6 transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-accent sm:p-7">
-          <div data-reveal="draw" className="relative grid aspect-[5/4] place-items-center rounded-sm bg-canvas-2">
-            <GarmentFlat
-              shape={g.shape}
-              title={g.name}
-              className="h-[86%] w-auto text-fg transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-            />
+    <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+      {items.map((g) => (
+        <li
+          key={g.name}
+          className="group relative flex flex-col rounded-sm border border-line bg-card p-4 transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-accent sm:p-7"
+        >
+          <div className="flex gap-4 sm:block">
+            <div
+              data-reveal="draw"
+              className="grid aspect-square w-28 shrink-0 place-items-center self-start rounded-sm bg-canvas-2 sm:aspect-[5/4] sm:w-auto"
+            >
+              <GarmentFlat
+                shape={g.shape}
+                title={g.name}
+                className="h-[86%] w-auto text-fg transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              />
+            </div>
+            <div className="min-w-0 self-center sm:mt-6">
+              <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.12em] text-accent sm:tracking-[0.16em]">{g.category}</p>
+              <h3 className="mt-1 text-lg font-medium leading-snug tracking-tight sm:mt-2 sm:text-xl">{g.name}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-fg-muted sm:mt-2 sm:text-[15px]">{g.note}</p>
+            </div>
           </div>
-          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{g.category}</p>
-          <h3 className="mt-2 text-xl font-medium tracking-tight">{g.name}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{g.note}</p>
-          <dl className="mt-5 space-y-3 border-t border-line pt-5 text-sm">
+          <dl className="mb-5 mt-4 space-y-2.5 border-t border-line pt-4 text-sm sm:mt-5 sm:space-y-3 sm:pt-5">
             <div className="flex gap-3">
-              <dt className="w-20 shrink-0 text-fg-muted">Fabrics</dt>
+              <dt className="w-16 shrink-0 text-fg-muted sm:w-20">Fabrics</dt>
               <dd className="flex flex-wrap gap-1.5">
                 {g.fabrics.map((f) => (
                   <span key={f} className="rounded-full border border-line px-2.5 py-0.5">
@@ -28,16 +52,49 @@ export default function GarmentGrid() {
               </dd>
             </div>
             <div className="flex gap-3">
-              <dt className="w-20 shrink-0 text-fg-muted">Weight</dt>
+              <dt className="w-16 shrink-0 text-fg-muted sm:w-20">Weight</dt>
               <dd className="font-medium tabular-nums">{g.gsm} GSM</dd>
             </div>
             <div className="flex gap-3">
-              <dt className="w-20 shrink-0 text-fg-muted">Finishes</dt>
+              <dt className="w-16 shrink-0 text-fg-muted sm:w-20">Finishes</dt>
               <dd>{g.finishes.join(" · ")}</dd>
             </div>
           </dl>
+          {/* The link covers the whole card */}
+          <Link
+            href={quoteHref(g.name)}
+            prefetch={false}
+            className="mt-auto inline-flex min-h-6 items-center gap-2 self-start text-sm font-semibold text-accent after:absolute after:inset-0"
+          >
+            {quoteLabel}
+            <span className="sr-only">: {g.name}</span>
+            <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1" />
+          </Link>
         </li>
       ))}
+
+      <li className="scheme-dark flex flex-col justify-between gap-8 rounded-sm bg-canvas p-6 text-fg sm:col-span-2 sm:p-9">
+        <div>
+          <p className="eyebrow text-accent">{other.overline}</p>
+          <h3 className="heading-md mt-4 max-w-[16ch] lg:text-[clamp(1.8rem,3vw,2.8rem)]">{other.heading}</h3>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-fg-muted sm:text-base">{other.copy}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/contact#enquiry" prefetch={false} className="btn btn-primary">
+            {other.cta}
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <a
+            href={wa}
+            target={waExternal ? "_blank" : undefined}
+            rel={waExternal ? "noopener noreferrer" : undefined}
+            className="btn btn-outline"
+          >
+            <WhatsAppIcon size={16} />
+            {other.whatsapp}
+          </a>
+        </div>
+      </li>
     </ul>
   );
 }

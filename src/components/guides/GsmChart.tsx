@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { fabrics } from "@/data/guides";
 
 /**
@@ -39,6 +40,8 @@ export default function GsmChart() {
           </li>
           {fabrics.items.map((f) => {
             const [lo, hi] = f.gsm;
+            // No room after this bar on a phone: its label goes before the bar there.
+            const labelFirst = pct(hi) > 72;
             return (
               <li key={f.name} className="group relative flex items-center">
                 <span className="w-[34%] shrink-0 pr-3 text-[13px] font-medium leading-tight sm:w-[26%] sm:text-sm">{f.name}</span>
@@ -49,15 +52,19 @@ export default function GsmChart() {
                     style={{ left: `${pct(lo)}%`, width: `${pct(hi) - pct(lo)}%` }}
                   />
                   <span
-                    className="absolute top-1/2 -translate-y-1/2 whitespace-nowrap pl-2 text-[12px] tabular-nums text-fg-muted"
-                    style={{ left: `${pct(hi)}%` }}
+                    className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[12px] tabular-nums text-fg-muted ${
+                      labelFirst
+                        ? "right-[calc(100%-var(--lo))] pr-2 sm:left-[var(--hi)] sm:right-auto sm:pl-2 sm:pr-0"
+                        : "left-[var(--hi)] pl-2"
+                    }`}
+                    style={{ "--lo": `${pct(lo)}%`, "--hi": `${pct(hi)}%` } as CSSProperties}
                   >
                     {lo}–{hi}
                   </span>
-                  {/* hover tooltip */}
+                  {/* Hover tooltip: desktop only, where it fits. Phones have the table below. */}
                   <span
-                    className="pointer-events-none absolute -top-9 z-10 whitespace-nowrap rounded-sm bg-fg px-2.5 py-1.5 text-[12px] text-canvas opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100"
-                    style={{ left: `${pct(lo)}%` }}
+                    className="pointer-events-none absolute -top-9 z-10 hidden whitespace-nowrap rounded-sm bg-fg px-2.5 py-1.5 text-[12px] text-canvas opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 lg:block"
+                    style={pct(lo) > 45 ? { right: `${100 - pct(hi)}%` } : { left: `${pct(lo)}%` }}
                   >
                     {f.name}: {lo}–{hi} GSM · {f.bestFor}
                   </span>

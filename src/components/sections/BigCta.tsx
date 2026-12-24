@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { bigCta } from "@/data/content";
 import { whatsappHref } from "@/config/site";
 
@@ -36,17 +38,17 @@ export default function BigCta() {
             {bigCta.copy}
           </p>
           <div data-reveal="fade" className="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
-            <a href={bigCta.primary.href} className="btn btn-primary">
+            <Link href={bigCta.primary.href} className="btn btn-primary">
               {bigCta.primary.label}
               <ArrowRight size={16} aria-hidden="true" />
-            </a>
+            </Link>
             <a
               href={wa}
               className="btn btn-outline"
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
             >
-              <MessageCircle size={16} aria-hidden="true" />
+              <WhatsAppIcon size={16} />
               {bigCta.secondary.label}
             </a>
           </div>

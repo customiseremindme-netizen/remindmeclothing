@@ -85,7 +85,7 @@ export default function PrintMethods() {
             {ICONS[m.icon]}
           </svg>
           <h3 className="mt-5 text-lg font-semibold tracking-tight">{m.name}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{m.summary}</p>
+          <p className="mb-5 mt-2 text-[15px] leading-relaxed text-fg-muted">{m.summary}</p>
           <p className="mt-auto border-t border-line pt-4 text-sm">
             <span className="text-fg-muted">Best for: </span>
             <span className="font-medium">{m.bestFor}</span>

@@ -5,7 +5,7 @@ import { about } from "@/data/content";
 
 export default function About() {
   return (
-    <section id="about" data-nav-theme="light" aria-labelledby="about-title" className="bg-canvas py-24 text-fg sm:py-32 lg:py-40">
+    <section id="about" data-nav-theme="light" aria-labelledby="about-title" className="bg-canvas py-24 text-fg sm:py-32">
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         {/* Copy */}
         <div className="flex flex-col lg:col-span-5">

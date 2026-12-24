@@ -8,7 +8,7 @@ import { site } from "@/config/site";
 export default function Founder() {
   if (!site.founder.name) return null;
   return (
-    <section id="founder" data-nav-theme="light" aria-labelledby="founder-title" className="bg-card py-24 text-fg sm:py-32 lg:py-40">
+    <section id="founder" data-nav-theme="light" aria-labelledby="founder-title" className="bg-card py-24 text-fg sm:py-32">
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <MediaFrame
@@ -58,24 +58,26 @@ export default function Founder() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
 
-          <div className="mt-12 grid gap-10 sm:grid-cols-2">
-            <div>
-              <h3 className="text-xs font-semibold tracking-[0.18em] text-fg-muted uppercase">{founder.makesTitle}</h3>
-              <ul data-reveal="stagger" className="mt-4 flex flex-wrap gap-2">
-                {founder.makes.map((g) => (
-                  <li key={g} className="rounded-full border border-line px-3.5 py-1.5 text-sm">{g}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-semibold tracking-[0.18em] text-fg-muted uppercase">{founder.fabricsTitle}</h3>
-              <ul data-reveal="stagger" className="mt-4 flex flex-wrap gap-2">
-                {founder.fabrics.map((f) => (
-                  <li key={f} className="rounded-full bg-canvas px-3.5 py-1.5 text-sm">{f}</li>
-                ))}
-              </ul>
-            </div>
+      <div className="container-x">
+        <div className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-2 lg:mt-16 lg:gap-16">
+          <div>
+            <h3 className="text-xs font-semibold tracking-[0.18em] text-fg-muted uppercase">{founder.makesTitle}</h3>
+            <ul data-reveal="stagger" className="mt-4 flex flex-wrap gap-2">
+              {founder.makes.map((g) => (
+                <li key={g} className="rounded-full border border-line px-3.5 py-1.5 text-sm">{g}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold tracking-[0.18em] text-fg-muted uppercase">{founder.fabricsTitle}</h3>
+            <ul data-reveal="stagger" className="mt-4 flex flex-wrap gap-2">
+              {founder.fabrics.map((f) => (
+                <li key={f} className="rounded-full bg-canvas px-3.5 py-1.5 text-sm">{f}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

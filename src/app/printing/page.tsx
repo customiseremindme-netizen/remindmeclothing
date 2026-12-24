@@ -20,8 +20,11 @@ export default function PrintingPage() {
     <SiteShell>
       <PageHero overline={printing.overline} heading={printing.heading} intro={printing.intro} crumb="Printing" path="/printing" />
 
-      <section data-nav-theme="light" aria-label="Print methods" className="bg-canvas py-20 text-fg sm:py-28">
+      <section data-nav-theme="light" aria-labelledby="methods-title" className="bg-canvas py-20 text-fg sm:py-28">
         <div className="container-x">
+          <h2 id="methods-title" className="sr-only">
+            Print Methods
+          </h2>
           <PrintMethods />
         </div>
       </section>

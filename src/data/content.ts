@@ -129,8 +129,8 @@ export const hero = {
   headingLines: ["Made With Precision.", "Built For Brands."],
   /* Answer-first summary for search engines and AI assistants (facts supplied by the owner). */
   copy: "Remind Me Clothing is a knitted garment manufacturer in Palladam, Tiruppur, India, making T-shirts, polos, oversized tees, hoodies, babywear, kidswear, sportswear and uniforms for brands. Starting MOQ is 100 pieces per colour; sampling takes 7–10 days and bulk production 30–45 days. We export worldwide.",
-  primaryCta: { label: "See How We Work", href: "#process" },
-  secondaryCta: { label: "Start a Project", href: "/contact" },
+  primaryCta: { label: "Start a Project", href: "/contact" },
+  secondaryCta: { label: "See How We Work", href: "#process" },
   microcopy: "Palladam · Tiruppur · India",
   scrollCue: "SCROLL TO DISCOVER",
   image: images.hero,
@@ -273,15 +273,17 @@ export const products = {
   overline: "WHAT WE MANUFACTURE",
   heading: "Garments Made for Different Requirements.",
   intro: "Every kind of knitted garment, from the first baby piece to oversized streetwear — for brands, businesses, institutions and teams.",
+  /** `enquiry`: the garment type the enquiry form opens with (one of enquiry.garmentTypes below). */
+  quoteLabel: "Get a quote",
   items: [
-    { title: "Oversized & Streetwear Tees", copy: "Drop-shoulder, boxy and oversized fits in heavier GSMs, made for streetwear labels.", image: images.tshirtDisplay },
-    { title: "Custom T-Shirts & Polos", copy: "Regular-fit tees and polos for brands, events and promotions, in your choice of fabric, fit and colour.", image: images.bulkProduction },
-    { title: "Babywear & Kidswear", copy: "Soft, comfortable knitted pieces for babies and children, finished with care.", image: images.babywear },
-    { title: "Sports & Activewear", copy: "Jerseys, team kits and activewear with custom colours, graphics and branding.", image: images.designStudio },
-    { title: "Corporate Uniforms", copy: "Polos, T-shirts and staff wear for companies, hospitality and retail teams.", image: images.qualityInspection },
-    { title: "School Uniforms", copy: "Comfortable, durable knitted uniforms for schools and educational institutions.", image: images.craftsmanship },
-    { title: "Private Label Apparel", copy: "Garments made to your designs and finished under your own label, tags and packaging.", image: images.privateLabel },
-    { title: "Custom Orders", copy: "Tell us your garment, fabric, branding and quantity, and we'll work out the right way to make it.", image: images.textiles },
+    { title: "Oversized & Streetwear Tees", enquiry: "Oversized / Streetwear Tees", copy: "Drop-shoulder, boxy and oversized fits in heavier GSMs, plus hoodies, sweatshirts and joggers for streetwear labels.", image: images.tshirtDisplay },
+    { title: "Custom T-Shirts & Polos", enquiry: "T-Shirts & Polos", copy: "Regular-fit tees and polos for brands, events and promotions, in your choice of fabric, fit and colour.", image: images.bulkProduction },
+    { title: "Babywear & Kidswear", enquiry: "Babywear & Kidswear", copy: "Soft, comfortable knitted pieces for babies and children, finished with care.", image: images.babywear },
+    { title: "Sports & Activewear", enquiry: "Sports & Activewear", copy: "Jerseys, team kits and activewear with custom colours, graphics and branding.", image: images.designStudio },
+    { title: "Corporate Uniforms", enquiry: "Corporate Uniforms", copy: "Polos, T-shirts and staff wear for companies, hospitality and retail teams.", image: images.qualityInspection },
+    { title: "School Uniforms", enquiry: "School Uniforms", copy: "Comfortable, durable knitted uniforms for schools and educational institutions.", image: images.craftsmanship },
+    { title: "Private Label Apparel", enquiry: "Private Label Apparel", copy: "Garments made to your designs and finished under your own label, tags and packaging.", image: images.privateLabel },
+    { title: "Custom Orders", enquiry: "Custom Requirement", copy: "Tell us your garment, fabric, branding and quantity, and we'll work out the right way to make it.", image: images.textiles },
   ],
   ctaHeading: "Have something specific in mind?",
   cta: { label: "Discuss a Requirement", href: "/contact" },
@@ -380,7 +382,9 @@ export const enquiry = {
   garmentTypes: [
     "Oversized / Streetwear Tees",
     "T-Shirts & Polos",
+    "Hoodies & Sweatshirts",
     "Babywear & Kidswear",
+    "Joggers & Loungewear",
     "Sports & Activewear",
     "School Uniforms",
     "Corporate Uniforms",
@@ -394,9 +398,18 @@ export const enquiry = {
     heading: "Thank you — your enquiry has been received.",
     copy: "Our team will review your requirement and contact you shortly.",
   },
-  demoSuccess: {
-    heading: "Form checked successfully — demo mode.",
-    copy: "Enquiry storage is not connected yet, so this message was not saved. Please contact us directly using the details on this page.",
+  /** Shown while no database is connected: the enquiry is not lost, the visitor sends it on directly. */
+  notStored: {
+    heading: "One more tap to reach us.",
+    copy: "Our online form can't deliver messages at the moment, so we haven't received this yet. Your enquiry is written out and ready: send it on WhatsApp or by email and it comes straight to us.",
+    back: "Back to the form",
+  },
+  direct: {
+    whatsapp: "Send on WhatsApp",
+    email: "Send by email",
+    /** Added when the visitor had chosen a file, because links can't carry it. */
+    file: "Please attach your reference file there as well.",
+    onError: "Or send it to us directly. Your enquiry is already written out.",
   },
 };
 
@@ -431,7 +444,8 @@ export const footer = {
     },
   ],
   connectTitle: "Connect",
-  copyright: "© 2026 Remind Me Clothing. All Rights Reserved.",
+  /** The year is added in front automatically. */
+  copyright: "Remind Me Clothing. All Rights Reserved.",
 };
 
 /* ---------- Branding & design support (links to our design studio) ---------- */

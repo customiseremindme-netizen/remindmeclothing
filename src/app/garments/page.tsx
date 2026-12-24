@@ -19,8 +19,11 @@ export default function GarmentsPage() {
     <SiteShell>
       <PageHero overline={garments.overline} heading={garments.heading} intro={garments.intro} crumb="Garments" path="/garments" />
 
-      <section data-nav-theme="light" aria-label="Garment styles" className="bg-canvas py-20 text-fg sm:py-28">
+      <section data-nav-theme="light" aria-labelledby="styles-title" className="bg-canvas py-14 text-fg sm:py-28">
         <div className="container-x">
+          <h2 id="styles-title" className="sr-only">
+            Garment Styles We Make
+          </h2>
           <GarmentGrid />
         </div>
       </section>

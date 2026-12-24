@@ -54,7 +54,7 @@ export default function Process() {
       id="process"
       data-nav-theme="light"
       aria-labelledby="process-title"
-      className="relative bg-canvas-2 py-24 text-fg sm:py-32 lg:py-40"
+      className="relative bg-canvas-2 py-24 text-fg sm:py-32"
     >
       <div className="container-x">
         <div className="max-w-4xl">

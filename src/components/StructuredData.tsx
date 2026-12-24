@@ -1,5 +1,5 @@
 import { site, isPlaceholder, socialLinks } from "@/config/site";
-import { logos, products } from "@/data/content";
+import { images, logos, products } from "@/data/content";
 import { garments } from "@/data/guides";
 
 /**
@@ -47,7 +47,7 @@ export default function StructuredData() {
         description: site.seo.description,
         url: site.url,
         logo: `${site.url}${logos.icon.src}`,
-        image: `${site.url}${site.seo.ogImage}`,
+        image: `${site.url}${images.hero.src}`,
         address,
         geo: { "@type": "GeoCoordinates", latitude: geo.latitude, longitude: geo.longitude },
         hasMap: mapsUrl,

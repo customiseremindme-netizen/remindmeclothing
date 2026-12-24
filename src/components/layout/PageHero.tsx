@@ -5,7 +5,11 @@ import { site } from "@/config/site";
 
 type Props = { overline: string; heading: string; intro: string; crumb: string; path: string; children?: React.ReactNode };
 
-/** Navy page header for guide pages, with an oversized outline word drifting on scroll. */
+/**
+ * Navy page header for guide pages, with an oversized outline word drifting on scroll.
+ * Its entrance is plain CSS (.rise, .rise-mask in globals.css), so the heading and intro
+ * appear with the first paint instead of waiting for the scripts.
+ */
 export default function PageHero({ overline, heading, intro, crumb, path, children }: Props) {
   return (
     <section
@@ -22,7 +26,7 @@ export default function PageHero({ overline, heading, intro, crumb, path, childr
         {crumb} · {crumb}
       </span>
       <div className="container-x relative">
-        <nav aria-label="Breadcrumb" data-reveal="fade" className="mb-8 flex items-center gap-2 text-[13px] text-fg-muted">
+        <nav aria-label="Breadcrumb" className="rise mb-8 flex items-center gap-2 text-[13px] text-fg-muted">
           <Link href="/" className="link-underline hover:text-fg">
             Home
           </Link>
@@ -31,16 +35,16 @@ export default function PageHero({ overline, heading, intro, crumb, path, childr
             {crumb}
           </span>
         </nav>
-        <p data-reveal="fade" className="eyebrow flex items-center gap-3 text-fg-muted">
+        <p className="rise eyebrow flex items-center gap-3 text-fg-muted">
           <span className="h-px w-8 bg-accent" aria-hidden="true" />
           {overline}
         </p>
-        <h1 id="page-title" data-reveal="lines" className="heading-xl mt-6 max-w-[16ch] lg:text-[clamp(2.6rem,6.2vw,6.5rem)]">
-          {heading}
+        <h1 id="page-title" className="heading-xl mt-6 max-w-[16ch] lg:text-[clamp(2.6rem,6.2vw,6.5rem)]">
+          <span className="rise-mask">
+            <span>{heading}</span>
+          </span>
         </h1>
-        <p data-reveal="fade" className="mt-8 max-w-2xl text-lg leading-relaxed text-fg/80">
-          {intro}
-        </p>
+        <p className="rise mt-8 max-w-2xl text-lg leading-relaxed text-fg/80">{intro}</p>
         {children}
       </div>
       <JsonLd

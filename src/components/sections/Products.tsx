@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight } from "lucide-react";
 import { gsap, MQ } from "@/lib/gsap";
+import { scrollToTarget } from "@/lib/lenis";
+import { quoteHref } from "@/lib/quote-link";
 import Overline from "@/components/ui/Overline";
 import MediaFrame from "@/components/ui/MediaFrame";
 import { products } from "@/data/content";
@@ -39,7 +42,20 @@ export default function Products() {
         });
         tl.to(track, { x: () => -distance() }, 0).fromTo("[data-progress]", { scaleX: 0 }, { scaleX: 1 }, 0);
 
+        // Tabbing to a card that is off to the side: scroll the page to the point where it is on screen.
+        const onFocus = (e: FocusEvent) => {
+          const link = e.target as HTMLElement;
+          const card = link.closest("li");
+          if (!card || !link.matches(":focus-visible")) return;
+          const left = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+          const progress = gsap.utils.clamp(0, 1, (left - 56) / (distance() || 1));
+          const { start, end } = tl.scrollTrigger!;
+          scrollToTarget(start + progress * (end - start));
+        };
+        track.addEventListener("focusin", onFocus);
+
         return () => {
+          track.removeEventListener("focusin", onFocus);
           delete section.dataset.pinned;
         };
       });
@@ -53,7 +69,7 @@ export default function Products() {
       id="products"
       data-nav-theme="light"
       aria-labelledby="products-title"
-      className="group relative overflow-hidden bg-canvas text-fg"
+      className="group relative overflow-hidden bg-canvas text-fg supports-[overflow:clip]:overflow-clip"
     >
       <div data-pin className="flex flex-col justify-center py-24 sm:py-32 lg:h-screen lg:min-h-[680px] lg:py-0 lg:pt-20">
         <div className="container-x grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -83,7 +99,7 @@ export default function Products() {
                 key={item.title}
                 className="w-[82vw] shrink-0 snap-start scroll-ml-4 sm:w-[46vw] sm:scroll-ml-8 lg:w-[min(30vw,440px)]"
               >
-                <article className="group/card">
+                <article className="group/card relative">
                   <MediaFrame
                     image={item.image}
                     reveal={false}
@@ -94,8 +110,18 @@ export default function Products() {
                     <span className="absolute left-4 top-4 rounded-full bg-snow/90 px-3 py-1 text-[11px] font-semibold tracking-[0.18em] text-coal backdrop-blur">
                       {String(i + 1).padStart(2, "0")}
                     </span>
+                    <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-snow/90 px-4 py-2 text-[13px] font-semibold text-coal backdrop-blur transition-colors duration-500 group-hover/card:bg-brand-accent">
+                      {products.quoteLabel}
+                      <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-500 group-hover/card:translate-x-1" />
+                    </span>
                   </MediaFrame>
-                  <h3 className="mt-5 text-xl font-medium tracking-tight sm:text-2xl">{item.title}</h3>
+                  <h3 className="mt-5 text-xl font-medium tracking-tight sm:text-2xl">
+                    {/* The link covers the whole card */}
+                    <Link href={quoteHref(item.enquiry)} prefetch={false} className="after:absolute after:inset-0">
+                      <span className="sr-only">{products.quoteLabel}: </span>
+                      {item.title}
+                    </Link>
+                  </h3>
                   <p className="mt-2 max-w-[38ch] text-[15px] leading-relaxed text-fg-muted">{item.copy}</p>
                 </article>
               </li>
@@ -103,10 +129,10 @@ export default function Products() {
             <li className="flex w-[70vw] shrink-0 snap-start items-center sm:w-[36vw] lg:w-[min(24vw,360px)]">
               <div className="border-l border-line pl-6 sm:pl-8">
                 <p className="heading-md">{products.ctaHeading}</p>
-                <a href={products.cta.href} className="btn btn-primary mt-6">
+                <Link href={products.cta.href} className="btn btn-primary mt-6">
                   {products.cta.label}
                   <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                </Link>
               </div>
             </li>
           </ul>

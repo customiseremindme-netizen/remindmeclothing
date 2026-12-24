@@ -25,3 +25,13 @@ export function onLoaded(callback: () => void) {
   window.addEventListener(EVENT, callback, { once: true });
   return () => window.removeEventListener(EVENT, callback);
 }
+
+/**
+ * The first page of a visit is on screen before the scripts arrive; later pages are drawn by them.
+ * Intros use this to avoid hiding text the visitor is already reading.
+ */
+let firstPage = true;
+export const isFirstPage = () => firstPage;
+export const markPageRunning = () => {
+  firstPage = false;
+};
