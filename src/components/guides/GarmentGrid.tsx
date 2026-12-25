@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import GarmentFlat from "@/components/diagrams/GarmentFlat";
+import HoverLink from "@/components/ui/HoverLink";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { garments } from "@/data/guides";
 import { whatsappHref } from "@/config/site";
+import { keepTogether } from "@/lib/inline";
 import { quoteHref } from "@/lib/quote-link";
 
 /**
  * One card per garment. Phones get a compact card (drawing beside the name) so ten styles stay
- * quick to scroll; larger screens show the drawing on top. Each card opens the enquiry form with
- * that garment chosen, and a last tile covers everything that isn't listed.
+ * quick to scroll; larger screens show the drawing on top. A card opens the garment's own page, its
+ * button the enquiry form with that garment chosen. A last tile covers everything that isn't listed.
  */
 export default function GarmentGrid() {
-  const { items, quoteLabel, other } = garments;
+  const { items, quoteLabel, detailsLabel, other } = garments;
   const wa = whatsappHref();
   const waExternal = wa.startsWith("http");
 
@@ -36,8 +38,13 @@ export default function GarmentGrid() {
             </div>
             <div className="min-w-0 self-center sm:mt-6">
               <p className="text-[11px] font-semibold uppercase leading-snug tracking-[0.12em] text-accent sm:tracking-[0.16em]">{g.category}</p>
-              <h3 className="mt-1 text-lg font-medium leading-snug tracking-tight sm:mt-2 sm:text-xl">{g.name}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-fg-muted sm:mt-2 sm:text-[15px]">{g.note}</p>
+              <h3 className="mt-1 text-lg font-medium leading-snug tracking-tight sm:mt-2 sm:text-xl">
+                {/* The link covers the whole card, except the quote button */}
+                <HoverLink href={g.page} className="after:absolute after:inset-0">
+                  {g.name}
+                </HoverLink>
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-fg-muted sm:mt-2 sm:text-[15px]">{keepTogether(g.note)}</p>
             </div>
           </div>
           <dl className="mb-5 mt-4 space-y-2.5 border-t border-line pt-4 text-sm sm:mt-5 sm:space-y-3 sm:pt-5">
@@ -60,16 +67,16 @@ export default function GarmentGrid() {
               <dd>{g.finishes.join(" · ")}</dd>
             </div>
           </dl>
-          {/* The link covers the whole card */}
-          <Link
-            href={quoteHref(g.name)}
-            prefetch={false}
-            className="mt-auto inline-flex min-h-6 items-center gap-2 self-start text-sm font-semibold text-accent after:absolute after:inset-0"
-          >
-            {quoteLabel}
-            <span className="sr-only">: {g.name}</span>
-            <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1" />
-          </Link>
+          <div className="mt-auto flex items-center justify-between gap-4">
+            <span aria-hidden="true" className="inline-flex items-center gap-2 text-sm font-semibold text-accent">
+              {detailsLabel}
+              <ArrowRight size={15} className="transition-transform duration-500 group-hover:translate-x-1" />
+            </span>
+            <Link href={quoteHref(g.name)} prefetch={false} className="btn btn-outline btn-sm relative z-10">
+              {quoteLabel}
+              <span className="sr-only">: {g.name}</span>
+            </Link>
+          </div>
         </li>
       ))}
 

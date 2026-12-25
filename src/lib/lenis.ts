@@ -39,10 +39,12 @@ export const getLenis = () => instance;
 export function pauseScroll() {
   instance?.stop();
   document.documentElement.style.overflow = "hidden";
+  document.documentElement.dataset.held = ""; // colours the strip the scrollbar leaves behind
 }
 
 export function resumeScroll() {
   document.documentElement.style.overflow = "";
+  delete document.documentElement.dataset.held;
   instance?.start();
 }
 

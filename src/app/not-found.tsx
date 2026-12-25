@@ -13,6 +13,8 @@ const LINKS = [
   { href: "/", label: "Home", blurb: "Who we are and what we make." },
   ...guidePages.map((g) => ({ href: g.href, label: g.label, blurb: g.blurb })),
   { href: "/process", label: "Production & Quality", blurb: "From sampling to bulk, inspection and dispatch." },
+  { href: "/faq", label: "Questions & Answers", blurb: "Short answers on ordering, samples, payment and export." },
+  { href: "/blog", label: "Blog", blurb: "Practical guides for people who order garments." },
   { href: "/contact", label: "Contact", blurb: "Send an enquiry or reach us on WhatsApp." },
 ];
 

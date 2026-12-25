@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import Overline from "@/components/ui/Overline";
 import GarmentFlat from "@/components/diagrams/GarmentFlat";
+import HoverLink from "@/components/ui/HoverLink";
 import { branding } from "@/data/content";
 import { site } from "@/config/site";
 
@@ -26,17 +27,16 @@ export default function BrandingSupport() {
               </li>
             ))}
           </ul>
-          <a
-            data-reveal="fade"
-            href={url}
-            target="_blank"
-            rel="noopener"
-            className="btn btn-primary mt-10"
-          >
-            {branding.cta}
-            <ArrowUpRight size={16} aria-hidden="true" />
-            <span className="sr-only">(opens {name} in a new tab)</span>
-          </a>
+          <div data-reveal="fade" className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href={url} target="_blank" rel="noopener" className="btn btn-primary">
+              {branding.cta}
+              <ArrowUpRight size={16} aria-hidden="true" />
+              <span className="sr-only">(opens {name} in a new tab)</span>
+            </a>
+            <HoverLink href="/private-label" className="text-link text-[15px]">
+              {branding.privateLabel}
+            </HoverLink>
+          </div>
         </div>
 
         {/* Illustration: a tee with label, tag and print placement */}

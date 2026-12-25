@@ -31,8 +31,8 @@ its database, replace my old website at remindmeclothing.com, and set up Google 
    "Old remindmeclothing.com – archive". Note any phone numbers, addresses, founder details,
    client names, certificates or other facts I may want on the new site.
 3. List the old URL paths separately (for example /about-us, /products/t-shirts), so I can redirect them
-   to the matching new pages: / , /garments , /fabrics , /printing , /moq-terms , /process ,
-   /careers , /contact . Suggest the best new page for each old path.
+   to the matching new pages: every address in the new site's sitemap.xml, for example /garments/t-shirts ,
+   /private-label , /export , /faq , /blog , /contact . Suggest the best new page for each old path.
 4. Do NOT delete or change anything on the old site yet.
 
 ## Part 2. Database (Supabase)
@@ -102,6 +102,11 @@ its database, replace my old website at remindmeclothing.com, and set up Google 
 2. Sitemaps → submit `https://www.remindmeclothing.com/sitemap.xml`. Report the status.
 3. URL Inspection → request indexing for: https://www.remindmeclothing.com/ , /garments , /fabrics ,
    /printing , /moq-terms , /process , /contact , /careers
+   Google allows only about ten requests a day. On the next days, continue with:
+   /garment-factory-palladam-tiruppur , /garment-manufacturer-india , /private-label , /export ,
+   /garments/t-shirts , /garments/oversized-t-shirts , /garments/hoodies-sweatshirts ,
+   /garments/corporate-uniforms , /garments/school-uniforms , /blog , /faq , then /export/uk ,
+   /export/usa , /export/uae , /export/europe , /export/australia and the articles linked on /blog .
 4. If there was an older property for the old site, tell me what Pages/Indexing reports show for old
    URLs. Don't use the Removals tool unless I ask.
 

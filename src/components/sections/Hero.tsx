@@ -8,10 +8,13 @@ import { ArrowRight } from "lucide-react";
 import { gsap, SplitText, MQ } from "@/lib/gsap";
 import { isFirstPage, onLoaded } from "@/components/motion/loaded";
 import { hero } from "@/data/content";
+import { keepTogether } from "@/lib/inline";
 
 /**
  * Cinematic opening. The intro plays when the preloader lifts; on desktop
  * the full-bleed image then resolves into a rounded frame as you scroll on.
+ * That movement follows the scroll exactly ("scrub: true"). With a delay, the photo
+ * kept gliding after the page had stopped, and seemed to bounce back.
  * (Structured so a future R3F scene could replace the <Image> layer.)
  */
 export default function Hero() {
@@ -50,21 +53,18 @@ export default function Hero() {
         );
       });
 
-      // Scroll-out: frame the image, drift the headline, fade the copy (desktop only)
+      // Scroll-out: frame the image and fade the copy (desktop only)
       mm.add(MQ.desktop, () => {
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 },
+          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
         });
         tl.fromTo(
           "[data-hero-frame]",
           { clipPath: "inset(0% 0% 0% 0% round 0px)" },
           { clipPath: "inset(7% 3.5% 0% 3.5% round 28px)" },
           0,
-        )
-          .to("[data-hero-title]", { yPercent: -28 }, 0)
-          .to("[data-hero-copy]", { autoAlpha: 0, y: -40 }, 0)
-          .to("[data-hero-image] img", { yPercent: 8 }, 0);
+        ).to("[data-hero-copy]", { autoAlpha: 0 }, 0);
       });
 
       // Phones/tablets: a light fade only
@@ -83,7 +83,8 @@ export default function Hero() {
     <section ref={root} id="top" data-nav-theme="dark" aria-labelledby="hero-title" className="relative bg-canvas">
       {/* At least one full screen, and taller when the text needs it (small phones, landscape), so the header never covers it */}
       <div data-hero-frame className="scheme-dark relative flex min-h-[100svh] flex-col overflow-hidden bg-coal">
-        <div data-hero-image className="absolute inset-0">
+        {/* A layer of its own on desktop: otherwise the browser repaints the whole photo at every step of the framing */}
+        <div data-hero-image className="absolute inset-0 lg:will-change-transform">
           <Image
             src={hero.image.src}
             alt={hero.image.alt}
@@ -116,9 +117,9 @@ export default function Hero() {
                 ))}
               </span>
             </h1>
-            <div data-hero-copy className="mt-6 max-w-xl sm:mt-8">
+            <div data-hero-copy className="mt-6 max-w-xl sm:mt-8 lg:will-change-[opacity]">
               <p data-hero-fade className="text-[15px] leading-relaxed text-snow/85 sm:text-lg">
-                {hero.copy}
+                {keepTogether(hero.copy)}
               </p>
               <div data-hero-fade className="mt-7 flex flex-wrap gap-3 sm:mt-9">
                 <Link href={hero.primaryCta.href} className="btn btn-primary flex-1 px-5 sm:flex-none sm:px-[1.6rem]">

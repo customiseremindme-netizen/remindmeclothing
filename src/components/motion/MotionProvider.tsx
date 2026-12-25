@@ -258,7 +258,7 @@ const noteBackPress = () => {
  *   data-reveal="stagger"  children rise one after another
  *   data-reveal="clip"     image wipes open from the bottom
  *   data-reveal="draw" | "bars" | "dots", data-counter    diagrams, charts, numbers
- *   data-parallax="8"      inner image drifts ±8% while scrolling (desktop)
+ *   data-parallax="4"      inner image drifts ±4% while scrolling (sharp desktop screens; CSS only)
  */
 export default function MotionProvider({ children }: { children: React.ReactNode }) {
   // Smooth scrolling for mouse and trackpad. Phones and tablets keep their own, which is smoother there:
@@ -293,7 +293,7 @@ export default function MotionProvider({ children }: { children: React.ReactNode
     returningTo = "";
 
     if (spot !== undefined) {
-      ScrollTrigger.refresh(); // pinned sections change the page height, so measure before jumping
+      ScrollTrigger.refresh(); // measure the new page before jumping
       scrollToTarget(spot, true);
     } else if (location.hash.length > 1) {
       const id = decodeURIComponent(location.hash.slice(1));
@@ -357,23 +357,9 @@ export default function MotionProvider({ children }: { children: React.ReactNode
       });
     }
 
-    // Movement that follows the scroll
+    // Vertical progress lines fill as their list scrolls past.
+    // (Photos and outline words that drift with the scroll are plain CSS: see "Slow drift" in globals.css.)
     mm.add(MQ.motion, () => {
-      // Oversized outline words drift sideways with scroll
-      gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
-        const amount = Number(el.dataset.drift) || -15;
-        gsap.fromTo(
-          el,
-          { xPercent: 0 },
-          {
-            xPercent: amount,
-            ease: "none",
-            scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: 0.8 },
-          },
-        );
-      });
-
-      // Vertical progress lines fill as their list scrolls past
       gsap.utils.toArray<HTMLElement>("[data-progress-line]").forEach((el) => {
         gsap.fromTo(
           el,
@@ -382,25 +368,6 @@ export default function MotionProvider({ children }: { children: React.ReactNode
             scaleY: 1,
             ease: "none",
             scrollTrigger: { trigger: el.parentElement ?? el, start: "top 60%", end: "bottom 60%", scrub: true },
-          },
-        );
-      });
-    });
-
-    // Parallax only on larger screens — phones keep scrolling cheap.
-    mm.add(MQ.desktop, () => {
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        const amount = Number(el.dataset.parallax) || 8;
-        const target = el.querySelector<HTMLElement>("[data-parallax-target]") ?? el.firstElementChild;
-        if (!target) return;
-        gsap.set(target, { scale: 1 + (amount * 2.2) / 100 });
-        gsap.fromTo(
-          target,
-          { yPercent: -amount },
-          {
-            yPercent: amount,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
           },
         );
       });

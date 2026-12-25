@@ -8,7 +8,7 @@ export default function PrintMatrix() {
       <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-fg-muted lg:hidden" aria-hidden="true">
         Swipe to compare →
       </p>
-      <div className="overflow-x-auto rounded-sm border border-line bg-card" role="region" aria-label="Print method comparison" tabIndex={0}>
+      <div className="overflow-x-auto overflow-y-hidden rounded-sm border border-line bg-card" role="region" aria-label="Print method comparison" tabIndex={0}>
         <table data-reveal="dots" className="w-full min-w-[760px] text-left text-sm">
           <caption className="sr-only">Comparison of printing and embellishment methods, rated 1 to 5</caption>
           <thead>

@@ -1,6 +1,10 @@
 import { site, isPlaceholder, addressLine } from "@/config/site";
 import { faq, fabrics, garments, guidePages, moq, printing } from "@/data/guides";
 import { careers } from "@/data/careers";
+import { posts } from "@/data/blog";
+import { faqPage } from "@/data/faq-page";
+import { marketTopics, productTopics } from "@/data/topics";
+import { plainText } from "@/lib/inline";
 
 /**
  * /llms.txt — a plain-language summary of the business for AI assistants
@@ -49,16 +53,29 @@ export function GET() {
     "",
     "## Frequently asked questions",
     ...faq.items.flatMap((f) => [`### ${f.q}`, f.a, ""]),
+    `More answers on ${faqPage.groups.map((g) => g.title.toLowerCase()).join(", ")}: ${u("/faq")}`,
+    "",
     "## Branding & design",
     `Logos, labels, tags, packaging, print-ready artwork and tech packs through our design studio, ${site.designPartner.name} (${site.designPartner.url}).`,
     "",
     ...(roles.length
       ? ["## Careers", ...roles.map((r) => `- ${r.title}: ${r.location}. Apply online: ${u("/careers")}`), ""]
       : []),
-    "## Pages",
+    "## Products (one page each: fabrics, weights, sizes, printing, questions)",
+    ...productTopics.map((t) => `- [${t.label}](${u(t.path)}): ${t.blurb}`),
+    "",
+    "## Buyers by place (directions, tax, import duty, label rules)",
+    ...marketTopics.map((t) => `- [${t.label}](${u(t.path)}): ${plainText(t.intro)}`),
+    "",
+    "## Articles (short answers)",
+    ...posts.map((p) => `- [${p.title}](${u(`/blog/${p.slug}`)}): ${plainText(p.answer)}`),
+    "",
+    "## Other pages",
     `- [Home](${u("/")}): overview of ${site.legalName}`,
     ...guidePages.map((g) => `- [${g.label}](${u(g.href)}): ${g.blurb}`),
     `- [Production & quality](${u("/process")}): how bulk production and inspection work`,
+    `- [Questions & answers](${u("/faq")}): ordering, samples, fabric, printing, payment, delivery, export`,
+    `- [Blog](${u("/blog")}): practical guides for people who order garments`,
     `- [Careers](${u("/careers")}): open roles and online applications`,
     `- [Contact](${u("/contact")}): enquiry form, phone, WhatsApp and email`,
     "",

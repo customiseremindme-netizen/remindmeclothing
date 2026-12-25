@@ -1,11 +1,13 @@
 import { ArrowUpRight, AtSign, Clock, Link2, Mail, MapPin, Phone } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import HoverLink from "@/components/ui/HoverLink";
 import Overline from "@/components/ui/Overline";
 import Logo from "@/components/ui/Logo";
 import { contact } from "@/data/content";
 import { site, phoneHref, emailHref, whatsappPlainHref, addressLine } from "@/config/site";
 
-export default function Contact() {
+/** Address, phone, WhatsApp, email and map. `onFactoryPage`: shown on the page that explains the way to the factory. */
+export default function Contact({ onFactoryPage = false }: { onFactoryPage?: boolean }) {
   const rows = [
     { icon: Phone, label: "Phone", value: site.contact.phone, href: phoneHref() },
     { icon: WhatsAppIcon, label: "WhatsApp", value: site.contact.phone, href: whatsappPlainHref(), external: true },
@@ -19,7 +21,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" data-nav-theme="light" aria-labelledby="contact-title" className="bg-canvas-2 py-24 text-fg sm:py-32">
+    <section id="contact" data-nav-theme="light" aria-labelledby="contact-title" className={`${onFactoryPage ? "bg-canvas" : "bg-canvas-2"} py-24 text-fg sm:py-32`}>
       <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <Overline>{contact.overline}</Overline>
@@ -51,6 +53,13 @@ export default function Contact() {
               {contact.directionsLabel}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
+            {!onFactoryPage && (
+              <p className="mt-5 text-[15px]">
+                <HoverLink href="/garment-factory-palladam-tiruppur" className="text-link">
+                  {contact.visitLabel}
+                </HoverLink>
+              </p>
+            )}
           </address>
 
           <ul className="divide-y divide-line border-y border-line">

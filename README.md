@@ -17,6 +17,10 @@ Built with Next.js (App Router), TypeScript, Tailwind CSS, GSAP + ScrollTrigger,
 | Logos | `public/brand/` (the white logo is shown dark automatically on light backgrounds); favicon in `src/app/favicon.ico`, `icon.png`, `apple-icon.png` |
 | Colours (light + dark mode) | `src/app/globals.css`, top of the file |
 | Garment types, fabrics & GSM, printing options, MOQ table, order timeline, terms | `src/data/guides.ts` (MOQ, lead times and terms are indicative — confirm before launch) |
+| Product pages: T-shirts, oversized, polos, hoodies, joggers, babywear, kidswear, jerseys, uniforms, private label | `src/data/topics/products.ts` |
+| Pages for buyers by place: Palladam factory, India, export, UK, USA, UAE, Europe, Australia | `src/data/topics/markets.ts` (⚠ check duties and label rules every few months, see [Product, export and blog pages](#product-export-and-blog-pages)) |
+| Blog articles | `src/data/blog/fabric.ts`, `ordering.ts`, `export-tiruppur.ts` |
+| Questions & answers page | `src/data/faq-page.ts` |
 | Garment drawings (technical flats) | `public/flats/` — one SVG per garment; replace with black line art using the same file name and a 1000 × 1000 artboard. The prompts and steps are in `docs/garment-flats.md` |
 
 Placeholders such as `[ADD PHONE]`, `[ADD WHATSAPP]` and `[ADD EMAIL]` appear on the site until you fill them in `src/config/site.ts`.
@@ -40,6 +44,18 @@ npm run dev      # http://localhost:3000
 npm run build    # production build (must pass before deploying)
 npm run lint     # code checks
 ```
+
+---
+
+## Product, export and blog pages
+
+Their text lives in the data files above, as simple blocks: `p` (paragraph), `h2` (heading), `ul` / `ol` (lists), `table`, `note` and `figure` (one of the diagrams in `src/components/figures`). Inside text, `**bold**` makes bold words and `[words](/fabrics)` makes a link. The breadcrumb, contents list, search data, sitemap and `/llms.txt` are made from the same files.
+
+**Add an article.** Copy one in `src/data/blog/fabric.ts`, `ordering.ts` or `export-tiruppur.ts`, give it a new `slug` (its web address) and change the text and dates. It appears on `/blog` and in the sitemap by itself. You can also ask Claude: *"Write a blog article about …"*.
+
+**Keep figures current.** Import duties, taxes and label rules change, sometimes within weeks. Every few months, open the links under "Sources" on `/export` and the five country pages, correct the text in `markets.ts` and `export-tiruppur.ts`, and set `updated` to the day you checked. The pages show that month to visitors.
+
+**What helps in search.** One page answers one question, with the short answer first. Don't copy a page and only swap the city or product name: search engines treat such pages as spam.
 
 ---
 
@@ -106,7 +122,7 @@ To do the launch, database and Google setup with Claude in Chrome, paste `docs/c
 
 ## Project structure
 
-Pages: `/` (overview), `/garments`, `/fabrics`, `/printing`, `/moq-terms`, `/process`, `/careers`, `/contact`.
+Pages: `/` (overview), `/garments` and one page per garment (`/garments/t-shirts`, …), `/private-label`, `/fabrics`, `/printing`, `/moq-terms`, `/process`, `/faq`, `/blog` and its articles, `/garment-factory-palladam-tiruppur`, `/garment-manufacturer-india`, `/export` and one page per market (`/export/uk`, …), `/careers`, `/contact`.
 
 ```text
 src/
@@ -121,11 +137,15 @@ src/
   components/
     navigation/          fixed header + full-screen mobile menu
     sections/            one file per page section
+    content/             layout of the product, market and blog pages (text, tables, questions, contents list)
+    figures/             diagrams used in those pages
     motion/              preloader, smooth scroll + reveal system
     ui/                  small shared pieces (image frame, labels, buttons)
     StructuredData.tsx   Organization / LocalBusiness / WebSite schema
   config/site.ts         ← business details
-  data/content.ts        ← all website copy and image choices
+  data/content.ts        ← home page copy, footer links and image choices
+  data/guides.ts         ← garment types, fabrics, printing, MOQ and terms
+  data/topics/, blog/    ← product, market and blog pages
   lib/                   gsap, lenis, validation, Supabase client, enquiry + application storage
   lib/admin/             dashboard sessions, data access, stages, CSV
   proxy.ts               route guard for /admin
@@ -144,11 +164,13 @@ docs/                    briefs, asset notes, database setup (supabase-setup.sql
 
 ### Motion notes
 
-- Sections opt into animation with `data-reveal="lines" | "fade" | "stagger" | "clip" | "draw" | "bars" | "dots"`, `data-counter` and `data-parallax="8"`. This is handled once in `components/motion/MotionProvider.tsx`, which gets each animation ready in the quiet moments after a page opens and plays it when its section comes into view.
+- Sections opt into animation with `data-reveal="lines" | "fade" | "stagger" | "clip" | "draw" | "bars" | "dots"`, and `data-counter`. This is handled once in `components/motion/MotionProvider.tsx`, which gets each animation ready in the quiet moments after a page opens and plays it when its section comes into view.
 - Page headers (`PageHero.tsx`) animate with plain CSS (`.rise`, `.rise-mask` in `globals.css`), so their text appears with the first paint.
 - If the scripts never arrive (lost connection), a timer in `layout.tsx` shows the whole page after 6 seconds. Printing a page shows everything too.
 - Inside `data-reveal="draw"`, garment flats (`data-sketch`) wipe in from top to bottom, SVG lines marked `data-stroke` draw along their length, and `data-fill` details fade in after.
-- Heavy effects (hero framing, pinned horizontal products, parallax) run on desktop only. Phones get light, cheap motion.
+- Heavy effects (hero framing, the products row that travels sideways) run on desktop only. Phones get light, cheap motion.
+- The products row is held in place by CSS (`.travel`, `position: sticky`); the script only moves the cards. The slow drift of photos is CSS too (`data-drift`, `parallax` on `MediaFrame`) and runs only on sharp desktop screens, because on ordinary screens a photo that moves by fractions of a pixel trembles.
+- `html` always reserves the width of the scrollbar (`scrollbar-gutter: stable`), so nothing jumps sideways when the loading screen or a photo viewer hides it.
 - Lenis runs for mouse and trackpad only. Phones and tablets keep their own scrolling, which is smoother there.
 - To keep scrolling smooth, avoid `backdrop-blur`, blend modes and CSS filters on anything that stays on screen or moves while scrolling, and never let an animation change the height of the page.
 - Visitors with *reduce motion* switched on get a static site with every element visible.

@@ -77,6 +77,7 @@ export default function StructuredData() {
             itemOffered: {
               "@type": "Service",
               name: `${g.name} manufacturing`,
+              url: `${site.url}${g.page}`,
               description: `${g.note} Fabrics: ${g.fabrics.join(", ")}. Typical weight ${g.gsm} GSM.`,
             },
           })),

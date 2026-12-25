@@ -13,11 +13,36 @@
 
 /* ---------- Guide index (used in nav, footer and homepage) ---------- */
 
+/** `reading`: what is offered next at the foot of the guide. */
 export const guidePages = [
-  { href: "/garments", label: "Garment Types", short: "Garments", blurb: "Every knitted garment we make, with fabrics, weights and finishing options for each." },
-  { href: "/fabrics", label: "Fabrics & GSM", short: "Fabrics", blurb: "Knit structures, compositions and the GSM range that suits each garment." },
-  { href: "/printing", label: "Printing & Embellishment", short: "Printing", blurb: "Screen, DTF, DTG, sublimation, embroidery and more — compared side by side." },
-  { href: "/moq-terms", label: "MOQ & Terms", short: "MOQ & Terms", blurb: "Minimum quantities, the order timeline, payment and production terms." },
+  {
+    href: "/garments",
+    label: "Garment Types",
+    short: "Garments",
+    blurb: "Every knitted garment we make, with fabrics, weights and finishing options for each.",
+    reading: ["/private-label", "/blog/t-shirt-gsm-guide", "/blog/tech-pack-checklist"],
+  },
+  {
+    href: "/fabrics",
+    label: "Fabrics & GSM",
+    short: "Fabrics",
+    blurb: "Knit structures, compositions and the GSM range that suits each garment.",
+    reading: ["/blog/t-shirt-gsm-guide", "/blog/combed-cotton-bio-wash-pre-shrunk", "/blog/french-terry-vs-fleece"],
+  },
+  {
+    href: "/printing",
+    label: "Printing & Embellishment",
+    short: "Printing",
+    blurb: "Screen, DTF, DTG, sublimation, embroidery and more — compared side by side.",
+    reading: ["/blog/dtf-vs-screen-printing-vs-dtg", "/garments/sports-jerseys", "/blog/custom-t-shirt-cost-factors"],
+  },
+  {
+    href: "/moq-terms",
+    label: "MOQ & Terms",
+    short: "MOQ & Terms",
+    blurb: "Minimum quantities, the order timeline, payment and production terms.",
+    reading: ["/blog/clothing-moq-size-ratio", "/blog/custom-t-shirt-cost-factors", "/faq"],
+  },
 ] as const;
 
 export type GarmentShape = "tee" | "oversized" | "polo" | "hoodie" | "sweatshirt" | "romper" | "joggers" | "jersey" | "tank" | "kidsTee";
@@ -29,12 +54,17 @@ export const garments = {
   heading: "Every Knitted Garment, From Baby Pieces to Streetwear.",
   intro:
     "We cut, sew and finish knitted garments for every age and purpose. Each style below lists the fabrics, weights and decoration we usually recommend — all of it can be adjusted to your brief.",
-  /** `enquiry`: the garment type the enquiry form opens with (one of enquiry.garmentTypes in content.ts). */
+  /**
+   * `page`: the garment's own page (src/data/topics/products.ts).
+   * `enquiry`: the garment type the enquiry form opens with (one of enquiry.garmentTypes in content.ts).
+   */
   quoteLabel: "Get a quote",
+  detailsLabel: "See details",
   items: [
     {
       shape: "tee" as GarmentShape,
       name: "Regular-Fit T-Shirt",
+      page: "/garments/t-shirts",
       enquiry: "T-Shirts & Polos",
       category: "Everyday & Promotional",
       fabrics: ["Single jersey", "Organic cotton", "Cotton-poly"],
@@ -45,6 +75,7 @@ export const garments = {
     {
       shape: "oversized" as GarmentShape,
       name: "Oversized / Streetwear Tee",
+      page: "/garments/oversized-t-shirts",
       enquiry: "Oversized / Streetwear Tees",
       category: "Streetwear",
       fabrics: ["Heavy single jersey", "Combed cotton", "Garment-dyed"],
@@ -55,6 +86,7 @@ export const garments = {
     {
       shape: "polo" as GarmentShape,
       name: "Polo T-Shirt",
+      page: "/garments/polo-t-shirts",
       enquiry: "T-Shirts & Polos",
       category: "Corporate & Uniforms",
       fabrics: ["Pique", "Honeycomb pique", "Dri-fit pique"],
@@ -65,6 +97,7 @@ export const garments = {
     {
       shape: "hoodie" as GarmentShape,
       name: "Hoodie",
+      page: "/garments/hoodies-sweatshirts",
       enquiry: "Hoodies & Sweatshirts",
       category: "Streetwear & Merch",
       fabrics: ["French terry", "Brushed fleece"],
@@ -75,6 +108,7 @@ export const garments = {
     {
       shape: "sweatshirt" as GarmentShape,
       name: "Sweatshirt",
+      page: "/garments/hoodies-sweatshirts",
       enquiry: "Hoodies & Sweatshirts",
       category: "Casual & Uniforms",
       fabrics: ["French terry", "Fleece", "Loopknit"],
@@ -85,6 +119,7 @@ export const garments = {
     {
       shape: "romper" as GarmentShape,
       name: "Baby Romper / Bodysuit",
+      page: "/garments/babywear",
       enquiry: "Babywear & Kidswear",
       category: "Babywear",
       fabrics: ["Interlock", "Organic cotton", "Rib"],
@@ -95,6 +130,7 @@ export const garments = {
     {
       shape: "kidsTee" as GarmentShape,
       name: "Kids T-Shirt & Set",
+      page: "/garments/kidswear",
       enquiry: "Babywear & Kidswear",
       category: "Kidswear",
       fabrics: ["Single jersey", "Interlock", "Organic cotton"],
@@ -105,6 +141,7 @@ export const garments = {
     {
       shape: "joggers" as GarmentShape,
       name: "Joggers & Track Pants",
+      page: "/garments/joggers",
       enquiry: "Joggers & Loungewear",
       category: "Loungewear & Activewear",
       fabrics: ["French terry", "Fleece", "Poly-spandex"],
@@ -115,6 +152,7 @@ export const garments = {
     {
       shape: "jersey" as GarmentShape,
       name: "Sports Jersey",
+      page: "/garments/sports-jerseys",
       enquiry: "Sports & Activewear",
       category: "Sports & Activewear",
       fabrics: ["Polyester dri-fit", "Micro-mesh", "Interlock poly"],
@@ -125,6 +163,7 @@ export const garments = {
     {
       shape: "tank" as GarmentShape,
       name: "Tank Top & Vest",
+      page: "/garments/sports-jerseys",
       enquiry: "Sports & Activewear",
       category: "Activewear & Basics",
       fabrics: ["Single jersey", "Rib", "Lycra jersey"],

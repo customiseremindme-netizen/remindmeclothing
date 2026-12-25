@@ -43,10 +43,14 @@ export default function ExportInfo() {
               </ul>
             </div>
           )}
-          <Link href={exportInfo.cta.href} data-reveal="fade" className="group mt-10 inline-flex min-h-12 items-center gap-3 text-sm font-semibold tracking-wide">
-            <span className="link-underline pb-0.5">{exportInfo.cta.label}</span>
-            <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1" />
-          </Link>
+          <div data-reveal="fade" className="mt-8 flex flex-wrap gap-x-10 gap-y-1">
+            {[exportInfo.cta, exportInfo.more].map((link) => (
+              <Link key={link.href} href={link.href} className="group inline-flex min-h-12 items-center gap-3 text-sm font-semibold tracking-wide">
+                <span className="link-underline pb-0.5">{link.label}</span>
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-1" />
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

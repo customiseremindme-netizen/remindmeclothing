@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Overline from "@/components/ui/Overline";
 import GarmentFlat from "@/components/diagrams/GarmentFlat";
+import HoverLink from "@/components/ui/HoverLink";
+import { posts } from "@/data/blog";
 import { guidePages } from "@/data/guides";
 
 /* A tiny illustration for each guide card. */
@@ -74,6 +76,28 @@ export default function GuidesTeaser() {
             </li>
           ))}
         </ul>
+        <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6 text-[15px] lg:flex-row lg:items-baseline lg:gap-8">
+          <h3 className="eyebrow shrink-0 text-fg-muted">From the blog</h3>
+          <ul className="flex flex-wrap gap-x-7 gap-y-2.5">
+            {posts.slice(0, 3).map((p) => (
+              <li key={p.slug}>
+                <HoverLink href={`/blog/${p.slug}`} className="text-link">
+                  {p.label}
+                </HoverLink>
+              </li>
+            ))}
+            <li>
+              <HoverLink href="/blog" className="text-link">
+                All articles
+              </HoverLink>
+            </li>
+            <li>
+              <HoverLink href="/faq" className="text-link">
+                Questions &amp; answers
+              </HoverLink>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   );

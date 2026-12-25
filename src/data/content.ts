@@ -215,7 +215,8 @@ export const exportInfo = {
   documents: [] as string[],
   /** TODO(owner): countries shipped to so far. Kept hidden until you confirm them. */
   countries: [] as string[],
-  cta: { label: "Start an export enquiry", href: "/contact" },
+  cta: { label: "Start an export enquiry", href: "/contact#enquiry" },
+  more: { label: "Duties, labels and shipping by country", href: "/export" },
 };
 
 /* ---------- Capabilities ---------- */
@@ -273,17 +274,20 @@ export const products = {
   overline: "WHAT WE MANUFACTURE",
   heading: "Garments Made for Different Requirements.",
   intro: "Every kind of knitted garment, from the first baby piece to oversized streetwear — for brands, businesses, institutions and teams.",
-  /** `enquiry`: the garment type the enquiry form opens with (one of enquiry.garmentTypes below). */
+  /**
+   * `page`: the product's own page (src/data/topics/products.ts); without one, the card opens the enquiry form.
+   * `enquiry`: the garment type the enquiry form opens with (one of enquiry.garmentTypes below).
+   */
   quoteLabel: "Get a quote",
   items: [
-    { title: "Oversized & Streetwear Tees", enquiry: "Oversized / Streetwear Tees", copy: "Drop-shoulder, boxy and oversized fits in heavier GSMs, plus hoodies, sweatshirts and joggers for streetwear labels.", image: images.tshirtDisplay },
-    { title: "Custom T-Shirts & Polos", enquiry: "T-Shirts & Polos", copy: "Regular-fit tees and polos for brands, events and promotions, in your choice of fabric, fit and colour.", image: images.bulkProduction },
-    { title: "Babywear & Kidswear", enquiry: "Babywear & Kidswear", copy: "Soft, comfortable knitted pieces for babies and children, finished with care.", image: images.babywear },
-    { title: "Sports & Activewear", enquiry: "Sports & Activewear", copy: "Jerseys, team kits and activewear with custom colours, graphics and branding.", image: images.designStudio },
-    { title: "Corporate Uniforms", enquiry: "Corporate Uniforms", copy: "Polos, T-shirts and staff wear for companies, hospitality and retail teams.", image: images.qualityInspection },
-    { title: "School Uniforms", enquiry: "School Uniforms", copy: "Comfortable, durable knitted uniforms for schools and educational institutions.", image: images.craftsmanship },
-    { title: "Private Label Apparel", enquiry: "Private Label Apparel", copy: "Garments made to your designs and finished under your own label, tags and packaging.", image: images.privateLabel },
-    { title: "Custom Orders", enquiry: "Custom Requirement", copy: "Tell us your garment, fabric, branding and quantity, and we'll work out the right way to make it.", image: images.textiles },
+    { title: "Oversized & Streetwear Tees", page: "/garments/oversized-t-shirts", enquiry: "Oversized / Streetwear Tees", copy: "Drop-shoulder, boxy and oversized fits in heavier GSMs, plus hoodies, sweatshirts and joggers for streetwear labels.", image: images.tshirtDisplay },
+    { title: "Custom T-Shirts & Polos", page: "/garments/t-shirts", enquiry: "T-Shirts & Polos", copy: "Regular-fit tees and polos for brands, events and promotions, in your choice of fabric, fit and colour.", image: images.bulkProduction },
+    { title: "Babywear & Kidswear", page: "/garments/babywear", enquiry: "Babywear & Kidswear", copy: "Soft, comfortable knitted pieces for babies and children, finished with care.", image: images.babywear },
+    { title: "Sports & Activewear", page: "/garments/sports-jerseys", enquiry: "Sports & Activewear", copy: "Jerseys, team kits and activewear with custom colours, graphics and branding.", image: images.designStudio },
+    { title: "Corporate Uniforms", page: "/garments/corporate-uniforms", enquiry: "Corporate Uniforms", copy: "Polos, T-shirts and staff wear for companies, hospitality and retail teams.", image: images.qualityInspection },
+    { title: "School Uniforms", page: "/garments/school-uniforms", enquiry: "School Uniforms", copy: "Comfortable, durable knitted uniforms for schools and educational institutions.", image: images.craftsmanship },
+    { title: "Private Label Apparel", page: "/private-label", enquiry: "Private Label Apparel", copy: "Garments made to your designs and finished under your own label, tags and packaging.", image: images.privateLabel },
+    { title: "Custom Orders", page: "", enquiry: "Custom Requirement", copy: "Tell us your garment, fabric, branding and quantity, and we'll work out the right way to make it.", image: images.textiles },
   ],
   ctaHeading: "Have something specific in mind?",
   cta: { label: "Discuss a Requirement", href: "/contact" },
@@ -419,18 +423,38 @@ export const contact = {
   overline: "CONTACT",
   heading: "Visit, Call or Write to Us.",
   directionsLabel: "Get Directions",
+  visitLabel: "How to reach us and what to bring",
 };
 
 export const footer = {
   columns: [
     {
-      title: "Company",
+      title: "What We Make",
       links: [
-        { label: "About", href: "/#about" },
-        { label: "Process", href: "/#process" },
-        { label: "Production & Quality", href: "/process" },
-        { label: "Careers", href: "/careers" },
-        { label: "Contact", href: "/contact" },
+        { label: "T-Shirts", href: "/garments/t-shirts" },
+        { label: "Oversized T-Shirts", href: "/garments/oversized-t-shirts" },
+        { label: "Polo T-Shirts", href: "/garments/polo-t-shirts" },
+        { label: "Hoodies & Sweatshirts", href: "/garments/hoodies-sweatshirts" },
+        { label: "Joggers", href: "/garments/joggers" },
+        { label: "Babywear", href: "/garments/babywear" },
+        { label: "Kidswear", href: "/garments/kidswear" },
+        { label: "Sports Jerseys", href: "/garments/sports-jerseys" },
+        { label: "Corporate Uniforms", href: "/garments/corporate-uniforms" },
+        { label: "School Uniforms", href: "/garments/school-uniforms" },
+        { label: "Private Label", href: "/private-label" },
+      ],
+    },
+    {
+      title: "For Buyers",
+      links: [
+        { label: "Factory in Palladam", href: "/garment-factory-palladam-tiruppur" },
+        { label: "Across India", href: "/garment-manufacturer-india" },
+        { label: "Export", href: "/export" },
+        { label: "United Kingdom", href: "/export/uk" },
+        { label: "United States", href: "/export/usa" },
+        { label: "UAE", href: "/export/uae" },
+        { label: "Europe", href: "/export/europe" },
+        { label: "Australia", href: "/export/australia" },
       ],
     },
     {
@@ -440,6 +464,18 @@ export const footer = {
         { label: "Fabrics & GSM", href: "/fabrics" },
         { label: "Printing Options", href: "/printing" },
         { label: "MOQ & Terms", href: "/moq-terms" },
+        { label: "Questions & Answers", href: "/faq" },
+        { label: "Blog", href: "/blog" },
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        { label: "About", href: "/#about" },
+        { label: "Process", href: "/#process" },
+        { label: "Production & Quality", href: "/process" },
+        { label: "Careers", href: "/careers" },
+        { label: "Contact", href: "/contact" },
       ],
     },
   ],
@@ -463,4 +499,5 @@ export const branding = {
     "Catalogues & lookbooks",
   ],
   cta: "Visit Designing Portal",
+  privateLabel: "How private label works",
 };

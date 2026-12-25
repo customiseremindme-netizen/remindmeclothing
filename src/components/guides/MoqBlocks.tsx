@@ -25,7 +25,7 @@ export function MoqHighlights() {
 export function MoqTable() {
   const { headers, rows } = moq.table;
   return (
-    <div className="overflow-x-auto rounded-sm border border-line bg-card" role="region" aria-label="Minimum order quantities" tabIndex={0}>
+    <div className="overflow-x-auto overflow-y-hidden rounded-sm border border-line bg-card" role="region" aria-label="Minimum order quantities" tabIndex={0}>
       <table className="w-full text-left text-[15px] sm:min-w-[560px]">
         <caption className="sr-only">Minimum order quantities by garment</caption>
         <thead>
